@@ -17,6 +17,6 @@ printf '%%rol-admin ALL=(ALL) ALL\n%%rol-ti ALL=(ALL) ALL\n' > /etc/sudoers.d/ac
 printf '[Unit]\nDescription=ACC: horarios y accesos de emergencia\nAfter=network-online.target winbind.service\n[Service]\nExecStart=/usr/bin/python3 /opt/acc/acc-acceso.py agente\nRestart=always\nRestartSec=15\n[Install]\nWantedBy=multi-user.target\n' > /etc/systemd/system/acc-acceso.service
 systemctl enable acc-acceso lightdm NetworkManager; systemctl disable winbind || true; systemctl set-default graphical.target
 rm -f /etc/netplan/*.yaml /etc/network/interfaces.d/*; printf 'auto lo\niface lo inet loopback\n' > /etc/network/interfaces; systemctl disable systemd-networkd || true
-rm -f /etc/resolv.conf; systemctl disable systemd-resolved 2>/dev/null || true
+systemctl enable systemd-resolved; ln -sf ../run/systemd/resolve/stub-resolv.conf /etc/resolv.conf   # NetworkManager le pasa los DNS del DHCP
 cloud-init clean --logs || true; touch /etc/cloud/cloud-init.disabled; truncate -s 0 /etc/machine-id; rm -f /var/lib/dbus/machine-id; apt-get clean; umount $S || true
 touch /opt/acc/plantilla-lista; sync; (sleep 3; poweroff) &

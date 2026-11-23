@@ -1,6 +1,7 @@
 #!/bin/bash
 # Crea la plantilla QEMU de Linux (Debian 13 + XFCE, lista para unirse al dominio). Uso: plantilla-linux.sh <debian-13-generic-amd64.qcow2 verificado>
-set -euo pipefail; B=$(realpath "$1"); cd "$(dirname "$0")/.."; W=~/Documents/acc-project/plantillas; umask 077; D=$W/linux-acc.qcow2; [ -e "$D" ] && { echo "ya existe $D"; exit 1; }
+set -euo pipefail; B=$(realpath "$1"); cd "$(dirname "$0")/.."; W=~/Documents/acc-project/plantillas; umask 077; D=$W/${NOMBRE:-linux-acc}.qcow2;   # NOMBRE nuevo en cada versión: los nodos existentes dependen de su imagen base
+ [ -e "$D" ] && { echo "ya existe $D"; exit 1; }
 mkdir -p "$W/seed/acc"; PW="Lin-$(openssl rand -base64 18 | tr -d '/+=lIO0' | cut -c1-12)-7"; printf '| Linux (plantilla) | `acc-local` | `%s` |\n' "$PW" >> "$W/PLANTILLAS.md"
 for f in images/escritorio/rootfs/opt/acc/{acc-acceso.py,acc_politica.py,horario.sh,smb.conf} images/escritorio/rootfs/etc/krb5.conf images/puesto-linux/rootfs/etc/X11/Xsession.d/01acc-horario images/lam/rootfs/usr/local/share/ca-certificates/alcaldia-lab-ca.crt config/plantillas/linux/unir-dominio.sh; do cp "$f" "$W/seed/acc/"; done
 cp config/plantillas/linux/instalar.sh "$W/seed/"; echo "instance-id: acc-plantilla-$(date +%s)" > "$W/seed/meta-data"

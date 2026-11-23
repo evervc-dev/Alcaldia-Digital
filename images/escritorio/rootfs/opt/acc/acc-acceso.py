@@ -58,5 +58,8 @@ def agente():
         time.sleep(30)
 if sys.argv[1:] == ["agente"]: agente()
 else:
-    u = pwd.getpwuid(os.getuid()).pw_name; ok, m, t = evaluar(u, grupos(u), *leer())
+    u = pwd.getpwuid(os.getuid()).pw_name
+    # cuentas LOCALES (solo las crea root; p. ej. acc-local para unir el equipo): la política es de las cuentas del dominio
+    if any(l.split(":")[0] == u for l in open("/etc/passwd")): ok, m, t = True, "cuenta local", "local"
+    else: ok, m, t = evaluar(u, grupos(u), *leer())
     open("/var/log/acc-horario.log", "a").write(f"{time.strftime('%FT%T')} user={u} {'permitido' if ok else 'DENEGADO'} ({m})\n"); print(m); sys.exit(0 if ok else 1)

@@ -211,3 +211,4 @@ Pruebas formales T1–T13 con evidencias: failover Tier II (ya medido, re-docume
 - Nodos: win-empleado (sw-sede-02 eth0), lin-empleado (sw-sede-03 eth0), win-admin (sw-a2 eth10, ADMIN), lin-soporte (sw-a2 eth18, USUARIOS). sw-a2 eth8 queda libre en ADMIN.
 - Unir: Windows `C:\acc\unir.ps1 -Nombre X` (administrador); Linux `sudo unir-dominio X`.
 - Gotchas: GNS3 exige registrar la imagen (API `images/upload` o su autodetección) antes de crear la plantilla; Windows necesita `-rtc base=localtime` (Kerberos).
+- **Plantilla Linux v2 (`linux-acc-2`):** las cuentas locales no pasan por la política (si no, `acc-local` no podía unir el equipo). Le falta `systemd-resolved` activo (corregido en `instalar.sh` para la próxima): antes de unir, `sudo systemctl enable --now systemd-resolved`. No reemplazar una imagen base en uso: nombre nuevo.
