@@ -212,3 +212,4 @@ Pruebas formales T1–T13 con evidencias: failover Tier II (ya medido, re-docume
 - Unir: Windows `C:\acc\unir.ps1 -Nombre X` (administrador); Linux `sudo unir-dominio X`.
 - Gotchas: GNS3 exige registrar la imagen (API `images/upload` o su autodetección) antes de crear la plantilla; Windows necesita `-rtc base=localtime` (Kerberos).
 - **Plantilla Linux v2 (`linux-acc-2`):** las cuentas locales no pasan por la política (si no, `acc-local` no podía unir el equipo). Le falta `systemd-resolved` activo (corregido en `instalar.sh` para la próxima): antes de unir, `sudo systemctl enable --now systemd-resolved`. No reemplazar una imagen base en uso: nombre nuevo.
+- **Puestos por unidad y GPO (23/11):** `gpo-setup.sh` (OU=Equipos, GPO, copia de sysvol a dc2: Samba no lo replica, hay que repetirlo tras cambiar una GPO). Linux en `linux-acc-3`. Contraseñas por cuenta con `equipo-contrasenas.sh`; `LAB_USER_PASS` ya no es la de las cuentas demo.

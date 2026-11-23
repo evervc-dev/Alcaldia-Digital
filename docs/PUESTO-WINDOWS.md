@@ -14,10 +14,8 @@
 ## Hora (Kerberos admite como máximo 5 min de diferencia)
 El DC de Samba no sirve NTP firmado, así que en el puesto: `w32tm /config /manualpeerlist:"pool.ntp.org" /syncfromflags:manual /update` (la sede tiene Internet por su ISP).
 
-## Horario laboral en Windows (se hará cuando exista el puesto)
-Windows no ejecuta `horario.sh`. Opciones (a decidir):
-- **Script de inicio de sesión** en `\\ad.alcaldia.lab\NETLOGON\horario.ps1`, asignado a los usuarios de `funcionarios` (atributo `scriptPath`): consulta `config/politicas/horario.conf` y, fuera de horario, muestra el mensaje y cierra la sesión — mismo comportamiento que en Linux.
-- `logonHours` solo para los puestos Windows: Windows **sí** muestra el motivo («Su cuenta tiene restricciones de tiempo…»), pero afecta a todos los servicios de esa cuenta.
+## Horario y lugar en Windows
+La GPO «ACC Control de acceso» (`scripts/gpo-setup.sh`, `config/gpo/`), enlazada a `OU=Equipos`, instala una tarea que comprueba cada sesión del dominio con las mismas reglas que Linux: avisa del motivo y la cierra. Tras unir un equipo: `gpo-setup.sh asignar <EQUIPO> <unidad>` y reiniciarlo. Limitación: la sesión llega a abrirse unos segundos antes del cierre.
 
 ## Firewall
 Ya permitido desde las sedes y la VLAN USUARIOS hacia dc1/dc2 (`PUERTOS_AD_CLIENTE`). No hace falta tocar nada más.

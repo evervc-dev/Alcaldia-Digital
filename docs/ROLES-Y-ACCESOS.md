@@ -42,3 +42,14 @@ Personas: `equipo-setup.sh <archivo privado>`. Sin probar en los firewalls: logi
 
 ## Pendiente
 VLAN de Soporte · qué rol entra en qué puesto · puestos Windows (no ejecutan el agente) · Zabbix solo consulta dc1.
+
+## Quién entra en cada puesto
+Según la unidad del equipo en el AD (`OU=Equipos`). Sin unidad asignada (p. ej. ts1) no se limita por lugar.
+
+| Unidad | Entran |
+|---|---|
+| `sede-0N` | empleados de esa sede (OU `Funcionarios/Sede-0N`), Soporte y TI. **Administradores no.** |
+| `soporte` | Soporte y TI |
+| `administracion` | Administradores y TI |
+
+Las cuentas locales (`acc-local`) no pasan por la política. El acceso de emergencia amplía el horario, no el lugar.
