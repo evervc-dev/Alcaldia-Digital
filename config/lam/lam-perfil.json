@@ -18,11 +18,11 @@
     "suffix_user": "DC=ad,DC=alcaldia,DC=lab",
     "attr_user": "#sAMAccountName;#givenName;#sn;#mail;#userAccountControl",
     "modules_user": "windowsUser",
-    "filter_user": "(objectClass=user)",
+    "filter_user": "(&(objectCategory=person)(objectClass=user))",
     "suffix_group": "CN=Users,DC=ad,DC=alcaldia,DC=lab",
     "attr_group": "#cn;#description;#member",
     "modules_group": "windowsGroup",
-    "filter_group": "(|(cn=funcionarios)(cn=gestores-identidad)(cn=acceso-24h))"
+    "filter_group": "(|(cn=funcionarios)(cn=gestores-identidad)(cn=acceso-24h)(cn=rol-admin)(cn=rol-ti)(cn=rol-soporte)(cn=mesa-tecnicos)(cn=mesa-admins)(cn=nas-admins))"
   },
   "moduleSettings": {
     "windowsUser_domains": ["ad.alcaldia.lab"]
