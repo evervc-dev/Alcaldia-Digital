@@ -14,7 +14,7 @@ for n,v in (("autounattend.xml",a),("acc/clon.xml",c)): x.parseString(v.encode()
 PY
 cp $T/unir.ps1 "$W/cfg/acc/"; sed 's/$/\r/' $T/preparar.cmd > "$W/cfg/acc/preparar.cmd"
 bsdtar -cf "$W/cfg.iso" --format=iso9660 -C "$W/cfg" . ; qemu-img create -q -f qcow2 "$D" 60G
-exec qemu-system-x86_64 -name plantilla-win -enable-kvm -machine q35 -cpu host,hv_relaxed,hv_vapic,hv_spinlocks=0x1fff,hv_time -smp 4 -m 4096 -rtc base=localtime -vga std -usb -device usb-tablet -nic none \
+exec qemu-system-x86_64 -name plantilla-win -enable-kvm -machine q35 -cpu host,-vmx,hv_relaxed,hv_vapic,hv_spinlocks=0x1fff,hv_time -smp 4 -m 4096 -rtc base=localtime -vga std -usb -device usb-tablet -nic none \
  -device ich9-ahci,id=a -drive if=none,id=d0,file="$D",format=qcow2,cache=unsafe,discard=unmap -device ide-hd,bus=a.0,drive=d0,bootindex=1 \
  -drive if=none,id=c0,media=cdrom,readonly=on,file="$ISO" -device ide-cd,bus=a.1,drive=c0,bootindex=2 -drive if=none,id=c1,media=cdrom,readonly=on,file="$VIO" -device ide-cd,bus=a.2,drive=c1 \
  -drive if=none,id=c2,media=cdrom,readonly=on,file="$W/cfg.iso" -device ide-cd,bus=a.3,drive=c2 -display none -vnc 127.0.0.1:77 -qmp unix:"$W/qmp.sock",server=on,wait=off

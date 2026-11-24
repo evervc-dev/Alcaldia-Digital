@@ -19,3 +19,6 @@ La GPO «ACC Control de acceso» (`scripts/gpo-setup.sh`, `config/gpo/`), enlaza
 
 ## Firewall
 Ya permitido desde las sedes y la VLAN USUARIOS hacia dc1/dc2 (`PUERTOS_AD_CLIENTE`). No hace falta tocar nada más.
+
+## «Preparando reparación automática» que no avanza (resuelto el 24/11/2026)
+Causa: con `-cpu host` QEMU expone VMX y Windows 24H2 falla con `0xc00000bb` al pasar al sistema operativo. Solución: `-cpu host,-vmx,…` en las opciones del nodo (ya en la plantilla). Si un clon antiguo queda en «Reparación automática»: cambiar la opción con el nodo detenido, arrancar y elegir **Reiniciar**. No hay que reinstalar.
