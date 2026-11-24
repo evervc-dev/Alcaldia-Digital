@@ -28,7 +28,7 @@ da38c319-acf3-465c-8cb9-32aa148a6a6d
             tag: 20
             Interface eth10
         Port eth15
-            trunks: [10, 20, 30, 40, 60]
+            tag: 999
             Interface eth15
         Port eth2
             tag: 999

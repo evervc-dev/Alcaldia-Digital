@@ -25,7 +25,7 @@
             tag: 30
             Interface eth20
         Port eth10
-            tag: 999
+            tag: 40
             Interface eth10
         Port eth7
             tag: 20
@@ -46,7 +46,7 @@
             tag: 20
             Interface eth2
         Port eth8
-            tag: 999
+            tag: 40
             Interface eth8
         Port eth12
             tag: 20
@@ -73,7 +73,7 @@
             tag: 20
             Interface eth22
         Port eth18
-            tag: 999
+            tag: 50
             Interface eth18
         Port eth21
             tag: 20
