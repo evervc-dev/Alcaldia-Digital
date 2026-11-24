@@ -82,18 +82,18 @@ def consulta(folio: str = ""):
     return page("Consulta", f"""<h3>Consultar folio</h3><form><input name="folio" value="{html.escape(folio)}"> <button>Consultar</button></form>{res}""")
 
 # ---------- Reporte ciudadano de fallas -> ticket P4 en GLPI ----------
-def glpi(method, path, body=None, token=None, auth=None):
+def glpi(method, path, body=None, token=None, auth=None, espera=10):
     h = {"Content-Type": "application/json"}
     if token: h["Session-Token"] = token
     if auth: h["Authorization"] = auth
     req = urllib.request.Request(GLPI_URL + path, json.dumps(body).encode() if body is not None else None, h, method=method)
-    with urllib.request.urlopen(req, timeout=10) as r:
+    with urllib.request.urlopen(req, timeout=espera) as r:
         t = r.read(); return json.loads(t) if t else None
 
 def abrir_ticket(folio, nombre, contacto, sede, tipo, detalle):
     """Crea el ticket (urgencia e impacto bajos -> prioridad Baja = P4 de la Fase 4). Devuelve el n.º o None."""
     if not (GLPI_URL and GLPI_PASS): return None
-    tok = glpi("GET", "/initSession", auth="Basic " + base64.b64encode(f"{GLPI_USER}:{GLPI_PASS}".encode()).decode())["session_token"]
+    tok = glpi("GET", "/initSession", auth="Basic " + base64.b64encode(f"{GLPI_USER}:{GLPI_PASS}".encode()).decode(), espera=3)["session_token"]   # sin GLPI el ciudadano no debe esperar
     try:
         cat = [int(os.environ["GLPI_CATEGORIA_ID"])] if os.environ.get("GLPI_CATEGORIA_ID", "").isdigit() else []   # Self-Service no lista categorías
         e = lambda x: html.escape(x).replace("\n", "<br>")

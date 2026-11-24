@@ -3,10 +3,10 @@
 #   1) BD: lo registrado en B durante el DR (trámites) se lleva a portal-db (A)  [B -> A]
 #   2) archivo: documentos de archivo-b -> archivo (A)
 #   3) DNS de Cloudflare -> Site A
-#   4) portal-db-b vuelve a ser réplica (quitar la marca DR; el agente/operador REINICIA el nodo portal-db-b)
-# Después: APAGAR portal-b, authelia-b, gate-b y archivo-b (vuelven a espera).
+#   4) portal-db-b vuelve a ser réplica (se quita la marca DR y se reinicia) y los nodos de B vuelven a espera
 set -euo pipefail; cd "$(dirname "$0")/.."; set -a; . ./.env; set +a
 PID=$(grep -l '"name": "ACC-Lab"' ~/GNS3/projects/*/*.gns3 | head -1 | xargs dirname | xargs basename)
+. scripts/lib/gns3-nodos.sh
 C() { echo "GNS3.$1.$PID"; }
 T0=$(date +%s); paso() { echo "[$(( $(date +%s) - T0 ))s] $*"; }
 Q='select count(*) from tramites'
@@ -19,7 +19,10 @@ docker exec "$(C portal-db)" sh -c '. /etc/acc/pg.env; export PGPASSWORD=$POSTGR
 paso "BD: trámites en B=$(docker exec "$(C portal-db-b)" sh -c ". /etc/acc/pg.env; PGPASSWORD=\$POSTGRES_PASSWORD psql -tA -h 127.0.0.1 -U \$POSTGRES_USER -d portal -c '$Q'") -> A=$(docker exec "$(C portal-db)" sh -c ". /etc/acc/pg.env; PGPASSWORD=\$POSTGRES_PASSWORD psql -tA -h 127.0.0.1 -U \$POSTGRES_USER -d portal -c '$Q'")"
 
 # 2) archivo B -> A
-docker exec "$(C archivo-b)" tar -C /srv -cf - --exclude=.gns3_perms . | docker exec -i "$(C archivo)" tar -C /srv -xf -
+# solo lo creado o cambiado en B desde la activación: B partió del último respaldo y no debe pisar documentos más nuevos de A
+docker exec "$(C archivo-b)" test -e /config/acc-dr-inicio || { echo "! falta la marca de inicio del DR en archivo-b"; exit 1; }
+N=$(docker exec "$(C archivo-b)" sh -c 'cd /srv && find . -type f -newer /config/acc-dr-inicio ! -name .gns3_perms > /tmp/dr-lista; wc -l < /tmp/dr-lista')
+if [ "$N" -gt 0 ]; then docker exec "$(C archivo-b)" sh -c 'cd /srv && tar -cf - -T /tmp/dr-lista' | docker exec -i "$(C archivo)" tar -C /srv -xf -; fi; paso "archivo: $N documentos creados o cambiados en B"
 docker exec "$(C archivo)" sh -c 'chown -R user /srv 2>/dev/null; true'
 paso "archivo: $(docker exec "$(C archivo)" sh -c 'find /srv -type f ! -name ".*" | wc -l') documentos en A"
 
@@ -32,4 +35,6 @@ paso "portal.evervc.dev: HTTP $(curl -s -o /dev/null -w '%{http_code}' --max-tim
 paso "esperando 120 s de propagación de DNS en Cloudflare antes de devolver B a espera..."; sleep 120
 # 4) B vuelve a ser réplica
 docker exec "$(C portal-db-b)" sh -c 'mv /etc/acc/DR-ACTIVO /etc/acc/DR-finalizado-$(date +%Y%m%d%H%M) 2>/dev/null; true'
-paso "marca DR retirada: REINICIAR el nodo portal-db-b (reanuda la réplica) y APAGAR portal-b, authelia-b, gate-b, archivo-b"
+paso "marca DR retirada"
+nodo stop portal-b authelia-b gate-b archivo-b portal-db-b; nodo start portal-db-b
+paso "portal-db-b reiniciado (vuelve a ser réplica); portal-b, authelia-b, gate-b y archivo-b en espera"

@@ -54,3 +54,19 @@ Problemas encontrados en T11 y arreglos:
 | Matriz de zonas | 50 flujos (no cubría esto) | **55/55** + 2 suplantaciones rechazadas |
 
 No probado: el login completo en el navegador con TOTP tras el cambio.
+
+## Repetición con el laboratorio completo (23/11/2026 noche)
+| # | Resultado |
+|---|---|
+| T1 | 55/55 |
+| T2 (`demo.sh isp`: se apaga `wsw-a1`) | portal 0 s, sede 5,7 s, ADMIN 3,1 s |
+| T3 (`demo.sh energia`) | portal 1,8 s, ADMIN 5,6 s, sede 18,4 s; redundancia completa a los 168 s |
+| T8 (Site A aislado: `wsw-a1` y `wsw-a2` apagados) | primera respuesta desde B a los 69 s, sin errores desde los 125 s; login con dc2; cabeceras de confianza correctas (válida sí, falsa y vacía no); retorno con el trámite, 2 reportes (convertidos en tickets) y el documento creados en B; los demás archivos de A, idénticos (md5) |
+
+Hallazgos corregidos:
+- **cloudflared corría con HTTP/2**: la corrección de T2 (QUIC) estaba en git pero la imagen nunca se reconstruyó. Con HTTP/2 la primera repetición de T3 cortó el portal 116 s.
+- **T8 habría fallado**: `portal-b` y `gate-b` conservaban configuración anterior a los secretos de cabecera y el script no los reiniciaba; además ocultaba sus errores y cambiaba el DNS sin comprobar B.
+- **El retorno pisaba los documentos de A** con la copia restaurada en B: ahora solo vuelven los creados o cambiados en B.
+- Pausar un contenedor no simula su caída (el kernel sigue reenviando): `demo.sh` los apaga.
+- Reporte ciudadano sin GLPI: 10 s de espera → 3 s (corregido, no vuelto a medir en DR).
+- SLA S1: 11 h 29 min falsas (servicio padre atascado al crearlo con una alerta abierta); recreado.

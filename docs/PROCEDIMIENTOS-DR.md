@@ -2,8 +2,8 @@
 
 ## P-A · Pérdida total del Site A (probado en T8: RTO del portal 86 s)
 1. **Confirmar** la pérdida (Zabbix/monitor sin respuesta del Site A, sedes por `vti-b`, alerta *Sede N: túnel hacia Site A caído*).
-2. **Encender** en GNS3 los nodos en espera del Site B: `portal-b`, `authelia-b`, `gate-b`, `archivo-b`.
-3. `bash scripts/dr-activar-b.sh` — detiene la réplica (portal-db-b pasa a primaria con la marca `DR-ACTIVO`), configura B, restaura el archivo desde **nas-b**, cambia el DNS de Cloudflare al túnel B y verifica.
+2. (los nodos en espera del Site B los enciende el script)
+3. `bash scripts/dr-activar-b.sh` — enciende los nodos, detiene la réplica (portal-db-b pasa a primaria con la marca `DR-ACTIVO`), configura B, restaura el archivo desde **nas-b**, cambia el DNS de Cloudflare al túnel B y verifica.
 4. Esperar 1–2 min de propagación en Cloudflare (algunas peticiones fallan mientras tanto).
 5. Durante el DR: las sedes usan dc2 (DNS/Kerberos/LDAP) por el túnel al Site B; portal, archivo y login con MFA siguen operativos. **No disponibles** en B por diseño: escritorios ts1, LAM, Zabbix (monitor.evervc.dev) — dependen del Site A (Tabla 11: RTO de 24 h para servicios internos no críticos).
 6. **Pérdida prolongada (> 24 h)**: tomar los roles FSMO en dc2 (`samba-tool fsmo seize --role=all`) y, antes de reincorporar dc1, eliminarlo del dominio y volver a unirlo (no reintroducir un DC con roles tomados). En la prueba de 6 min no fue necesario: dc2 escribe en el AD con su propio pool de RID.
@@ -11,7 +11,9 @@
 ## Retorno al Site A
 1. Encender el borde del Site A (firewalls, switches WAN, cloudflared-a) y esperar a que `lab-check.sh` vea WAN y túneles.
 2. `bash scripts/dr-retorno-a.sh` — copia los datos creados en B (trámites y documentos) al Site A, devuelve el DNS y espera 120 s de propagación.
-3. **Reiniciar** `portal-db-b` (vuelve a ser réplica) y **apagar** `portal-b`, `authelia-b`, `gate-b`, `archivo-b`.
+3. El propio script reinicia `portal-db-b` (vuelve a ser réplica) y apaga `portal-b`, `authelia-b`, `gate-b`, `archivo-b`.
+
+⚠️ El retorno sustituye la base del portal de A por la de B: los trámites registrados en A después de la última réplica (≤ 1 h) se pierden (RPO).
 
 ## P-E · Corte de energía prolongado (generador no arranca) — apagado ordenado del Site A
 Con la autonomía de los SAI (Fase 3) en curso:
