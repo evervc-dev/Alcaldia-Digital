@@ -11,7 +11,7 @@ Qué crea:
   - Escenario web del portal público https://portal.evervc.dev (ruta completa Cloudflare -> túnel -> DMZ).
   - Alertas por correo a mailpit (ti@alcaldia.lab), tickets en GLPI (webhook) y mapa de red "Alcaldía Digital".
 """
-import json, os, sys, urllib.request
+import json, os, re, sys, urllib.request
 
 URL = os.environ.get("ZBX_URL", "http://10.10.20.33:8080/api_jsonrpc.php")
 ADMIN_PASS = os.environ["ZABBIX_ADMIN_PASS"]
@@ -268,6 +268,38 @@ for fw in ("fw-a1", "fw-a2", "fw-b"):
     if t: api("trigger.update", {"triggerid": t[0]["triggerid"], "opdata": "{ITEM.LASTVALUE2}"})
     trigger(hid, f"{fw}: el vigía del IDS no informa", f"nodata(/{fw}/ids.alertas,10m)=1", SEV["warning"],
             "El cron 'acc ids-vigia' del firewall no envía datos (¿Suricata o el cron detenidos?).")
+
+# ---------- Capacidad (Fase 4, Tabla 13; Fase 1 R01) ----------
+def macro(hid, m, v):
+    x = api("usermacro.get", {"hostids": hid, "filter": {"macro": m}, "output": ["hostmacroid"]})
+    if not x: api("usermacro.create", {"hostid": hid, "macro": m, "value": v})      # si existe se respeta (ensayos)
+def capacidad_srv(n, hid):
+    for k, t in (("acc.cpu", "CPU"), ("acc.mem", "Memoria")):
+        item(hid, None, f"Capacidad: {t} en uso", k, type=2, delay="0", value_type=0, units="%")
+        trigger(hid, f"{n}: {t} > 80 % durante 15 min", f"min(/{n}/{k},15m)>80", SEV["warning"], "Fase 1 R01: saturación. Revisar el proceso que consume y, si se mantiene, ampliar el servidor.")
+for fw, cap in (("fw-a1", "600"), ("fw-a2", "600"), ("fw-b", "400")):
+    hid = HOSTS[fw]; macro(hid, "{$WAN.MBPS}", cap); macro(hid, "{$WAN.VENTANA}", "15m"); capacidad_srv(fw, hid)
+    for i in (1, 2):
+        for d, t in (("in", "entrada"), ("out", "salida")):
+            item(hid, None, f"WAN{i}: tráfico de {t}", f"wan.{d}[{i}]", type=2, delay="0", value_type=0, units="bps",
+                 preprocessing=[{"type": 10, "params": "", "error_handler": 0, "error_handler_params": ""}, {"type": 1, "params": "8", "error_handler": 0, "error_handler_params": ""}])
+        item(hid, None, f"WAN{i}: proveedor en línea (1 = sí)", f"wan.enlinea[{i}]", type=2, delay="0")
+        trigger(hid, f"{fw}: enlace WAN{i} > 70 % durante 15 lecturas",
+                f"min(/{fw}/wan.in[{i}],{{$WAN.VENTANA}})>0.7*{{$WAN.MBPS}}*1000000 or min(/{fw}/wan.out[{i}],{{$WAN.VENTANA}})>0.7*{{$WAN.MBPS}}*1000000", SEV["warning"],
+                "Tabla 13: P3. Ocupación máxima de diseño 70 % (Fase 3 §6.1). Si se mantiene: subir la velocidad contratada (Fase 6, Tabla 7).")
+        trigger(hid, f"{fw}: proveedor WAN{i} caído", f"max(/{fw}/wan.enlinea[{i}],3m)=0 and count(/{fw}/wan.enlinea[{i}],3m)>=2", SEV["average"], "Tabla 13: P2 (un enlace). El tráfico sale por el otro proveedor: reclamar a la compañía.")
+    trigger(hid, f"{fw}: los DOS proveedores caídos", f"max(/{fw}/wan.enlinea[1],3m)=0 and max(/{fw}/wan.enlinea[2],3m)=0 and count(/{fw}/wan.enlinea[1],3m)>=2", SEV["high"], "Tabla 13: P1 (caen los dos). Evaluar la activación del DRP (Fase 5).")
+for n, h_ in list(HOSTS.items()):
+    if n in ("authelia", "gate", "portal", "archivo", "portal-db", "dc1", "dc2", "ts1", "lam", "zbx-db", "zbx-web", "glpi", "glpi-db", "nginx-dmz", "cloudflared-a", "nas-a", "nas-b", "portal-db-b", "nginx-dmz-b", "cloudflared-b"): capacidad_srv(n, h_)
+hid = HOSTS["sw-a1"]; item(hid, None, "Núcleo: puertos en uso (de 48)", "nucleo.puertos", type=2, delay="0")
+trigger(hid, "Núcleo: puertos en uso > 38 de 48 (80 %)", "last(/sw-a1/nucleo.puertos)>38", SEV["info"],
+        "Tabla 13: P4 (aviso, sin ticket). Siguiente paso del diseño: tercer switch. En la simulación cada servicio ocupa su propio puerto, por eso supera los 32 del diseño.")
+item(HOSTS["dc2"], None, "AD: réplica dc1-dc2 correcta (1 = sí)", "ad.replica", type=2, delay="0")
+trigger(HOSTS["dc2"], "AD: réplica entre dc1 y dc2 atrasada (> RPO 15 min)", "max(/dc2/ad.replica,15m)=0 and count(/dc2/ad.replica,15m)>=2", SEV["average"], "Tabla 13: P2. RPO de S1 = 15 min (Fase 2). Revisar el túnel A-B y 'samba-tool drs showrepl'.")
+for k in ("kit-sede-01", "kit-sede-02", "kit-sede-03"):      # enlace de cada sede: SNMP ya lo lee
+    macro(HOSTS[k], "{$WAN.MBPS}", "20"); macro(HOSTS[k], "{$WAN.VENTANA}", "15m")
+    ks = [i["key_"] for i in api("item.get", {"hostids": HOSTS[k], "output": ["key_", "name"], "search": {"key_": "net.if."}}) if re.match(r"Interface eth0\(.*\): Bits (received|sent)$", i["name"]) and i["key_"].startswith(("net.if.in[", "net.if.out["))]
+    if ks: trigger(HOSTS[k], f"{k}: enlace de la sede > 70 % durante 15 min", " or ".join(f"min(/{k}/{x},{{$WAN.VENTANA}})>0.7*{{$WAN.MBPS}}*1000000" for x in ks), SEV["warning"], "Tabla 13: P3. Capacidad supuesta de 20 Mbps por sede (la Fase 3 pide 0.74).")
 
 # ---------- Sala de cómputo simulada (Fase 3 §4 y Fase 4 Tabla 13): UPS (tarjeta de red), generador y ambiente ----------
 # GNS3 no emula la energía: scripts/sensores.py (systemd --user acc-sensores) envía lecturas por trapper cada minuto

@@ -4,6 +4,7 @@
   until [ -s /etc/acc/zbx.env ]; do sleep 2; done
   set -a; . /etc/acc/zbx.env; set +a
   # comprobaciones externas (F9): el script vive en el volumen /etc/acc; el enlace se pierde al recrear el contenedor
+  mkdir -p /usr/lib/zabbix/alertscripts; cp /opt/acc/acc-correo.sh /usr/lib/zabbix/alertscripts/ 2>/dev/null; chmod 755 /usr/lib/zabbix/alertscripts/*.sh 2>/dev/null   # correo a responsables
   mkdir -p /usr/lib/zabbix/externalscripts; for f in /etc/acc/*.sh; do [ -f "$f" ] && ln -sf "$f" /usr/lib/zabbix/externalscripts/; done
   # el log lo abre el propio usuario zabbix: nginx reabre /dev/stdout y falla si el fd pertenece a root
   while true; do su-exec zabbix sh -c "exec $ACC_CMD >> /tmp/zabbix-acc.log 2>&1"; echo "$(date) reinicio" >> /tmp/zabbix-acc.log; sleep 5; done

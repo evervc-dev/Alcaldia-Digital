@@ -302,10 +302,11 @@ def confianza(ip):
     return any(a in n for n in CONFIANZA)
 def zabbix(datos):
     body = json.dumps({"request": "sender data", "data": [{"host": HOST, "key": k, "value": str(v)} for k, v in datos.items()]}).encode()
-    try:
-        with socket.create_connection(("10.10.20.30", 10051), timeout=5) as s:
-            s.sendall(b"ZBXD\x01" + struct.pack("<II", len(body), 0) + body); s.recv(1024)
-    except OSError: pass
+    for z in ("10.10.20.30",) + (("10.20.20.30",) if HOST == "fw-b" else ()):   # fw-b avisa también al Zabbix del Site B (DR)
+        try:
+            with socket.create_connection((z, 10051), timeout=4) as s:
+                s.sendall(b"ZBXD\x01" + struct.pack("<II", len(body), 0) + body); s.recv(1024)
+        except OSError: pass
 size = os.path.getsize(EVE) if os.path.exists(EVE) else 0
 try: pos = int(open(POS).read())
 except (OSError, ValueError): pos = size          # primera vez: solo lo nuevo
@@ -330,6 +331,27 @@ subprocess.run(["/sbin/pfctl", "-t", TABLA, "-T", "expire", "3600"], capture_out
 r = subprocess.run(["/sbin/pfctl", "-t", TABLA, "-T", "show"], capture_output=True, text=True)
 datos = {"ids.alertas": n, "ids.bloqueadas": len(r.stdout.split()) if r.returncode == 0 else 0}
 if ultima: datos["ids.ultima"] = ultima[:250]
+# Capacidad (Fase 4, Tabla 13): bytes de cada WAN, estado de los proveedores, CPU y memoria
+def cmd(*a):
+    try: return subprocess.run(a, capture_output=True, text=True, timeout=15).stdout
+    except Exception: return ""
+for i, ifn in ((1, "vtnet0"), (2, "vtnet1")):
+    for l in cmd("/usr/bin/netstat", "-ibn", "-I", ifn).splitlines():
+        c = l.split()
+        if len(c) >= 11 and c[2].startswith("<Link"): datos[f"wan.in[{i}]"], datos[f"wan.out[{i}]"] = c[7], c[10]
+try:
+    for g in json.loads(cmd("/usr/local/sbin/pluginctl", "-r", "return_gateways_status"))["dpinger"].values():
+        if g.get("name") in ("WAN1_GW", "WAN2_GW"): datos[f"wan.enlinea[{g['name'][3]}]"] = int(g.get("status") == "none")
+except Exception: pass
+try:
+    cp = [int(x) for x in cmd("/sbin/sysctl", "-n", "kern.cp_time").split()]
+    try: ant = json.load(open("/var/db/acc-cpu.json"))
+    except (OSError, ValueError): ant = None
+    json.dump(cp, open("/var/db/acc-cpu.json", "w"))
+    if ant and sum(cp) > sum(ant): datos["acc.cpu"] = round(100 * (1 - (cp[4] - ant[4]) / (sum(cp) - sum(ant))), 1)
+    v = [int(x) for x in cmd("/sbin/sysctl", "-n", "hw.physmem", "hw.pagesize", "vm.stats.vm.v_free_count", "vm.stats.vm.v_inactive_count", "vm.stats.vm.v_laundry_count").split()]
+    datos["acc.mem"] = round(100 * (1 - v[1] * (v[2] + v[3] + v[4]) / v[0]), 1)
+except Exception: pass
 zabbix(datos)
 PYS
     );
