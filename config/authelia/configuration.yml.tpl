@@ -1,5 +1,5 @@
 # Authelia (S1 identidad web): MFA TOTP sobre el AD. Plantilla: los ${...} los rellena scripts/services-setup.sh desde .env.
-theme: auto
+theme: light
 certificates_directory: '/config/certs/'   # CA del laboratorio (config/pki/ca.crt)
 server:
   address: 'tcp://0.0.0.0:9091/'

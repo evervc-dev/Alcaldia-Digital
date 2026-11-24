@@ -102,23 +102,35 @@ def authelia(headers, url=None):
     try: r = urllib.request.build_opener(N).open(urllib.request.Request(AUTHELIA + "/api/authz/auth-request", headers=f), timeout=5); return r.status, r.headers
     except urllib.error.HTTPError as e: return e.code, e.headers
 h = html.escape
-def pagina(t, b): return (f'<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>{t}</title><style>body{{font-family:sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;line-height:1.5}}'
-    f'table{{border-collapse:collapse;width:100%}}td,th{{border:1px solid #ccc;padding:.4rem;text-align:left}}input,select,button{{padding:.35rem;margin:.1rem}}</style><body><h1>{t}</h1>{b}</body></html>').encode()
+try: EMBLEMA = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "emblema.svg")).read()
+except OSError: EMBLEMA = ""
+CSS = """:root{--az:#111E60;--ce:#2F6FDE;--gris:#5C6584;--linea:#DCE2F0;color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#F4F6FB;color:#1B2240;font:16px/1.55 system-ui,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.av{background:#FFF4D6;color:#5B4300;font-size:.84rem;text-align:center;padding:.4rem 1rem}header{background:#fff;border-bottom:1px solid var(--linea)}.an{max-width:920px;margin:0 auto;padding:0 18px}header .an{display:flex;gap:.7rem;align-items:center;padding-top:.7rem;padding-bottom:.7rem}header svg{width:54px;height:54px}header b{font:400 1.25rem Georgia,"Liberation Serif",serif;letter-spacing:.09em;color:var(--az)}
+main.an{padding-top:1.6rem;padding-bottom:3rem}a{color:#1C2F8A}h1{font:400 clamp(1.6rem,4.5vw,2.2rem)/1.2 Georgia,"Liberation Serif",serif;color:var(--az);margin:0 0 .8rem}h2{font-size:1.15rem;color:var(--az);margin:0 0 .8rem}.t{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:1.2rem;margin:0 0 1.1rem}.msg{background:#E8EDF9;border-radius:10px;padding:.75rem 1rem;color:var(--az)}
+.tb{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.94rem}td,th{border-bottom:1px solid var(--linea);padding:.55rem;text-align:left}th{font-size:.82rem;color:var(--gris)}label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.8rem}input,select{font:inherit;padding:.55rem .7rem;border:1px solid #B9C3DC;border-radius:9px;background:#fff;color:inherit}label>input,label>select{display:block;width:100%;margin-top:.3rem}
+button{font:inherit;font-weight:600;border:0;border-radius:9px;background:var(--ce);color:#fff;padding:.6rem 1.05rem;cursor:pointer}button:hover{background:#2359BB}button.r{background:#B3261E}.g{display:grid;grid-template-columns:1fr 1fr 120px;gap:0 1rem}.dias{display:flex;gap:.3rem;flex-wrap:wrap}.dias label{margin:0;cursor:pointer}.dias input{position:absolute;opacity:0}.dias span{display:block;width:38px;text-align:center;padding:.4rem 0;border-radius:9px;background:#E8EDF9;color:var(--gris)}.dias input:checked+span{background:var(--az);color:#fff}.dias input:focus-visible+span,button:focus-visible{outline:3px solid var(--ce);outline-offset:2px}
+.ho{display:flex;gap:.9rem;flex-wrap:wrap;align-items:center;padding:.8rem 0;border-top:1px solid var(--linea)}.ho b{min-width:110px}.n{color:var(--gris);font-size:.9rem}@media(max-width:640px){.g{grid-template-columns:1fr}}"""
+def pagina(t, b): return (f'<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t} · Alcaldía Digital</title><style>{CSS}</style></head><body><div class="av">Proyecto académico (simulación). No es un sitio oficial del Gobierno.</div>'
+    f'<header><div class="an">{EMBLEMA}<b>ALCALDÍA DIGITAL</b></div></header><main class="an"><h1>{t}</h1>{b}</main></body></html>').encode()
+NOMBRE_G = {"funcionarios": "Empleados", "rol-soporte": "Soporte"}
 def panel(u, rol, msg=""):
-    ho, x = politica(True); fh = lambda s: datetime.datetime.fromtimestamp(s, TZ).strftime("%d/%m %H:%M")
-    b = f"<p>Sesión: <b>{h(u)}</b> ({rol})</p>" + (f"<p><b>{h(msg)}</b></p>" if msg else "") + "<h2>Accesos de emergencia activos</h2><table><tr><th>Para</th><th>Hasta</th><th>Motivo</th><th>Autorizó</th><th></th></tr>"
+    ho, x = politica(True); fh = lambda s: datetime.datetime.fromtimestamp(s, TZ).strftime("%d/%m %H:%M"); filas = ""
     for e in x:
         if e.get("hasta", 0) > time.time():
-            q = f'<form method="post"><input type="hidden" name="accion" value="revocar"><input type="hidden" name="id" value="{h(e["id"])}"><button>Revocar</button></form>' if rol == "rol-admin" or e.get("por") == u else ""
-            b += f"<tr><td>{h(e['para'])}</td><td>{fh(e['hasta'])}</td><td>{h(e['motivo'])}</td><td>{h(e['por'])}</td><td>{q}</td></tr>"
+            q = f'<form method="post"><input type="hidden" name="accion" value="revocar"><input type="hidden" name="id" value="{h(e["id"])}"><button class="r">Revocar</button></form>' if rol == "rol-admin" or e.get("por") == u else ""
+            filas += f"<tr><td>{h(e['para'])}</td><td>{fh(e['hasta'])}</td><td>{h(e['motivo'])}</td><td>{h(e['por'])}</td><td>{q}</td></tr>"
+    b = f"<p>Sesión: <b>{h(u)}</b> ({'Administrador' if rol == 'rol-admin' else 'TI'}) · <a href='/lam/'>Ir a LAM</a></p>" + (f'<p class="msg" role="status">{h(msg)}</p>' if msg else "")
+    b += '<section class="t"><h2>Accesos de emergencia activos</h2>' + (f'<div class="tb"><table><tr><th>Para</th><th>Hasta</th><th>Motivo</th><th>Autorizó</th><th></th></tr>{filas}</table></div>' if filas else '<p class="n">Ninguno en este momento.</p>') + "</section>"
     quien = '<option value="grupo:rol-soporte">Todo Soporte</option>' + ('<option value="grupo:funcionarios">Todos los empleados</option>' if rol == "rol-admin" else "")
-    b += (f'</table><h2>Dar acceso de emergencia</h2><form method="post"><input type="hidden" name="accion" value="dar"><select name="para">{quien}<option value="usuario">Una persona…</option></select>'
-          f'<input name="usuario" placeholder="usuario (si es una persona)"><input name="horas" type="number" min="1" max="{MAX_H[rol]}" value="4" required> horas (máx. {MAX_H[rol]})<br><input name="motivo" required minlength="8" maxlength="200" size="60" placeholder="Motivo"><button>Dar acceso</button></form><h2>Horario normal</h2>')
+    b += (f'<section class="t"><h2>Dar acceso de emergencia</h2><form method="post"><input type="hidden" name="accion" value="dar"><div class="g"><label>Para<select name="para">{quien}<option value="usuario">Una persona…</option></select></label>'
+          f'<label>Usuario (si es una persona)<input name="usuario" placeholder="nombre de usuario"></label><label>Horas (máx. {MAX_H[rol]})<input name="horas" type="number" min="1" max="{MAX_H[rol]}" value="4" required></label></div>'
+          f'<label>Motivo<input name="motivo" required minlength="8" maxlength="200"></label><button>Dar acceso</button><p class="n">Caduca solo, abre un ticket P1 y avisa por correo.</p></form></section><section class="t"><h2>Horario normal</h2>')
     for g, v in ho["horarios"].items():
-        if rol != "rol-admin": b += f"<p><b>{h(g)}</b>: {h(texto(v))}</p>"; continue
-        ch = "".join(f'<label><input type="checkbox" name="d" value="{i}" {"checked" if i in v["dias"] else ""}>{n}</label> ' for i, n in enumerate("L M X J V S D".split(), 1))
-        b += f'<form method="post"><input type="hidden" name="accion" value="horario"><input type="hidden" name="grupo" value="{h(g)}"><b>{h(g)}</b> {ch}<input type="time" name="desde" value="{v["desde"]}"> a <input type="time" name="hasta" value="{v["hasta"]}"><button>Guardar</button></form>'
-    return pagina("Accesos del personal", b + "<p>rol-admin, rol-ti y acceso-24h no tienen horario.</p>")
+        n = NOMBRE_G.get(g, g)
+        if rol != "rol-admin": b += f'<div class="ho"><b>{h(n)}</b><span>{h(texto(v))}</span></div>'; continue
+        ch = "".join(f'<label><input type="checkbox" name="d" value="{i}" {"checked" if i in v["dias"] else ""}><span title="{t}">{t[0] if t != "Miércoles" else "X"}</span></label>' for i, t in enumerate("Lunes Martes Miércoles Jueves Viernes Sábado Domingo".split(), 1))
+        b += f'<form method="post" class="ho"><input type="hidden" name="accion" value="horario"><input type="hidden" name="grupo" value="{h(g)}"><b>{h(n)}</b><div class="dias">{ch}</div><span><input type="time" name="desde" aria-label="Desde" value="{v["desde"]}"> a <input type="time" name="hasta" aria-label="Hasta" value="{v["hasta"]}"></span><button>Guardar</button></form>'
+    return pagina("Accesos del personal", b + '<p class="n">Los administradores, TI y el grupo acceso-24h no tienen horario.</p></section>')
 def accion(u, rol, f):
     a = f.get("accion", [""])[0]; v = lambda k: f.get(k, [""])[0].strip()
     if a == "dar":

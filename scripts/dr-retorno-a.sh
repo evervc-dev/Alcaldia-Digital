@@ -20,13 +20,14 @@ docker exec "$(C portal-db)" /etc/acc/respaldo.sh ahora | sed 's/^/    respaldo 
 B() { docker exec -i "$(C portal-db-b)" sh -c '. /etc/acc/pg.env; PGPASSWORD=$POSTGRES_PASSWORD psql -q -tA -v ON_ERROR_STOP=1 -h 127.0.0.1 -U $POSTGRES_USER -d portal'; }
 A() { docker exec -i "$(C portal-db)" sh -c '. /etc/acc/pg.env; PGPASSWORD=$POSTGRES_PASSWORD psql -q -tA -v ON_ERROR_STOP=1 -h 127.0.0.1 -U $POSTGRES_USER -d portal'; }
 [ "$(echo "select to_regclass('dr_base.tramites') is not null" | B)" = t ] || { echo "! falta la foto de partida (dr_base) en portal-db-b: comparar a mano antes de volver"; exit 1; }
-for t in tramites reportes; do
+for t in tramites reportes tramites_historial; do
+  K=$([ $t = tramites_historial ] && echo id || echo folio)
   COL=$(echo "select string_agg(column_name,',' order by ordinal_position) from information_schema.columns where table_schema='public' and table_name='$t'" | B)
-  SETS=$(tr ',' '\n' <<<"$COL" | grep -v '^folio$' | sed 's/.*/&=excluded.&/' | paste -sd,)
+  SETS=$(tr ',' '\n' <<<"$COL" | grep -vx "$K" | sed 's/.*/&=excluded.&/' | paste -sd,)
   N=$(echo "select count(*) from (select * from public.$t except select * from dr_base.$t) x" | B)
   { echo "begin; create temp table x (like public.$t) on commit drop; copy x ($COL) from stdin;"
     echo "copy (select $COL from public.$t except select $COL from dr_base.$t) to stdout" | B; echo '\.'
-    echo "insert into public.$t ($COL) select $COL from x on conflict (folio) do update set $SETS; commit;"; } | A
+    echo "insert into public.$t ($COL) select $COL from x on conflict ($K) do update set $SETS; commit;"; } | A
   paso "BD: $t: $N creados o cambiados en B, llevados a A (total en A: $(echo "select count(*) from public.$t" | A))"
 done
 { echo "begin; create temp table x (like authelia.totp_configurations) on commit drop; alter table x drop column id; copy x (created_at,last_used_at,username,issuer,algorithm,digits,period,secret) from stdin;"

@@ -1,0 +1,8 @@
+/* Identidad visual de Alcaldía Digital sobre el inicio de sesión (Authelia). Lo sirve e inyecta nginx-dmz. */
+[data-theme=light]{--primary:#2F6FDE;--ring:#2F6FDE;--background:#F4F6FB;--foreground:#1B2240;--accent:#E8EDF9;--accent-foreground:#111E60;--border:#B9C3DC;--input:#B9C3DC;--custom-loading-bar:#111E60}
+body{background:#F4F6FB!important;font-family:system-ui,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+body::before{content:"Proyecto académico (simulación). No es un sitio oficial del Gobierno.";display:block;background:#FFF4D6;color:#5B4300;font-size:.84rem;text-align:center;padding:.4rem 1rem}
+#root img{max-width:210px!important;width:210px!important;height:auto!important}
+#root h1,#root h2,#root h5{color:#111E60}
+#root button[type=submit],#sign-in-button{text-transform:none;font-weight:600;border-radius:9px}
+#root input{border-radius:9px;background:#fff}

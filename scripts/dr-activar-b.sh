@@ -31,7 +31,7 @@ paso "portal-db-b: réplica detenida, BD en modo primario (último dato: $(docke
 # foto de partida: al volver solo se llevan a A las filas creadas o cambiadas en B (dr-retorno-a.sh)
 if [ $YA = 0 ]; then docker exec -i "$(C portal-db-b)" sh -c '. /etc/acc/pg.env; PGPASSWORD=$POSTGRES_PASSWORD psql -q -v ON_ERROR_STOP=1 -h 127.0.0.1 -U $POSTGRES_USER -d portal' <<'SQL'
 set client_min_messages=warning; drop schema if exists dr_base cascade; create schema dr_base;
-create table dr_base.tramites as table public.tramites; create table dr_base.reportes as table public.reportes;
+create table dr_base.tramites as table public.tramites; create table dr_base.reportes as table public.reportes; create table dr_base.tramites_historial as table public.tramites_historial;
 create table dr_base.totp as select username, created_at from authelia.totp_configurations;
 SQL
 paso "foto de partida de la BD del portal (para el retorno sin pérdidas)"; fi

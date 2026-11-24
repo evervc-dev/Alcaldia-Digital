@@ -25,6 +25,7 @@ if [ -n "${SMTP_USER:-}" ] && [ -n "${SMTP_PASS:-}" ]; then   # correo REAL (có
   export NOTIFIER="  disable_startup_check: true
   smtp:
     address: 'submission://${SMTP_HOST:-smtp.gmail.com}:${SMTP_PORT:-587}'
+    timeout: '30s'   # redes lentas (24/11: los códigos no salían con 5 s)
     username: '$SMTP_USER'
     password: '$SMTP_PASS'
     sender: 'Alcaldia Digital <$SMTP_USER>'
@@ -42,6 +43,7 @@ t=open("config/authelia/configuration.yml.tpl").read()
 sys.stdout.write(re.sub(r"\$\{(\w+)\}", lambda m: os.environ[m.group(1)], t))
 PY2
 put $AUTH /config/certs/ca.crt < config/pki/ca.crt
+for x in logo.png favicon.ico; do put $AUTH /config/assets/$x < config/authelia/assets/$x; done
 for l in es en; do put $AUTH /config/assets/locales/$l/portal.json < config/authelia/assets/locales/$l/portal.json; done
 fi
 # --- LAM, Zabbix y GLPI (en B quedan en espera: se encienden y restauran con dr-servicios-b.sh) ---
