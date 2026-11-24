@@ -31,8 +31,8 @@
 1. Enciende el PC. No hace falta preparar nada del host: módulos, red NAT de libvirt, ufw, busybox y `gns3_server.conf` ya son persistentes.
 2. Abre la GUI de GNS3 → **File → Open project → ACC-Lab**.
 3. **▶ Start all**.
-   - Después **detén** los 4 nodos *en espera* del Site B (`portal-b`, `authelia-b`, `gate-b`, `archivo-b`; solo se encienden en una recuperación ante desastre) y la cinta **`tape`**, que debe estar apagada (solo se enciende para grabar un cartucho). Si se te olvida, la tarea horaria la apaga sola en cuanto termina el cartucho del arranque (como mucho 1 h).
-4. Espera unos **4 min**. En ese tiempo arrancan los OPNsense, suben los túneles A↔B y de las sedes, Samba, Authelia y Zabbix.
+   - Después ejecuta `bash scripts/espera-b.sh`: apaga los 10 nodos *en espera* del Site B y la cinta **`tape`**. Los Windows, apágalos si no los usas (siempre desde dentro).
+4. Espera unos **6 min** (a los 5 salen los respaldos). En ese tiempo arrancan los OPNsense, suben los túneles A↔B y de las sedes, Samba, Authelia y Zabbix.
 5. Comprueba el laboratorio:
    ```bash
    cd ~/Documents/acc-project/Alcaldia-Digital && bash scripts/lab-check.sh
@@ -46,7 +46,7 @@
 |---|---|
 | Portal público | https://portal.evervc.dev |
 | Archivo y funcionarios, con MFA y horario | https://archivo.evervc.dev |
-| Monitoreo | https://monitor.evervc.dev (PIN de Access → `Admin` + `ZABBIX_ADMIN_PASS`) |
+| Monitoreo | https://monitor.evervc.dev (PIN de Access → login con MFA → cuenta del AD; rescate: `Admin`) |
 | LAM y escritorios RDP | Solo con **WARP** conectado: https://lam.evervc.dev y RDP a `10.10.20.40` |
 | Puesto unido al dominio | En GNS3, clic derecho en `puesto-01` → Console (VNC) |
 
