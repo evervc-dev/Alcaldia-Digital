@@ -12,7 +12,7 @@ if [ -s /etc/acc/tunnel.token ]; then
   echo quic > /tmp/protocolo
   ( while true; do cloudflared tunnel --no-autoupdate --metrics 127.0.0.1:20241 --protocol "$(cat /tmp/protocolo)" run --token "$(cat /etc/acc/tunnel.token)" >> /var/log/cloudflared.log 2>&1; sleep 2; done ) &
   ( n=0; sleep 15; while true; do sleep 5
-      if curl -sf -m 3 -o /dev/null http://127.0.0.1:20241/ready; then [ $n -gt 0 ] && n=$((n-1)); else n=$((n+1)); fi
+      if curl -sf -m 3 -o /dev/null http://127.0.0.1:20241/ready; then [ $n -gt 0 ] && n=$((n-1)); elif curl -sf -m 4 -o /dev/null https://1.1.1.1/cdn-cgi/trace; then n=$((n+1)); fi   # sin Internet no se cambia: no es culpa del protocolo
       if [ $n -ge 8 ]; then n=0
         if [ "$(cat /tmp/protocolo)" = quic ]; then echo http2 > /tmp/protocolo; else echo quic > /tmp/protocolo; fi
         echo "$(date -u +%FT%TZ) ACC túnel sin conexiones: se cambia a $(cat /tmp/protocolo)" >> /var/log/cloudflared.log

@@ -40,8 +40,8 @@ En las sedes: LAN 10.100.N.0/24, GW .1 (kit), DHCP .100–.199; `pc-0N-a` → .1
 | portal | 10.10.20.20 | 10.20.20.20* |
 | portal-db | 10.10.20.22 | 10.20.20.22 (réplica) |
 | archivo | 10.10.20.21 | 10.20.20.21 |
-| zbx-server / zbx-web / zbx-db | 10.10.20.30 / .33 / .34 | — (respaldo diario de la BD a nas-b) |
-| glpi / glpi-db (mesa de servicio) | 10.10.20.31 / 10.10.20.35 | — (respaldo diario a nas-a/nas-b) |
+| zbx-server / zbx-web / zbx-db | 10.10.20.30 / .33 / .34 | 10.20.20.30 / .33 / .34 (espera) |
+| glpi / glpi-db (mesa de servicio) | 10.10.20.31 / 10.10.20.35 | 10.20.20.31 / .35 (espera) |
 | mailpit | 10.10.20.32 | — |
 | nginx-dmz | 10.10.30.10 | 10.20.30.10 |
 | cloudflared | 10.10.30.11 | 10.20.30.11 |
@@ -106,4 +106,4 @@ Todo bloqueo queda registrado (log en OPNsense → syslog → Zabbix). Suricata 
 | 1 | 100.64.1.2/30 (isp1 eth3) | 203.0.113.251 | 10.100.1.0/24 · .1 | 172.16.1.0/30 · .4/30 · .8/30 |
 | 2 | 100.64.2.2/30 (isp2 eth3) | 198.51.100.252 | 10.100.2.0/24 · .1 | 172.16.2.0/30 · .4/30 · .8/30 |
 | 3 | 100.64.3.2/30 (isp1 eth4) | 203.0.113.253 | 10.100.3.0/24 · .1 | 172.16.3.0/30 · .4/30 · .8/30 |
-| lam (gestión identidades) | — | — | 10.10.20.50 (VLAN 20) | solo vía WARP |
+| lam (gestión identidades) | — | — | 10.10.20.50 (VLAN 20); en B 10.20.20.50 (espera) | solo vía WARP |

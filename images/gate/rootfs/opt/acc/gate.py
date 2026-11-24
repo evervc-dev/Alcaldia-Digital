@@ -79,7 +79,7 @@ def avisar(titulo, cuerpo, p1=True):
         except Exception as ex: log(f"aviso por correo falló: {ex}")
         if not (p1 and E("GLPI_PASS")): return
         try:
-            U = "http://10.10.20.31/apirest.php"
+            U = E("GLPI_URL", "http://10.10.20.31/apirest.php")
             def r(p, b=None, h=None): return json.loads(urllib.request.urlopen(urllib.request.Request(U + p, json.dumps(b).encode() if b else None, {"Content-Type": "application/json", **(h or {})}), timeout=10).read() or "null")
             tk = r("/initSession", h={"Authorization": "Basic " + base64.b64encode(("accesos:" + E("GLPI_PASS")).encode()).decode()})["session_token"]
             log(f"ticket GLPI #{r('/Ticket', {'input': {'name': titulo, 'content': html.escape(cuerpo).replace(chr(10), '<br>'), 'type': 1, 'urgency': 5, 'impact': 5}}, {'Session-Token': tk})['id']}")

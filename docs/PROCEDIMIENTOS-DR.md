@@ -5,15 +5,15 @@
 2. (los nodos en espera del Site B los enciende el script)
 3. `bash scripts/dr-activar-b.sh` — enciende los nodos, detiene la réplica (portal-db-b pasa a primaria con la marca `DR-ACTIVO`), configura B, restaura el archivo desde **nas-b**, cambia el DNS de Cloudflare al túnel B y verifica.
 4. Esperar 1–2 min de propagación en Cloudflare (algunas peticiones fallan mientras tanto).
-5. Durante el DR: las sedes usan dc2 (DNS/Kerberos/LDAP) por el túnel al Site B; portal, archivo y login con MFA siguen operativos. **No disponibles** en B por diseño: escritorios ts1, LAM, Zabbix (monitor.evervc.dev) — dependen del Site A (Tabla 11: RTO de 24 h para servicios internos no críticos).
+5. Después de portal, archivo y login, el script enciende en B **Zabbix, GLPI y LAM** (`dr-servicios-b.sh`): restaura sus datos del último respaldo de nas-b (RPO 24 h y 4 h), cambia `monitor` y `mesa` a B y WARP al túnel B. En Zabbix quedan en pausa los equipos del Site A (menos fw-a1 y nas-a) y se vigilan los de B; los tickets van al GLPI de B. **No disponibles** en B: escritorios (ts1) y el correo de alertas. Medido el 24/11: portal y login restaurados primero; los tres servicios listos a los 74 s del corte.
 6. **Pérdida prolongada (> 24 h)**: tomar los roles FSMO en dc2 (`samba-tool fsmo seize --role=all`) y, antes de reincorporar dc1, eliminarlo del dominio y volver a unirlo (no reintroducir un DC con roles tomados). En la prueba de 6 min no fue necesario: dc2 escribe en el AD con su propio pool de RID.
 
 ## Retorno al Site A
 1. Encender el borde del Site A (firewalls, switches WAN, cloudflared-a) y esperar a que `lab-check.sh` vea WAN y túneles.
-2. `bash scripts/dr-retorno-a.sh` — copia los datos creados en B (trámites y documentos) al Site A, devuelve el DNS y espera 120 s de propagación.
-3. El propio script reinicia `portal-db-b` (vuelve a ser réplica) y apaga `portal-b`, `authelia-b`, `gate-b`, `archivo-b`.
+2. `bash scripts/dr-retorno-a.sh` — lleva a A **solo** los trámites, reportes y TOTP creados o cambiados en B, los documentos nuevos y los tickets abiertos por personas; **nada de lo registrado en A se borra**. Devuelve DNS y WARP, espera 120 s y deja B en espera.
+3. El histórico de Zabbix del DR no vuelve (RPO de S4: 24 h); los tickets automáticos de Zabbix en B tampoco (se informa cuántos hubo).
 
-⚠️ El retorno sustituye la base del portal de A por la de B: los trámites registrados en A después de la última réplica (≤ 1 h) se pierden (RPO).
+Si se activa dos veces sin retorno, la segunda conserva lo de B y no restaura encima. `lab-check.sh` avisa si el DR sigue activo.
 
 ## P-E · Corte de energía prolongado (generador no arranca) — apagado ordenado del Site A
 Con la autonomía de los SAI (Fase 3) en curso:

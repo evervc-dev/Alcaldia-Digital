@@ -140,6 +140,7 @@ $rule = function ($ifn, $action, $descr, $extra = []) use ($f, &$seq) {
 $rule('opt4', 'pass', 'ADMIN: acceso total (personal del centro)', ['log' => '0']);
 $rule('lan',  'block', 'GESTION -> ADMIN bloqueado', ['destination_net' => 'opt4']);
 $rule('lan',  'pass', 'GESTION: gestión, NTP y actualizaciones', ['log' => '0']);
+$rule('opt2', 'pass', 'MONITOREO (DR): zbx-server-b -> todos los equipos', ['source_net' => '10.20.20.30/32', 'log' => '0']);
 $rule('opt2', 'pass', 'SERVIDORES -> GESTION (syslog/SNMP traps)', ['destination_net' => 'lan']);
 $rule('opt2', 'pass', 'SERVIDORES -> Internet (actualizaciones)', ['destination_net' => '10.0.0.0/8', 'destination_not' => '1', 'log' => '0']);
 $rule('opt2', 'pass', 'SERVIDORES -> otro sitio (réplicas)', ['destination_net' => '10.10.0.0/16', 'log' => '0']);

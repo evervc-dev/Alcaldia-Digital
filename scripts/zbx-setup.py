@@ -181,6 +181,13 @@ trigger(hid, "portal-db-b: no se puede comprobar la réplica", f"nodata(/portal-
 servicios("nginx-dmz-b", "10.20.30.10", B, [("HTTP", "http", 80)], "Proxy DMZ del Site B (espera).")
 servicios("cloudflared-b", "10.20.30.11", B, [], "Conector Cloudflare del Site B (DR).")
 nas("nas-b", "10.20.60.10", B)
+# Nodos que en B solo funcionan en DR: aquí quedan DESACTIVADOS; el Zabbix de B los activa (dr-servicios-b.sh)
+for n, ip, chk, d in (("portal-b", "10.20.20.20", [("Portal ciudadano", "http", 8000)], "Portal (DR)."), ("authelia-b", "10.20.20.11", [("Authelia (MFA)", "http", 9091)], "SSO + TOTP (DR)."),
+                      ("gate-b", "10.20.20.13", [("horario-gate", "http", 9200)], "Horario y rol (DR)."), ("archivo-b", "10.20.20.21", [("Archivo (filebrowser)", "http", 80)], "Archivo (DR)."),
+                      ("zbx-web-b", "10.20.20.33", [("Frontend Zabbix", "http", 8080)], "Interfaz de Zabbix (DR)."), ("zbx-db-b", "10.20.20.34", [("PostgreSQL Zabbix", "tcp", 5432)], "BD de Zabbix (DR)."),
+                      ("glpi-b", "10.20.20.31", [("GLPI (mesa de servicio)", "http", 80)], "Mesa de servicio (DR)."), ("glpi-db-b", "10.20.20.35", [("MariaDB GLPI", "tcp", 3306)], "BD de GLPI (DR)."),
+                      ("lam-b", "10.20.20.50", [("LAM (gestión de identidades)", "http", 80)], "Solo vía WARP (DR).")):
+    h_, _ = servicios(n, ip, B, chk, d); HOSTS.pop(n); api("host.update", {"hostid": h_, "status": 1})
 
 # ---------- Enlaces WAN y túneles A<->B ----------
 W = "Enlaces WAN"
