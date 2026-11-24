@@ -29,7 +29,7 @@ Camino de energía: **A** = UPS A / circuito A; **B** = UPS B / circuito B; **AB
 | Nodo | Plantilla | Energía | Interfaces |
 |---|---|---|---|
 | fw-b | ACC-OPNsense | A | vtnet0 WAN1, vtnet1 WAN2, vtnet2 → sw-b1 |
-| sw-b1, sw-b2 | ACC-OVS | A | sw-b1 ↔ sw-b2 |
+| sw-b1 | ACC-OVS | A | eth1 trunk fw-b; acceso desde eth3 |
 | dc2 | ACC-Samba-DC | A | eth0 → sw-b1 eth4, VLAN 20, 10.20.20.10 |
 | adm-pc-b | ACC-PC | A | eth0 → sw-b1 eth3, VLAN 40, 10.20.40.50 |
 | portal-db-b, portal-b*, archivo-b, nginx-dmz-b, cloudflared-b, nas-b, tape* | varias | A | eth0 (un solo enlace) |

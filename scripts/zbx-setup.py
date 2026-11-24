@@ -168,7 +168,7 @@ nas("nas-a", "10.10.60.10", A)
 # ---------- Site B ----------
 B = "Site B"
 servicios("fw-b", "10.20.40.1", B, [("GUI OPNsense", "https", 443)], "OPNsense del Site B (Tier I, DR en caliente).")
-for n, ip in (("sw-b1", "10.20.10.11"), ("sw-b2", "10.20.10.12")):
+for n, ip in (("sw-b1", "10.20.10.11"),):
     servicios(n, ip, B, [], "Switch Open vSwitch del Site B.")
 servicios("dc2", "10.20.20.10", B, [("DNS", "tcp", 53), ("Kerberos", "tcp", 88), ("LDAP", "ldap", 389)], "Samba AD DC secundario.")
 hid, _ = servicios("portal-db-b", "10.20.20.22", B, [("PostgreSQL", "tcp", 5432)], "Réplica de la BD del portal (pg_dump cada hora).")
@@ -421,7 +421,7 @@ POS = {  # nombre: (x, y, icono)
     "dc1": (60, 560, "srv"), "authelia": (150, 560, "srv"), "gate": (240, 560, "srv"), "portal": (330, 560, "srv"),
     "archivo": (420, 560, "srv"), "portal-db": (510, 560, "srv"), "ts1": (600, 560, "srv"), "lam": (690, 560, "srv"),
     "mailpit": (60, 680, "srv"), "zbx-db": (150, 680, "srv"), "zbx-web": (240, 680, "srv"), "nas-a": (420, 680, "nas"),
-    "fw-b": (1150, 420, "fw"), "sw-b1": (1080, 520, "sw"), "sw-b2": (1220, 520, "sw"),
+    "fw-b": (1150, 420, "fw"), "sw-b1": (1150, 520, "sw"),
     "dc2": (1000, 640, "srv"), "portal-db-b": (1090, 640, "srv"), "nginx-dmz-b": (1180, 640, "srv"),
     "cloudflared-b": (1270, 640, "srv"), "nas-b": (1135, 740, "nas"),
 }
@@ -448,7 +448,7 @@ links = [link("internet-evervc", "cloudflared-a", ["publico"], "Cloudflare Tunne
          link("vip-carp-a", "sw-a1"), link("vip-carp-a", "sw-a2"),
          link("fw-a1", "tunel-ab-isp1", label="IPsec ISP1"), link("fw-a2", "tunel-ab-isp2", label="IPsec ISP2"),
          link("tunel-ab-isp1", "fw-b"), link("tunel-ab-isp2", "fw-b"),
-         link("fw-b", "sw-b1"), link("fw-b", "sw-b2"),
+         link("fw-b", "sw-b1"),
          link("portal-db", "portal-db-b", ["replica"], "réplica 1 h"), link("nas-a", "nas-b", label="replicación WORM")]
 for N in (1, 2, 3):
     k = f"kit-sede-{N:02d}"
@@ -457,7 +457,7 @@ for N in (1, 2, 3):
 for s in ("dc1", "authelia", "gate", "portal", "archivo", "portal-db", "ts1", "lam", "mailpit", "zbx-db", "zbx-web", "nas-a"):
     links.append(link(s, "sw-a1" if POS[s][0] < 500 else "sw-a2"))
 for s in ("dc2", "portal-db-b", "nginx-dmz-b", "cloudflared-b", "nas-b"):
-    links.append(link(s, "sw-b1" if POS[s][0] < 1135 else "sw-b2"))
+    links.append(link(s, "sw-b1"))
 
 shapes = [
     {"type": 0, "x": 20, "y": 230, "width": 760, "height": 530, "text": "SITE A · Tier II (principal)", "font_size": 11,

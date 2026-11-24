@@ -17,7 +17,7 @@ done
 for n in isp1 isp2 inet-core kit-sede-01 kit-sede-02 kit-sede-03; do
   docker exec "GNS3.$n.$PID" vtysh -c 'show running-config' > "$TMP/completo/$n.frr.conf" 2>/dev/null && echo "  $n: FRR running-config"
 done
-for n in sw-a1 sw-a2 wsw-a1 wsw-a2 sw-b1 sw-b2 sw-sede-01 sw-sede-02 sw-sede-03; do
+for n in sw-a1 sw-a2 wsw-a1 wsw-a2 sw-b1 sw-sede-01 sw-sede-02 sw-sede-03; do
   docker exec "GNS3.$n.$PID" ovs-vsctl show > "$TMP/completo/$n.ovs.txt" 2>/dev/null && echo "  $n: OVS"
 done
 
