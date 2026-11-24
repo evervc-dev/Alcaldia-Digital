@@ -44,7 +44,7 @@ NAV = (("/", "Inicio"), ("/consulta", "Consultar folio"), ("/reportar", "Reporta
 def page(title, body, activa="", portada="", status=200, ancho=""):
     nav = "".join(f'<a href="{u}"{" class=on aria-current=page" if u == activa else ""}>{t}</a>' for u, t in NAV)
     return HTMLResponse(f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{E(title)} · Alcaldía Digital</title><link rel="icon" href="/static/favicon.ico"><link rel="stylesheet" href="/static/acc.css?v=3"></head><body>
+<title>{E(title)} · Alcaldía Digital</title><link rel="icon" href="/static/favicon.ico"><link rel="stylesheet" href="/static/acc.css?v=4"></head><body>
 <div class="aviso-sup">Proyecto académico (simulación). No es un sitio oficial del Gobierno: no ingrese datos personales reales.</div>
 <header class="cab"><div class="ancho"><a class="marca" href="/"><img src="/static/emblema.svg" alt=""><div><b>ALCALDÍA DIGITAL</b><span>Trámites municipales en línea</span></div></a><nav aria-label="Principal">{nav}</nav></div></header>
 {portada}<main><div class="ancho {ancho}">{body}</div></main>

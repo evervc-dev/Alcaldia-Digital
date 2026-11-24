@@ -315,11 +315,12 @@ for sala, sitio, upss, grp in (("sala-a", "A", ("a", "b"), "Site A"), ("sala-b",
     T = lambda d, e, sev, c: trigger(hid, f"{sala}: {d}", e, SEV[sev], c)
     T("temperatura fuera de rango ASHRAE (18–27 °C)", f"last(/{sala}/sala.temp)>27 or last(/{sala}/sala.temp)<18", "average",
       "Tabla 13: P2. Revisar los splits (N+1) y la puerta de la sala.")
-    T("humedad fuera de rango (20–80 %)", f"last(/{sala}/sala.hum)>80 or last(/{sala}/sala.hum)<20", "warning", "Tabla 13: P3.")
+    T("humedad fuera de rango (20–70 %)", f"last(/{sala}/sala.hum)>70 or last(/{sala}/sala.hum)<20", "warning", "Tabla 13: P3.")
     T("sitio alimentado por el generador (sin red comercial)", f"last(/{sala}/red.comercial)=0 and last(/{sala}/gen.marcha)=1", "warning",
       "Corte de la red comercial: el ATS transfirió al generador. Vigilar combustible (Fase 4, mantenimiento).")
     T("generador: falla de arranque", f"last(/{sala}/gen.falla)=1", "average", "Tabla 13: P2. Si no hay red comercial, los UPS solo dan minutos: P-E.")
     T("sensores de la sala sin datos", f"nodata(/{sala}/sala.temp,5m)=1", "warning", "¿Simulador acc-sensores detenido? systemctl --user status acc-sensores")
+    for viejo in api("trigger.get", {"hostids": hid, "filter": {"description": f"{sala}: humedad fuera de rango (20–80 %)"}, "output": ["triggerid"]}): api("trigger.delete", [viejo["triggerid"]])
     if sitio == "A":
         T("carga de TI > 4,39 kW (aviso de capacidad)", f"last(/{sala}/ti.carga)>4.39", "info",
           "Tabla 13: P4, umbral para el tercer split (Fase 3). Aviso en el panel (Información: sin ticket).")

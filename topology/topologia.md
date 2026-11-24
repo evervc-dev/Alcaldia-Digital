@@ -15,7 +15,7 @@ Camino de energía: **A** = UPS A / circuito A; **B** = UPS B / circuito B; **AB
 ## Site A (Tier II)
 | Nodo | Plantilla | Energía | Interfaces |
 |---|---|---|---|
-| wsw-a1, wsw-a2 | ACC-OVS (4 puertos; sustituyen al switch integrado de GNS3, que falló al reabrir) | — (lado del proveedor) | eth1 ISP, eth2 fw-a1, eth3 fw-a2 |
+| wsw-a1, wsw-a2 | ACC-OVS (sustituyen al switch integrado de GNS3, que falló al reabrir) | — (lado del proveedor) | eth1 ISP, eth2 fw-a1, eth3 fw-a2 |
 | fw-a1 | ACC-OPNsense | A | vtnet0 WAN1 (wsw-a1), vtnet1 WAN2 (wsw-a2), vtnet2 trunk → sw-a1 eth1, vtnet3 pfsync ↔ fw-a2 |
 | fw-a2 | ACC-OPNsense | B | igual, pero vtnet2 trunk → sw-a2 eth1 |
 | sw-a1 | ACC-OVS | A | eth1 trunk fw-a1, eth14+eth15 LACP ↔ sw-a2, eth3 adm-pc, eth4–13 eth0 de los servidores, mgmt 10.10.10.11 |
@@ -29,16 +29,16 @@ Camino de energía: **A** = UPS A / circuito A; **B** = UPS B / circuito B; **AB
 | Nodo | Plantilla | Energía | Interfaces |
 |---|---|---|---|
 | fw-b | ACC-OPNsense | A | vtnet0 WAN1, vtnet1 WAN2, vtnet2 → sw-b1 |
-| sw-b1 | ACC-OVS | A | eth1 trunk fw-b; acceso desde eth3 |
+| sw-b1 | ACC-OVS (24 puertos) | A | eth1 trunk fw-b; acceso eth3–eth19 |
 | dc2 | ACC-Samba-DC | A | eth0 → sw-b1 eth4, VLAN 20, 10.20.20.10 |
 | adm-pc-b | ACC-PC | A | eth0 → sw-b1 eth3, VLAN 40, 10.20.40.50 |
-| portal-db-b, portal-b*, archivo-b, nginx-dmz-b, cloudflared-b, nas-b, tape* | varias | A | eth0 (un solo enlace) |
+| portal-db-b, portal-b*, authelia-b*, gate-b*, archivo-b*, zbx-db-b*, zbx-server-b*, zbx-web-b*, glpi-db-b*, glpi-b*, lam-b*, nginx-dmz-b, cloudflared-b, nas-b, tape* | varias | A | eth0 (un solo enlace) |
 
 ## Sedes (kit replicable)
 | Nodo | Plantilla | Interfaces |
 |---|---|---|
 | kit-sede-0N | ACC-Kit-Sede | eth0 WAN (CGNAT del ISP), eth1 LAN → sw-sede-0N |
-| sw-sede-0N | Ethernet switch (integrado) | kit, pc-0N-a, pc-0N-b |
+| sw-sede-0N | ACC-OVS (16 puertos) | eth1 kit, eth2–eth3 PC, eth0 puesto, eth4–eth15 libres |
 | pc-0N-a, pc-0N-b | ACC-PC | eth0 LAN (DHCP) |
 
 `*` = detenido (sitio tibio).

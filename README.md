@@ -19,5 +19,8 @@ bash scripts/build-images.sh    # imágenes propias acc/*
 bash scripts/gns3-templates.sh  # plantillas ACC-* en GNS3
 ```
 
+## Qué incluye
+Site A (Tier II), Site B (Tier I, un switch, 10 nodos en espera), 3 sedes, AD con MFA, portal con ciclo de trámites, archivo, Zabbix, GLPI, respaldos inmutables, DR con retorno sin pérdidas, capacidad y correo a responsables. Identidad visual propia en `branding/` (proyecto académico: no usa símbolos oficiales).
+
 ## Operación diaria
 Apagar y encender el laboratorio: [APAGAR-ENCENDER.md](APAGAR-ENCENDER.md)

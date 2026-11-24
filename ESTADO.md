@@ -2,11 +2,11 @@
 
 | Campo | Valor |
 |---|---|
-| Fase actual | **F10 ✅ terminada** — MVP completo (F0–F10). Opcional: puesto Windows (defensa), Suricata, GLPI |
-| Última actualización | 2026-11-21 ~12:10 (hora local) |
+| Fase actual | F0–F12 ✅ + extras del 23 y 24/11 |
+| Última actualización | 2026-11-24 (ver el final) |
 | Plazo | 48 h → 2026-11-23 |
 | Proyectos GNS3 abiertos | `ACC-Lab` (id 88f8f32e-4b4f-4e25-9a8b-ac0c9c71c5f9) |
-| Nodos encendidos | F1–F3 + dc1, dc2, usr-pc (~5 GB en total) |
+| Nodos | 67 (90 enlaces); 10 de B en espera y `tape` apagados (`espera-b.sh`) |
 
 ## Fases
 | Fase | Estado |
@@ -93,7 +93,7 @@
 3. Respaldos restic (homes de ts1, archivo, volcados del portal) → nas-a → nas-b: **F9**.
 4. ts1 usa una imagen anterior (sin el arreglo de PID ni zenity de serie): están aplicados dentro del contenedor y en la imagen; si se recrea, hay que volver a unirlo (`net ads join`).
 
-**Puertos de sw-a1/sw-a2:** eth8 y eth10 tienen enlaces fantasma (no usar). Libres: eth0, eth2, eth21–eth23 (y eth5/eth18 en sw-a2). sw-b1 libres: eth0, eth2, eth13, eth14.
+**Puertos de sw-a1/sw-a2:** eth8 y eth10 tienen enlaces fantasma (no usar). Libres: eth0, eth2, eth21–eth23 (y eth5/eth18 en sw-a2). sw-b1 (24 puertos) libres: eth0, eth2, eth20–eth23.
 
 ## Hecho en F6
 - **Puesto unido al dominio:** `puesto-01` (Debian 13 XFCE, LightDM, consola VNC) en la Sede 1: login con cuentas del AD y horario aplicado. Guía para el puesto Windows de la defensa: `docs/PUESTO-WINDOWS.md`.
@@ -177,7 +177,6 @@ Pruebas formales T1–T13 con evidencias: failover Tier II (ya medido, re-docume
 - **No cambiar propiedades de un nodo Docker cuya imagen se reconstruyó** (p. ej. `environment`): GNS3 borró el contenedor y el nodo quedó inservible. Recrear el nodo.
 - La cuenta `zabbix` de GLPI debe tener **solo** Technician como perfil por defecto (si no, la API entra como Self-Service y no puede resolver).
 - `glpi-setup.sh` no cambia contraseñas ya puestas (GLPI rechaza reutilizarlas). Para rotar `GLPI_ZABBIX_PASS`: cambiarla en GLPI, en `.env` y volver a ejecutar `zbx-setup.sh` (macro secreta).
-- GLPI no está en el DR (como Zabbix y LAM): `mesa.evervc.dev` no se mueve al Site B; se restaura desde los respaldos si hiciera falta.
 - **Tras reabrir el proyecto (22/11 noche):** `lab-check` marcaba «Object Lock» en nas-a (el bucket estaba bien: faltaban los alias `a`/`b` de `mc`, que se pierden al recrear el contenedor) y `tape` encendido por *Start all*. Arreglos: el `entrypoint` de `acc/nas` crea los alias al arrancar (imagen reconstruida; entra al reabrir el proyecto) y `tareas.sh` apaga `tape` en cuanto termina el cartucho de su arranque.
 
 ## Hecho: IDS/IPS Suricata (ver docs/pruebas/F12-ids-ips.md)
@@ -214,3 +213,14 @@ Pruebas formales T1–T13 con evidencias: failover Tier II (ya medido, re-docume
 - **Plantilla Linux v2 (`linux-acc-2`):** las cuentas locales no pasan por la política (si no, `acc-local` no podía unir el equipo). Le falta `systemd-resolved` activo (corregido en `instalar.sh` para la próxima): antes de unir, `sudo systemctl enable --now systemd-resolved`. No reemplazar una imagen base en uso: nombre nuevo.
 - **Puestos por unidad y GPO (23/11):** `gpo-setup.sh` (OU=Equipos, GPO, copia de sysvol a dc2: Samba no lo replica, hay que repetirlo tras cambiar una GPO). Linux en `linux-acc-3`. Contraseñas por cuenta con `equipo-contrasenas.sh`; `LAB_USER_PASS` ya no es la de las cuentas demo.
 - **DR y demos (23/11 noche):** DR revalidado; `demo.sh` y `DEFENSA.md`. Tras cambiar `images/*`, reconstruir la imagen: se comparó todo el repo con las imágenes y solo `cloudflared` estaba desfasada.
+
+## 24/11: Site B completo, capacidad, correos y portal
+- **sw-b2 descartado** (las Fases se ajustan). `sw-b1` con 24 puertos y `sw-sede-0N` con 16 (`gns3-switch-puertos.py`, `gns3-site-b-espera.py`).
+- **Zabbix, GLPI y LAM en B** (`dr-servicios-b.sh`; `SIN_DNS=1` = ensayo). `zbx.env`/`glpi.env` quedan como `.espera` hasta restaurar. GLPI: `config_db.php`, API 10.20.20.0/24, LDAP dc2. Zabbix: login dc2, Site A en pausa salvo fw-a1 y nas-a, hosts de B activados. WARP: `dr-warp-switch.sh`.
+- **Retorno sin pérdidas:** `dr_base` (foto al activar) y `EXCEPT`; tickets de personas con `dr-tickets-b-a.sh`. Si el DR ya estaba activo no se restaura encima. Incidente: activar B dos veces sin volver dejó el dominio en B (504).
+- **Capacidad:** firewalls por trapper (`acc-ids-vigia.py`), servidores y núcleo con `capacidad.py` (systemd `acc-capacidad`). `{$WAN.MBPS}` y `{$WAN.VENTANA}` por host. Núcleo 47/48: aviso permanente, informativo.
+- **Correo a responsables:** `avisos-setup.sh` + `acc-correo.sh` (agrupa 45 s, reintenta 2 h, 10 min de silencio al arrancar en A). Ensayos: `SOLO_ADMIN=1`.
+- **Portal:** ciclo de trámites, `tramites_historial`, `Remote-Name` desde nginx, CSRF por `Origin`. CSS de Authelia inyectado por nginx (`acc-auth.css`, la CSP permite 'self').
+- **Túnel:** QUIC → HTTP/2 automático solo si hay Internet. **Windows:** `-cpu host,-vmx` (0xc00000bb).
+- **GNS3 no arranca tras un apagón:** `gns3_server.pid` viejo.
+- Gotchas: `pkill -f` se mata a sí mismo si el patrón está en su línea; `docker cp` sirve para `/opt/*` en contenedores parados, nunca para volúmenes; los archivos que se copian a `/opt/acc` deben ser ejecutables.
