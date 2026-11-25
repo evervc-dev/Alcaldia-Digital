@@ -224,3 +224,4 @@ Pruebas formales T1–T13 con evidencias: failover Tier II (ya medido, re-docume
 - **Túnel:** QUIC → HTTP/2 automático solo si hay Internet. **Windows:** `-cpu host,-vmx` (0xc00000bb).
 - **GNS3 no arranca tras un apagón:** `gns3_server.pid` viejo.
 - Gotchas: `pkill -f` se mata a sí mismo si el patrón está en su línea; `docker cp` sirve para `/opt/*` en contenedores parados, nunca para volúmenes; los archivos que se copian a `/opt/acc` deben ser ejecutables.
+- **GLPI ITIL:** `glpi-itil-setup.sh` (problemas, KEDB, cambios, contactos; no pisa lo existente) y `--pareto`. Contactos solo por puesto: los datos personales van en GLPI, nunca en git.
