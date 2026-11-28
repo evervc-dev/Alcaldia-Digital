@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Ordena el lienzo de GNS3 según la documentación (03-Equipos, 04-Servicios-por-servidor, ipam.md).
-Recuadros: Internet, Site A, Site B y sedes; en cada sitio, borde, firewalls, switches, puestos y los servidores
+Íconos según el equipo del diseño (FortiGate, C9300L, Dell, Synology). Recuadros: Internet, Site A, Site B y sedes; en cada sitio, borde, firewalls, switches, puestos y los servidores
 físicos (Dell R360) con sus máquinas virtuales; debajo de cada nodo, su IP. Solo mueve nodos y rehace los dibujos:
 no toca enlaces, configuraciones ni el estado de los nodos (funciona con todo encendido).
 BORRA TODOS LOS DIBUJOS del proyecto antes de dibujar (copia del .gns3 recomendada antes).
-Credenciales de GNS3 por entorno (set -a; . ./.env). Uso: gns3-lienzo.py [--seco]"""
+Credenciales de GNS3 por entorno (set -a; . ./.env). Uso: gns3-lienzo.py [--seco | --iconos]"""
 import glob, json, os, sys, urllib.request, urllib.error
 from xml.sax.saxutils import escape
 
@@ -61,10 +61,8 @@ def texto(x, y, s, size=10, bold=True, color="#202020", z=2):
     D.append({"x": x, "y": y, "z": z, "svg": f'<svg width="{w}" height="{h}"><text font-family="TypeWriter" font-size="{size}.0" '
               f'font-weight="{"bold" if bold else "normal"}" fill="{color}" fill-opacity="1.0">{escape(s)}</text></svg>'})
 def nodo(n, cx, y):
-    """Coloca el icono centrado en cx con la parte de arriba en y; IP debajo."""
-    x = cx - ICONO // 2; POS[n] = (x, y)
-    ip = IP.get(n, ""); lin = ip.split("\n")
-    if ip: texto(cx - int(max(map(len, lin)) * 9 * 0.62 / 2) - 5, y + ICONO + 2, ip, size=9, bold=False, color="#333333")
+    """Reserva para el nodo una celda de ICONO px con centro en cx y parte de arriba en y (icono e IP se ajustan al tamaño real al aplicar)."""
+    POS[n] = (cx, y)
 def fila(nodos, x, y):
     for i, n in enumerate(nodos): nodo(n, x + CELDA * i + CELDA // 2, y)
     return CELDA * len(nodos)
@@ -169,15 +167,42 @@ for s in (1, 2, 3):
     x += cw + 30
 rect(SX, SY, SW, 270, "sede", z=-4)
 
+# =============== íconos (equipo del diseño: 03-Equipos) ===============
+# FortiGate: símbolo de la biblioteca de appliances de GNS3 (~/GNS3/symbols); el resto, símbolos propios de GNS3.
+def simbolo(n):
+    if n.startswith(("fw-", "kit-sede-")): return "fortigate_bybaro.svg"                      # FortiGate 120G / 40F
+    if n in ("sw-a1", "sw-a2", "sw-b1"): return ":/symbols/classic/multilayer_switch.svg"      # Cisco C9300L
+    if n.startswith(("wsw-", "sw-sede-")): return ":/symbols/classic/ethernet_switch.svg"
+    if n in ("isp1", "isp2", "inet-core"): return ":/symbols/classic/router.svg"
+    if n == "internet-real": return ":/symbols/classic/cloud.svg"
+    if n == "atacante-ext": return ":/symbols/affinity/square/red/scull.svg"
+    if n.startswith("nas-"): return ":/symbols/affinity/square/blue/nas.svg"                   # Synology RS1226RP+
+    if n == "tape": return ":/symbols/affinity/square/blue/storage.svg"                        # HPE LTO-9
+    if n.startswith(("adm-pc", "usr-pc", "pc-", "win-", "lin-", "puesto-")): return ":/symbols/classic/computer.svg"
+    return ":/symbols/classic/server.svg"                                                     # servicios en los Dell R360
+
 # =============== aplicar ===============
 N = {n["name"]: n for n in api("GET", P + "/nodes")}
 faltan = sorted(set(N) - set(POS)); sobran = sorted(set(POS) - set(N))
-print(f"nodos: {len(N)} · colocados: {len(POS)} · sin colocar: {faltan or '-'} · inexistentes: {sobran or '-'} · dibujos nuevos: {len(D)}")
+print(f"nodos: {len(N)} · colocados: {len(POS)} · sin colocar: {faltan or '-'} · inexistentes: {sobran or '-'} · recuadros y títulos: {len(D)} (+ IP)")
 if SECO: sys.exit(0)
+if "--iconos" in sys.argv:   # solo íconos: cada nodo conserva su centro y los dibujos no se tocan (sirve con el lienzo bloqueado)
+    for nm, nd in N.items():
+        if nd.get("symbol") == simbolo(nm): continue
+        cx, cy = nd["x"] + (nd.get("width") or ICONO) // 2, nd["y"] + (nd.get("height") or ICONO) // 2
+        r = api("PUT", f"{P}/nodes/{nd['node_id']}", {"symbol": simbolo(nm)}); w, h = r.get("width") or ICONO, r.get("height") or ICONO
+        lab = dict(r["label"]); lab.update(x=w // 2 - int(len(nm) * 10 * 0.62 / 2) - 2, y=-20 - max(0, ICONO - h) // 2, rotation=0)
+        api("PUT", f"{P}/nodes/{nd['node_id']}", {"x": cx - w // 2, "y": cy - h // 2, "label": lab}); print(f"  {nm}: {simbolo(nm)}")
+    sys.exit(print("íconos aplicados"))
+if any(d.get("locked") for d in api("GET", P + "/drawings")): sys.exit("hay dibujos bloqueados: desbloquéalos en GNS3 o usa --iconos")
 for d in api("GET", P + "/drawings"): api("DELETE", f"{P}/drawings/{d['drawing_id']}")
-for d in D: api("POST", P + "/drawings", {**d, "rotation": 0, "locked": False})
-for n, (x, y) in POS.items():
+for n, (cx, y) in POS.items():
     if n not in N: continue
-    lab = dict(N[n]["label"]); lab.update(x=ICONO // 2 - int(len(n) * 10 * 0.62 / 2) - 2, y=-20, rotation=0)
-    api("PUT", f"{P}/nodes/{N[n]['node_id']}", {"x": x, "y": y, "label": lab})
+    nid = N[n]["node_id"]; r = api("PUT", f"{P}/nodes/{nid}", {"symbol": simbolo(n)})
+    w, h = r.get("width") or ICONO, r.get("height") or ICONO; yi = y + max(0, ICONO - h) // 2
+    lab = dict(r["label"]); lab.update(x=w // 2 - int(len(n) * 10 * 0.62 / 2) - 2, y=-20 - (yi - y), rotation=0)
+    api("PUT", f"{P}/nodes/{nid}", {"x": cx - w // 2, "y": yi, "label": lab})
+    ip = IP.get(n, ""); lin = ip.split("\n")
+    if ip: texto(cx - int(max(map(len, lin)) * 9 * 0.62 / 2) - 5, yi + h + 4, ip, size=9, bold=False, color="#333333")
+for d in D: api("POST", P + "/drawings", {**d, "rotation": 0, "locked": False})
 print("lienzo aplicado")
