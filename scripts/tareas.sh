@@ -42,7 +42,7 @@ for n in ts1 archivo portal-db dc1 zbx-db glpi-db glpi; do
 done
 
 # ---------- 0b) correo a responsables: destinatarios según el AD ----------
-if encendido dc1 zbx-server zbx-web portal; then bash scripts/avisos-setup.sh >> "$LOG" 2>&1 || log "avisos: no se pudieron actualizar los destinatarios"; fi
+if encendido dc1 zbx-server zbx-web portal; then SOLO_ADMIN=$(sed -n "s/^SOLO_ADMIN=//p" ~/.config/acc/vigia-dr.env 2>/dev/null) bash scripts/avisos-setup.sh >> "$LOG" 2>&1 || log "avisos: no se pudieron actualizar los destinatarios"; fi
 
 # ---------- 1) configuraciones de red ----------
 if toca configs 86400; then

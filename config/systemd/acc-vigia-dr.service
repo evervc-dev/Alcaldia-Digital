@@ -1,0 +1,12 @@
+[Unit]
+Description=ACC-Lab: vigía del DR (pérdida del Site A -> correo pidiendo la declaración del Director)
+
+[Service]
+# Ensayos sin molestar al equipo: SOLO_ADMIN=1 en ~/.config/acc/vigia-dr.env (VIGIA_MIN cambia la espera)
+EnvironmentFile=-%h/.config/acc/vigia-dr.env
+ExecStart=/usr/bin/python3 @REPO@/scripts/vigia-dr.py bucle
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target

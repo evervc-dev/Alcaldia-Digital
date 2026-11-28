@@ -225,3 +225,10 @@ Pruebas formales T1–T13 con evidencias: failover Tier II (ya medido, re-docume
 - **GNS3 no arranca tras un apagón:** `gns3_server.pid` viejo.
 - Gotchas: `pkill -f` se mata a sí mismo si el patrón está en su línea; `docker cp` sirve para `/opt/*` en contenedores parados, nunca para volúmenes; los archivos que se copian a `/opt/acc` deben ser ejecutables.
 - **GLPI ITIL:** `glpi-itil-setup.sh` (problemas, KEDB, cambios, contactos; no pisa lo existente) y `--pareto`. Contactos solo por puesto: los datos personales van en GLPI, nunca en git.
+
+## 28/11: DR semiautomático (pedido del ingeniero)
+- `vigia-dr.py` (systemd `acc-vigia-dr`): testigos = desde adm-pc-b nada del Site A responde por los túneles **y** Cloudflare da el túnel A `down`/`inactive` con B `healthy`, 3 min (`VIGIA_MIN`). Se arma al ver A sano. Correo P1 a rol-admin/ti/soporte (leídos en dc2), recordatorio cada 30 min, «RESUELTO» si A vuelve, aviso de «A volvió» si el DR está activo. Estado: `vigia-dr.py estado`; registro `~/.local/state/acc-vigia-dr.log`.
+- `dr-declarar.sh`: quién declara + «DECLARO» → correo, `dr-activar-b.sh`, correo con el resultado y ticket P1 en GLPI de B. **No probado de punta a punta** (bloqueado al ensayarlo desde el agente).
+- `demo.sh desastre`: los pasos previos que hacía el ingeniero a mano (réplica, respaldo del archivo, apagar wsw-a1/a2).
+- Medido 28/11: Cloudflare marca el túnel A `degraded` a los ~50 s y `down` a los ~60 s del corte; correo a los 4 min 40 s; «RESUELTO» 2 min 15 s después de encender wsw.
+- Modo ensayo: `~/.config/acc/vigia-dr.env` con `SOLO_ADMIN=1` (lo respetan el vigía y `tareas.sh` al repetir `avisos-setup.sh`). Ojo: la BD de Zabbix que restaura B es la del último respaldo, con los destinatarios de ese momento.

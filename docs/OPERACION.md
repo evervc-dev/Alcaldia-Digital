@@ -10,7 +10,7 @@
 ## Encender (al día siguiente)
 1. Encender el equipo. El host ya deja todo persistente: módulos (`/etc/modules-load.d/acc-gns3.conf`), red NAT de libvirt (autostart), reglas de ufw, busybox y `gns3_server.conf`.
 2. Abrir la GUI de GNS3 → **File → Open project → ACC-Lab**.
-3. **▶ Start all** y después `bash scripts/espera-b.sh` (apaga los 10 nodos en espera del Site B y la cinta).
+3. **▶ Start all** y después `bash scripts/espera-b.sh`. El vigía del DR (`acc-vigia-dr`) se arma solo cuando ve el Site A sano (apaga los 10 nodos en espera del Site B y la cinta).
    Atajo por terminal (con la GUI abierta): pedir al agente «arranca el laboratorio».
 4. Esperar ≈3 min (arranque de los OPNsense) y ejecutar:
    ```bash
