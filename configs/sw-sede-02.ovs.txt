@@ -10,13 +10,37 @@ c627443d-416c-4a0e-b9a4-91651f8a9ad1
             Interface eth3
         Port eth2
             Interface eth2
+        Port eth4
+            Interface eth4
+        Port eth8
+            Interface eth8
+        Port eth7
+            Interface eth7
+        Port eth13
+            Interface eth13
         Port eth0
             Interface eth0
         Port br0
             Interface br0
                 type: internal
+        Port eth14
+            Interface eth14
+        Port eth10
+            Interface eth10
+        Port eth9
+            Interface eth9
+        Port eth5
+            Interface eth5
+        Port eth11
+            Interface eth11
+        Port eth12
+            Interface eth12
+        Port eth15
+            Interface eth15
         Port eth1
             Interface eth1
+        Port eth6
+            Interface eth6
     Bridge br3
         datapath_type: netdev
         Port br3

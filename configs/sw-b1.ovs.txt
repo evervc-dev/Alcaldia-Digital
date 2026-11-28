@@ -21,6 +21,15 @@ da38c319-acf3-465c-8cb9-32aa148a6a6d
         Port eth11
             tag: 20
             Interface eth11
+        Port eth19
+            tag: 20
+            Interface eth19
+        Port eth21
+            tag: 999
+            Interface eth21
+        Port eth18
+            tag: 20
+            Interface eth18
         Port eth7
             tag: 30
             Interface eth7
@@ -28,14 +37,23 @@ da38c319-acf3-465c-8cb9-32aa148a6a6d
             tag: 20
             Interface eth10
         Port eth15
-            tag: 999
+            tag: 20
             Interface eth15
+        Port eth17
+            tag: 20
+            Interface eth17
         Port eth2
             tag: 999
             Interface eth2
+        Port eth20
+            tag: 999
+            Interface eth20
         Port eth12
             tag: 20
             Interface eth12
+        Port eth22
+            tag: 999
+            Interface eth22
         Port eth3
             tag: 40
             Interface eth3
@@ -46,6 +64,9 @@ da38c319-acf3-465c-8cb9-32aa148a6a6d
         Port eth0
             tag: 999
             Interface eth0
+        Port eth16
+            tag: 20
+            Interface eth16
         Port eth4
             tag: 20
             Interface eth4
@@ -59,8 +80,11 @@ da38c319-acf3-465c-8cb9-32aa148a6a6d
             tag: 60
             Interface eth5
         Port eth14
-            tag: 999
+            tag: 20
             Interface eth14
+        Port eth23
+            tag: 999
+            Interface eth23
     Bridge br1
         datapath_type: netdev
         Port br1

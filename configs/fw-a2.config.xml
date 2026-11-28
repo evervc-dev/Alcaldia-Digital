@@ -21,6 +21,24 @@
       <member>0</member>
       <source_networks/>
     </group>
+    <group uuid="13e4fbd2-eed3-4a7d-83b9-cbf7ab9bfb19">
+      <gid>2000</gid>
+      <name>rol-admin</name>
+      <scope>user</scope>
+      <description>AD: rol-admin</description>
+      <priv>page-all</priv>
+      <member>,2000</member>
+      <source_networks/>
+    </group>
+    <group uuid="c85986c6-ec52-48d8-bff2-53d0b76b13e7">
+      <gid>2001</gid>
+      <name>rol-ti</name>
+      <scope>user</scope>
+      <description>AD: rol-ti</description>
+      <priv>page-system-login-logout,page-system-status,page-firewall-rules,page-firewall-rules-edit,page-filter-api,page-firewall-aliases,page-firewall-alias-edit,page-services-ids,page-diagnostics-logs-firewall-dynamic,page-diagnostics-logs-firewall-plain,page-diagnostics-logs-firewall-summary,page-diagnostics-logs-firewall-general,page-diagnostics-logs-system,page-diagnostics-logs-gateways,page-diagnostics-ping,page-diagnostics-traceroute,page-diagnostics-testport,page-diagnostics-arptable,page-diagnostics-routingtables,page-diagnostics-tables,page-diagnostics-showstates,page-diagnostics-system-activity,page-diagnostics-system-pftop,page-status-carp,page-status-interfaces,page-status-ipsec,page-status-ipsec-sad,page-status-services,page-status-systemlogs-ipsecvpn,page-status-systemlogs-routing,page-status-trafficgraph,page-system-gateways</priv>
+      <member>,2001</member>
+      <source_networks/>
+    </group>
     <user uuid="3d7e5c9e-fd20-4335-af17-d96652f39ba1">
       <uid>0</uid>
       <name>root</name>
@@ -77,26 +95,6 @@
       <aux>0</aux>
     </firmware>
     <gw_switch_default>1</gw_switch_default>
-    <dnsserver>1.1.1.1</dnsserver>
-    <dnsserver>8.8.8.8</dnsserver>
-    <group uuid="13e4fbd2-eed3-4a7d-83b9-cbf7ab9bfb19">
-      <gid>2000</gid>
-      <name>rol-admin</name>
-      <scope>user</scope>
-      <description>AD: rol-admin</description>
-      <priv>page-all</priv>
-      <member>,2000</member>
-      <source_networks/>
-    </group>
-    <group uuid="c85986c6-ec52-48d8-bff2-53d0b76b13e7">
-      <gid>2001</gid>
-      <name>rol-ti</name>
-      <scope>user</scope>
-      <description>AD: rol-ti</description>
-      <priv>page-system-login-logout,page-system-status,page-firewall-rules,page-firewall-rules-edit,page-filter-api,page-firewall-aliases,page-firewall-alias-edit,page-services-ids,page-diagnostics-logs-firewall-dynamic,page-diagnostics-logs-firewall-plain,page-diagnostics-logs-firewall-summary,page-diagnostics-logs-firewall-general,page-diagnostics-logs-system,page-diagnostics-logs-gateways,page-diagnostics-ping,page-diagnostics-traceroute,page-diagnostics-testport,page-diagnostics-arptable,page-diagnostics-routingtables,page-diagnostics-tables,page-diagnostics-showstates,page-diagnostics-system-activity,page-diagnostics-system-pftop,page-status-carp,page-status-interfaces,page-status-ipsec,page-status-ipsec-sad,page-status-services,page-status-systemlogs-ipsecvpn,page-status-systemlogs-routing,page-status-trafficgraph,page-system-gateways</priv>
-      <member>,2001</member>
-      <source_networks/>
-    </group>
     <authserver>
       <refid>accldap0</refid>
       <type>ldap</type>
@@ -141,8 +139,10 @@
       <ldap_sync_create_local_users>1</ldap_sync_create_local_users>
       <caseInSensitiveUsernames>1</caseInSensitiveUsernames>
     </authserver>
+    <dnsserver>1.1.1.1</dnsserver>
+    <dnsserver>8.8.8.8</dnsserver>
   </system>
-  <dnsmasq version="1.0.9" persisted_at="1795442877.21" description="Dnsmasq DNS and DHCP">
+  <dnsmasq version="1.0.9" persisted_at="1795557931.74" description="Dnsmasq DNS and DHCP">
     <enable>1</enable>
     <regdhcp>0</regdhcp>
     <regdhcpstatic>0</regdhcpstatic>
@@ -180,7 +180,7 @@
       <log_quiet>0</log_quiet>
     </dhcp>
     <no_ident>1</no_ident>
-    <dhcp_ranges uuid="30cbdf04-8ea5-4804-802a-25ac893ed19c">
+    <dhcp_ranges uuid="1f8fd0ae-bb46-463e-84b8-7b934dc1fe21">
       <interface>opt4</interface>
       <set_tag/>
       <start_addr>10.10.40.150</start_addr>
@@ -200,7 +200,7 @@
       <ra_router_lifetime/>
       <description>DHCP opt4</description>
     </dhcp_ranges>
-    <dhcp_ranges uuid="c992011c-ff24-4095-aad9-03ab5468909e">
+    <dhcp_ranges uuid="1427e0c1-99d3-4150-aba2-2cfb4125aacf">
       <interface>opt5</interface>
       <set_tag/>
       <start_addr>10.10.50.150</start_addr>
@@ -220,7 +220,7 @@
       <ra_router_lifetime/>
       <description>DHCP opt5</description>
     </dhcp_ranges>
-    <dhcp_options uuid="be51b3dd-6721-4e81-a9d9-58a025d467d0">
+    <dhcp_options uuid="fc18f4f2-d394-4b86-8dc2-c9f3359ba946">
       <type>set</type>
       <option>3</option>
       <option6/>
@@ -231,7 +231,7 @@
       <force>0</force>
       <description>router = VIP/gateway del sitio</description>
     </dhcp_options>
-    <dhcp_options uuid="60d08636-9a03-444b-a2db-439458ebc3a3">
+    <dhcp_options uuid="68e4cc08-9a64-4906-9eca-f3fe6d937d3d">
       <type>set</type>
       <option>6</option>
       <option6/>
@@ -242,7 +242,7 @@
       <force>0</force>
       <description>DNS = dc1, dc2</description>
     </dhcp_options>
-    <dhcp_options uuid="d36736e4-d421-460e-8172-145839a8b3d1">
+    <dhcp_options uuid="d76d5733-89c1-4043-b5d6-234956e11e94">
       <type>set</type>
       <option>3</option>
       <option6/>
@@ -253,7 +253,7 @@
       <force>0</force>
       <description>router = VIP/gateway del sitio</description>
     </dhcp_options>
-    <dhcp_options uuid="38b7c18c-f010-49ff-a81e-f9a96296af25">
+    <dhcp_options uuid="7d780410-ef8b-4bea-a6ec-4f76b202bfef">
       <type>set</type>
       <option>6</option>
       <option6/>
@@ -278,10 +278,10 @@
   </ntpd>
   <OPNsense>
     <Firewall>
-      <Filter version="1.0.5" persisted_at="1795442876.56" description="Firewall rules (new)">
+      <Filter version="1.0.5" persisted_at="1795557931.09" description="Firewall rules (new)">
         <general/>
         <rules>
-          <rule uuid="2763e499-c814-45cc-b14e-674583407041">
+          <rule uuid="c57034c5-1662-43af-b8ef-0bc108dc34a0">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -337,7 +337,7 @@
             <shaper2/>
             <description>PFSYNC: todo entre nodos HA</description>
           </rule>
-          <rule uuid="e90e6c25-bf23-4fec-992d-ef8481724949">
+          <rule uuid="61c3dae5-09e4-4c60-8a30-adf70e43d2c4">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -393,7 +393,7 @@
             <shaper2/>
             <description>ADMIN: acceso total (personal del centro)</description>
           </rule>
-          <rule uuid="a5d39456-1cfd-48bd-b5f7-67de723bcaf0">
+          <rule uuid="75a889e8-065f-4a76-a1b4-14601ee4cc0d">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -449,7 +449,7 @@
             <shaper2/>
             <description>GESTION -&gt; ADMIN bloqueado</description>
           </rule>
-          <rule uuid="3282bb42-2cf8-4a29-8934-fd6856adc0bb">
+          <rule uuid="cb68f885-918f-453e-af9c-a4a9059574df">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -505,7 +505,7 @@
             <shaper2/>
             <description>GESTION: gesti&#xF3;n, NTP y actualizaciones</description>
           </rule>
-          <rule uuid="bb6c4ec8-6ed8-4ec8-9c86-e65fb07d6ba4">
+          <rule uuid="4fb871c7-eb49-4c0c-8814-16158b150f14">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -561,7 +561,7 @@
             <shaper2/>
             <description>SERVIDORES -&gt; GESTION (syslog/SNMP traps)</description>
           </rule>
-          <rule uuid="1b28ea22-8c6f-4598-9819-11bbf9c10259">
+          <rule uuid="65be9c8a-8c5f-43a3-9407-2e33a4f39525">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -617,7 +617,7 @@
             <shaper2/>
             <description>SERVIDORES -&gt; Internet (actualizaciones)</description>
           </rule>
-          <rule uuid="cd61dd4c-aef3-4a61-9fbc-acb47024bd7d">
+          <rule uuid="0bf18a80-1c4e-4a02-aedb-d4cb1c1be54a">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -673,7 +673,7 @@
             <shaper2/>
             <description>SERVIDORES -&gt; otro sitio (r&#xE9;plicas)</description>
           </rule>
-          <rule uuid="6d526244-6311-4388-a87d-d8d426d39f94">
+          <rule uuid="59d23426-b4b4-48b5-998b-5c3815a8dded">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -729,7 +729,7 @@
             <shaper2/>
             <description>MONITOREO: zbx-server -&gt; todos los equipos (ping, SNMP, puertos de servicio)</description>
           </rule>
-          <rule uuid="0e093080-62b8-4b34-910a-b1137c1af266">
+          <rule uuid="8df89bfa-7e3d-49c8-819e-eabdc2dcc323">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -785,7 +785,7 @@
             <shaper2/>
             <description>RESPALDO: clientes restic -&gt; NAS (API S3)</description>
           </rule>
-          <rule uuid="417e30ef-f39e-4248-b241-6a7ef7262609">
+          <rule uuid="04c70ab0-6a66-400c-a1a6-810e486304c6">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -841,7 +841,7 @@
             <shaper2/>
             <description>SERVIDORES: resto bloqueado</description>
           </rule>
-          <rule uuid="264c1d21-6ca2-4b08-a0d2-fa016ddaf77a">
+          <rule uuid="0aa7f545-fb9f-4613-93d4-78a7fbe051c2">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -897,7 +897,7 @@
             <shaper2/>
             <description>IDS: IP atacante bloqueada (respuesta activa, 1 h)</description>
           </rule>
-          <rule uuid="853386bb-2484-4784-a2be-7cba2aa05514">
+          <rule uuid="466c327d-723a-4f1a-96dc-878799474aa9">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -953,7 +953,7 @@
             <shaper2/>
             <description>IDS: IP atacante bloqueada (respuesta activa, 1 h)</description>
           </rule>
-          <rule uuid="d6c995ba-526d-4b35-ac26-d858ca4334af">
+          <rule uuid="d868100e-56cd-4125-9f61-139c5e25cbd5">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -1009,7 +1009,7 @@
             <shaper2/>
             <description>VTI_ISP1: IKE/NAT-T desde el par</description>
           </rule>
-          <rule uuid="cd13d781-7911-44a8-a13a-4d027eb41964">
+          <rule uuid="33f1c343-39ce-430d-bbb2-390e4f54a2c4">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -1065,7 +1065,7 @@
             <shaper2/>
             <description>VTI_ISP1: ESP desde el par</description>
           </rule>
-          <rule uuid="4a7d627f-68d1-482a-b1c9-491f25407a39">
+          <rule uuid="91910d45-6fe0-437a-ab8d-c80a83329994">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -1121,7 +1121,7 @@
             <shaper2/>
             <description>VTI_ISP1: tr&#xE1;fico entre sitios y OSPF</description>
           </rule>
-          <rule uuid="b3afaf59-c78c-42cd-9e79-4792e87e9033">
+          <rule uuid="4826f59d-9290-4105-941b-a7c233d4fc36">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -1177,7 +1177,7 @@
             <shaper2/>
             <description>VTI_ISP2: IKE/NAT-T desde el par</description>
           </rule>
-          <rule uuid="e0e60c89-efcc-449a-9ce2-fbba62ce885a">
+          <rule uuid="8a2455af-9299-4d08-8edb-3fb4a0dce93f">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -1233,7 +1233,7 @@
             <shaper2/>
             <description>VTI_ISP2: ESP desde el par</description>
           </rule>
-          <rule uuid="16c54a8b-b3bf-4b66-a2e9-c328431125fd">
+          <rule uuid="301d67b8-dfab-40b6-a950-fb401bf1ee25">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -1289,7 +1289,7 @@
             <shaper2/>
             <description>VTI_ISP2: tr&#xE1;fico entre sitios y OSPF</description>
           </rule>
-          <rule uuid="350cfabc-e3a8-4a73-9f18-5d5a9ed28eb3">
+          <rule uuid="c48faee4-c6b1-4526-bd06-77b55458c4ba">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -1345,7 +1345,7 @@
             <shaper2/>
             <description>SEDE01_WAN1: IKE/NAT-T desde la sede</description>
           </rule>
-          <rule uuid="8c5cd7bf-3a49-4aca-a8be-e39e90045389">
+          <rule uuid="ded46360-c614-4b9f-bf38-10e37ac376f2">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -1401,7 +1401,7 @@
             <shaper2/>
             <description>SEDE01_WAN1: ESP desde la sede</description>
           </rule>
-          <rule uuid="83b42b70-d49b-4852-9aa6-4fb72fd051c0">
+          <rule uuid="1b0c599a-477d-48a7-a3b1-68866665915c">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -1457,7 +1457,7 @@
             <shaper2/>
             <description>SEDE01_WAN1: nada hacia el propio firewall (SSH/GUI)</description>
           </rule>
-          <rule uuid="b962669d-405f-4e56-8c04-5c5509cc772a">
+          <rule uuid="97836eb6-f69f-4393-b472-f764d8ea8dad">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -1513,7 +1513,7 @@
             <shaper2/>
             <description>SEDE01_WAN1: OSPF</description>
           </rule>
-          <rule uuid="2c832713-457f-465c-bdea-40c88edc9667">
+          <rule uuid="cbc9a411-eb05-4007-9279-80b94eafebf8">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -1569,7 +1569,7 @@
             <shaper2/>
             <description>SEDE01_WAN1: cliente AD -&gt; 10.10.20.10/32</description>
           </rule>
-          <rule uuid="21045293-fc32-443b-b927-a8d0c33aaa0f">
+          <rule uuid="fd61ed62-6e74-46ed-8f24-5f363f9a4802">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -1625,7 +1625,7 @@
             <shaper2/>
             <description>SEDE01_WAN1: cliente AD -&gt; 10.20.20.10/32</description>
           </rule>
-          <rule uuid="019c2756-9896-4077-acce-3159ffbc6500">
+          <rule uuid="8feec266-d49e-4342-99a2-338bf397112c">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -1681,7 +1681,7 @@
             <shaper2/>
             <description>SEDE01_WAN1: DNS/RDP a servidores 10.10.20.0/24</description>
           </rule>
-          <rule uuid="e0822c43-8910-4be3-afb6-b4b43f774712">
+          <rule uuid="9b498561-5fa9-494c-a148-c6817b1ba6f7">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -1737,7 +1737,7 @@
             <shaper2/>
             <description>SEDE01_WAN1: ping a servidores 10.10.20.0/24</description>
           </rule>
-          <rule uuid="acf10a66-cd7e-4da7-aee0-9e2265440bbf">
+          <rule uuid="f4972236-40a7-470e-b0cb-a5ff5b0d4a37">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -1793,7 +1793,7 @@
             <shaper2/>
             <description>SEDE01_WAN1: DNS/RDP a servidores 10.20.20.0/24</description>
           </rule>
-          <rule uuid="fb8114b6-9006-4829-835d-fae19d3976da">
+          <rule uuid="3b8826f9-4eff-42f6-87e5-84b972aeaa5e">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -1849,7 +1849,7 @@
             <shaper2/>
             <description>SEDE01_WAN1: ping a servidores 10.20.20.0/24</description>
           </rule>
-          <rule uuid="e93a5d5c-3e59-494f-8847-822696d6146e">
+          <rule uuid="3c2fa45a-cb7a-465f-924e-6cc9e1fff7e6">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -1905,7 +1905,7 @@
             <shaper2/>
             <description>SEDE01_WAN1: resto bloqueado (hub-and-spoke)</description>
           </rule>
-          <rule uuid="304797be-b1bd-4d0d-a37e-6b56e867ae57">
+          <rule uuid="301ab856-1988-4da6-88ef-88b8fe81680c">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -1961,7 +1961,7 @@
             <shaper2/>
             <description>SEDE01_WAN2: IKE/NAT-T desde la sede</description>
           </rule>
-          <rule uuid="6be28b5e-3e11-4ba9-a032-dc2dc3acc26c">
+          <rule uuid="cc9f73c4-ffad-47b3-af77-16891a599d30">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -2017,7 +2017,7 @@
             <shaper2/>
             <description>SEDE01_WAN2: ESP desde la sede</description>
           </rule>
-          <rule uuid="26737bd3-0298-4f98-b182-3f06d01a0971">
+          <rule uuid="c0390ebd-76d2-4845-aa1d-495e90ca1ac7">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -2073,7 +2073,7 @@
             <shaper2/>
             <description>SEDE01_WAN2: nada hacia el propio firewall (SSH/GUI)</description>
           </rule>
-          <rule uuid="af01b374-605c-46a6-bf76-971be1bbf3f9">
+          <rule uuid="f5e56c77-aac2-4a17-9c73-7118c758e421">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -2129,7 +2129,7 @@
             <shaper2/>
             <description>SEDE01_WAN2: OSPF</description>
           </rule>
-          <rule uuid="44ae7bf6-dfea-4468-9571-8485ab211840">
+          <rule uuid="3468e786-1e28-4b72-80f5-9dea30db920c">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -2185,7 +2185,7 @@
             <shaper2/>
             <description>SEDE01_WAN2: cliente AD -&gt; 10.10.20.10/32</description>
           </rule>
-          <rule uuid="e249534a-9eb8-4b7f-a3eb-a0884c43f52f">
+          <rule uuid="c1487aa4-7e52-40a0-8681-ccc3c576427d">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -2241,7 +2241,7 @@
             <shaper2/>
             <description>SEDE01_WAN2: cliente AD -&gt; 10.20.20.10/32</description>
           </rule>
-          <rule uuid="527b5f02-0618-4ab8-9110-1c8464ec5f77">
+          <rule uuid="df2c1d26-42ae-424f-a9cf-de07e6799b52">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -2297,7 +2297,7 @@
             <shaper2/>
             <description>SEDE01_WAN2: DNS/RDP a servidores 10.10.20.0/24</description>
           </rule>
-          <rule uuid="92a14063-5bcf-473c-ab4d-2482a65c6356">
+          <rule uuid="96957235-86ac-4c72-b048-58bfa8d87ec2">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -2353,7 +2353,7 @@
             <shaper2/>
             <description>SEDE01_WAN2: ping a servidores 10.10.20.0/24</description>
           </rule>
-          <rule uuid="8697d031-cb4a-42cc-85bd-cab10dccedf5">
+          <rule uuid="78c371f7-d757-4e58-9187-be3bc614c5fd">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -2409,7 +2409,7 @@
             <shaper2/>
             <description>SEDE01_WAN2: DNS/RDP a servidores 10.20.20.0/24</description>
           </rule>
-          <rule uuid="78461bbd-7c8b-47e5-9210-ab1801c92958">
+          <rule uuid="ca8fee7d-ce79-407f-9d19-eda8fb862a69">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -2465,7 +2465,7 @@
             <shaper2/>
             <description>SEDE01_WAN2: ping a servidores 10.20.20.0/24</description>
           </rule>
-          <rule uuid="4c57b4b2-8f78-4bfe-a1e0-1719e71cad7c">
+          <rule uuid="d026c498-a771-4e9b-ac6d-0e480b21fc1a">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -2521,7 +2521,7 @@
             <shaper2/>
             <description>SEDE01_WAN2: resto bloqueado (hub-and-spoke)</description>
           </rule>
-          <rule uuid="3612058a-b421-46f4-b9d6-6c1ed7a2d6dc">
+          <rule uuid="59f32941-08f5-4fda-b905-6990b9ac9462">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -2577,7 +2577,7 @@
             <shaper2/>
             <description>SEDE02_WAN1: IKE/NAT-T desde la sede</description>
           </rule>
-          <rule uuid="977c9c96-905c-4a63-b65a-0ce0a2092df9">
+          <rule uuid="b559f848-14ce-4fd2-b73e-30172c7aa180">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -2633,7 +2633,7 @@
             <shaper2/>
             <description>SEDE02_WAN1: ESP desde la sede</description>
           </rule>
-          <rule uuid="a4cab2ed-bb64-4f27-a133-190b97789848">
+          <rule uuid="a1233d0c-18f1-4a30-a115-534ca0fdd2e6">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -2689,7 +2689,7 @@
             <shaper2/>
             <description>SEDE02_WAN1: nada hacia el propio firewall (SSH/GUI)</description>
           </rule>
-          <rule uuid="57229698-af41-4fa7-872b-8978129b2c97">
+          <rule uuid="7d419ee0-147b-40be-bb75-ef34fb8eb770">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -2745,7 +2745,7 @@
             <shaper2/>
             <description>SEDE02_WAN1: OSPF</description>
           </rule>
-          <rule uuid="ca005ecb-a896-4c5c-bbcd-c317d3b5f57e">
+          <rule uuid="e45385c9-687d-4bd4-ae5c-f8d3b9448eeb">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -2801,7 +2801,7 @@
             <shaper2/>
             <description>SEDE02_WAN1: cliente AD -&gt; 10.10.20.10/32</description>
           </rule>
-          <rule uuid="d67b0e74-c577-4606-b1e6-9b6c5a97067e">
+          <rule uuid="398ddc48-34fc-4c46-979d-cf321b963342">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -2857,7 +2857,7 @@
             <shaper2/>
             <description>SEDE02_WAN1: cliente AD -&gt; 10.20.20.10/32</description>
           </rule>
-          <rule uuid="52624dbc-ff8d-496f-b42a-ee5d8c17fe2d">
+          <rule uuid="a900d683-21ae-46e2-bffa-28589c3c5563">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -2913,7 +2913,7 @@
             <shaper2/>
             <description>SEDE02_WAN1: DNS/RDP a servidores 10.10.20.0/24</description>
           </rule>
-          <rule uuid="516c2603-1d82-48ac-ad7c-026bfb70f078">
+          <rule uuid="2961498d-f3f3-472f-8c07-eec4c560d65a">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -2969,7 +2969,7 @@
             <shaper2/>
             <description>SEDE02_WAN1: ping a servidores 10.10.20.0/24</description>
           </rule>
-          <rule uuid="1ee827c4-3ee7-4992-8e27-53d8d7ec0d80">
+          <rule uuid="6f7e9964-c341-4c15-8c6a-584b70dd63b3">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -3025,7 +3025,7 @@
             <shaper2/>
             <description>SEDE02_WAN1: DNS/RDP a servidores 10.20.20.0/24</description>
           </rule>
-          <rule uuid="91a1d5b1-4bcb-42e1-a5f3-4a7f473885b8">
+          <rule uuid="ce3ca168-c2b1-4bcc-a7d0-6f0ec1c64e5d">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -3081,7 +3081,7 @@
             <shaper2/>
             <description>SEDE02_WAN1: ping a servidores 10.20.20.0/24</description>
           </rule>
-          <rule uuid="a19c4d01-4e88-44c0-af99-3c1d37f884da">
+          <rule uuid="89a4c6dd-d2b7-4fa5-ad75-0a9112ef6363">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -3137,7 +3137,7 @@
             <shaper2/>
             <description>SEDE02_WAN1: resto bloqueado (hub-and-spoke)</description>
           </rule>
-          <rule uuid="59df4c9a-d746-431e-ab63-25c542a0d427">
+          <rule uuid="f7ddfb51-42a3-4933-add0-e5136a4b538f">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -3193,7 +3193,7 @@
             <shaper2/>
             <description>SEDE02_WAN2: IKE/NAT-T desde la sede</description>
           </rule>
-          <rule uuid="7e82f59a-325b-448a-a008-377b3ae74940">
+          <rule uuid="7faa8c0c-7b87-47f6-bfce-088055402d5f">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -3249,7 +3249,7 @@
             <shaper2/>
             <description>SEDE02_WAN2: ESP desde la sede</description>
           </rule>
-          <rule uuid="a7dff2af-c193-4d09-ac0a-45ad85d34d53">
+          <rule uuid="71e7c9b2-471f-4460-8739-39fe740d569c">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -3305,7 +3305,7 @@
             <shaper2/>
             <description>SEDE02_WAN2: nada hacia el propio firewall (SSH/GUI)</description>
           </rule>
-          <rule uuid="fa45bb01-64e9-44fe-9bfa-c6358f61f0a5">
+          <rule uuid="2e6bc653-22f9-49f6-a10d-436d639f2c88">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -3361,7 +3361,7 @@
             <shaper2/>
             <description>SEDE02_WAN2: OSPF</description>
           </rule>
-          <rule uuid="45fc7e49-a2d0-4a1e-a6ae-8e2b2d94fae5">
+          <rule uuid="2db1955f-075e-418d-84d0-0dbce6bad2f8">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -3417,7 +3417,7 @@
             <shaper2/>
             <description>SEDE02_WAN2: cliente AD -&gt; 10.10.20.10/32</description>
           </rule>
-          <rule uuid="843cee6b-3442-4d5f-9469-d468078a8f1b">
+          <rule uuid="ef822c11-8cc7-40d0-ad37-23ca575e26e0">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -3473,7 +3473,7 @@
             <shaper2/>
             <description>SEDE02_WAN2: cliente AD -&gt; 10.20.20.10/32</description>
           </rule>
-          <rule uuid="5c4cdeea-d2bb-481c-a6bf-dc8d26940e51">
+          <rule uuid="ca4a22e3-25b4-41ac-9b19-6b30acf18be5">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -3529,7 +3529,7 @@
             <shaper2/>
             <description>SEDE02_WAN2: DNS/RDP a servidores 10.10.20.0/24</description>
           </rule>
-          <rule uuid="12905d51-a40d-4400-8c02-b6e76def8792">
+          <rule uuid="081edcc1-d8c6-487a-b936-e9d44d152b93">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -3585,7 +3585,7 @@
             <shaper2/>
             <description>SEDE02_WAN2: ping a servidores 10.10.20.0/24</description>
           </rule>
-          <rule uuid="eebb80f1-c674-4085-8267-b066c10a0fd3">
+          <rule uuid="c5ca6575-66dd-4f4f-b006-16aa16e58d64">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -3641,7 +3641,7 @@
             <shaper2/>
             <description>SEDE02_WAN2: DNS/RDP a servidores 10.20.20.0/24</description>
           </rule>
-          <rule uuid="d937c5e8-da86-459f-9f40-e7691d5db64a">
+          <rule uuid="66496984-d11e-4296-a042-c8a90810147a">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -3697,7 +3697,7 @@
             <shaper2/>
             <description>SEDE02_WAN2: ping a servidores 10.20.20.0/24</description>
           </rule>
-          <rule uuid="e0c6af12-f9a4-4244-a809-be7c59cef811">
+          <rule uuid="7f4d20d8-fd8e-4282-ba1b-2877cf9d1060">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -3753,7 +3753,7 @@
             <shaper2/>
             <description>SEDE02_WAN2: resto bloqueado (hub-and-spoke)</description>
           </rule>
-          <rule uuid="2c2232bb-b111-4638-8595-6f18dc987b9d">
+          <rule uuid="9a9f866f-d48c-4027-8df6-475d90a28c78">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -3809,7 +3809,7 @@
             <shaper2/>
             <description>SEDE03_WAN1: IKE/NAT-T desde la sede</description>
           </rule>
-          <rule uuid="a75da110-b9fb-47f6-af0e-06117eebcf93">
+          <rule uuid="dd148dfc-9d11-498c-bda0-f997fe7cb031">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -3865,7 +3865,7 @@
             <shaper2/>
             <description>SEDE03_WAN1: ESP desde la sede</description>
           </rule>
-          <rule uuid="43cd00c4-7311-4b3d-84b1-3851444b7dfe">
+          <rule uuid="62383f32-193e-434c-af1d-ce3c2f7e7f7d">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -3921,7 +3921,7 @@
             <shaper2/>
             <description>SEDE03_WAN1: nada hacia el propio firewall (SSH/GUI)</description>
           </rule>
-          <rule uuid="96df4b54-199b-4308-893a-573f54409022">
+          <rule uuid="1c4e39c1-a677-44f4-85e3-23ea20a6f842">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -3977,7 +3977,7 @@
             <shaper2/>
             <description>SEDE03_WAN1: OSPF</description>
           </rule>
-          <rule uuid="2017adbf-b234-43a2-b480-629bbff18b41">
+          <rule uuid="f3761850-0654-43c6-8036-014e1fc3f054">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -4033,7 +4033,7 @@
             <shaper2/>
             <description>SEDE03_WAN1: cliente AD -&gt; 10.10.20.10/32</description>
           </rule>
-          <rule uuid="3403a8af-67a8-4481-85e4-c20a737898c2">
+          <rule uuid="7a1e2c43-b910-49ce-bde8-62156c861be4">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -4089,7 +4089,7 @@
             <shaper2/>
             <description>SEDE03_WAN1: cliente AD -&gt; 10.20.20.10/32</description>
           </rule>
-          <rule uuid="52d7118f-f0e5-4984-ac30-d05f56454e3a">
+          <rule uuid="8ad5edc9-2bc8-4955-8d11-b640b61f6fcc">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -4145,7 +4145,7 @@
             <shaper2/>
             <description>SEDE03_WAN1: DNS/RDP a servidores 10.10.20.0/24</description>
           </rule>
-          <rule uuid="e907d4eb-fd0b-4025-a9ea-788f193e083e">
+          <rule uuid="c38d73a8-4ca0-4378-8786-32b049339744">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -4201,7 +4201,7 @@
             <shaper2/>
             <description>SEDE03_WAN1: ping a servidores 10.10.20.0/24</description>
           </rule>
-          <rule uuid="9e0e114a-4e2e-4f01-92c6-b639f9538d4e">
+          <rule uuid="28137e6a-647c-40da-977f-b24d5edbb356">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -4257,7 +4257,7 @@
             <shaper2/>
             <description>SEDE03_WAN1: DNS/RDP a servidores 10.20.20.0/24</description>
           </rule>
-          <rule uuid="c616efe4-f906-495c-a5f5-dfed0de5e3ec">
+          <rule uuid="56026fc9-5714-451b-962a-9eafc612a4a8">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -4313,7 +4313,7 @@
             <shaper2/>
             <description>SEDE03_WAN1: ping a servidores 10.20.20.0/24</description>
           </rule>
-          <rule uuid="8426699d-2074-4836-90a2-ac046e496d66">
+          <rule uuid="4dd699c2-4c70-4054-a8a2-d9173c5cc2e7">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -4369,7 +4369,7 @@
             <shaper2/>
             <description>SEDE03_WAN1: resto bloqueado (hub-and-spoke)</description>
           </rule>
-          <rule uuid="018c42f6-53ec-44b6-af50-9335f897f80d">
+          <rule uuid="c9542a12-2cc0-4c03-8482-e89240c08cc7">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -4425,7 +4425,7 @@
             <shaper2/>
             <description>SEDE03_WAN2: IKE/NAT-T desde la sede</description>
           </rule>
-          <rule uuid="ff46390b-4cb6-4de0-b394-4923cda79058">
+          <rule uuid="81f25285-c245-4355-9e1e-d24be3c19891">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -4481,7 +4481,7 @@
             <shaper2/>
             <description>SEDE03_WAN2: ESP desde la sede</description>
           </rule>
-          <rule uuid="77e2c3dc-dffa-4152-984b-b7390efb0fe1">
+          <rule uuid="2561aa67-d3e9-4b9b-b8c0-f8313912422a">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -4537,7 +4537,7 @@
             <shaper2/>
             <description>SEDE03_WAN2: nada hacia el propio firewall (SSH/GUI)</description>
           </rule>
-          <rule uuid="793f7457-35fe-4f73-9321-876b3286aa97">
+          <rule uuid="ccf76866-a329-4a71-9fc5-6722c8c54225">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -4593,7 +4593,7 @@
             <shaper2/>
             <description>SEDE03_WAN2: OSPF</description>
           </rule>
-          <rule uuid="eb7ede9e-9172-4e24-bcd2-a77509dc5e8e">
+          <rule uuid="fe090b10-5dae-47ef-ac54-bd73e5982499">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -4649,7 +4649,7 @@
             <shaper2/>
             <description>SEDE03_WAN2: cliente AD -&gt; 10.10.20.10/32</description>
           </rule>
-          <rule uuid="526025a2-948d-4abd-a6a0-2eed395d3f0c">
+          <rule uuid="fecb1d82-9a87-4a1b-9bb0-dab6bc331dc2">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -4705,7 +4705,7 @@
             <shaper2/>
             <description>SEDE03_WAN2: cliente AD -&gt; 10.20.20.10/32</description>
           </rule>
-          <rule uuid="efa28f2e-6553-4e28-b445-2e7d563dd4fa">
+          <rule uuid="69db35b6-574c-4f89-8252-04a49a670a8e">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -4761,7 +4761,7 @@
             <shaper2/>
             <description>SEDE03_WAN2: DNS/RDP a servidores 10.10.20.0/24</description>
           </rule>
-          <rule uuid="b7acf51f-3030-4411-92c8-03537c02c034">
+          <rule uuid="a98e69c5-f1a0-42bb-86c1-6eadd7607a3b">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -4817,7 +4817,7 @@
             <shaper2/>
             <description>SEDE03_WAN2: ping a servidores 10.10.20.0/24</description>
           </rule>
-          <rule uuid="c99625ea-ce56-441a-8314-3bc40244ed0c">
+          <rule uuid="e09c639a-168f-4a77-98ad-4404fc8dc82a">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -4873,7 +4873,7 @@
             <shaper2/>
             <description>SEDE03_WAN2: DNS/RDP a servidores 10.20.20.0/24</description>
           </rule>
-          <rule uuid="cc4cbdc9-1819-497f-9f94-385ca8d31534">
+          <rule uuid="983b69e5-357d-4e5a-a66c-9bb0113c97da">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -4929,7 +4929,7 @@
             <shaper2/>
             <description>SEDE03_WAN2: ping a servidores 10.20.20.0/24</description>
           </rule>
-          <rule uuid="6eaba51a-425c-454d-b6d7-cccc1e0bec11">
+          <rule uuid="e0888ab2-94ca-4c09-ae8b-de6493c8104b">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -4985,7 +4985,7 @@
             <shaper2/>
             <description>SEDE03_WAN2: resto bloqueado (hub-and-spoke)</description>
           </rule>
-          <rule uuid="39182a04-7eda-4ba1-87d8-2bec19bc3a30">
+          <rule uuid="5f5489ad-112f-4d35-9327-34c536115969">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -5041,7 +5041,7 @@
             <shaper2/>
             <description>DMZ -&gt; servicios publicados</description>
           </rule>
-          <rule uuid="bb451dc8-b65a-4e44-9e66-5beae0ed14ba">
+          <rule uuid="0e86f979-d621-481c-bc5e-68db51e73fee">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -5097,7 +5097,7 @@
             <shaper2/>
             <description>DMZ -&gt; DNS interno</description>
           </rule>
-          <rule uuid="c77a8455-62c6-4dc2-bcaf-f4a7a178284a">
+          <rule uuid="f95e0d41-0031-4902-9eac-725b0eb7be8a">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -5153,7 +5153,7 @@
             <shaper2/>
             <description>DMZ -&gt; servidores Site B (DNS secundario / DR)</description>
           </rule>
-          <rule uuid="ff5c16b4-0360-4817-832f-9d040c0063ca">
+          <rule uuid="364a7747-ccf1-4ec1-a209-8045559c37eb">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -5209,7 +5209,7 @@
             <shaper2/>
             <description>DMZ -&gt; DNS Site B</description>
           </rule>
-          <rule uuid="bb546a6a-185d-47d5-a0d8-09b38d8e06dd">
+          <rule uuid="a569be11-4981-4107-bf56-6178a86e538a">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -5265,7 +5265,7 @@
             <shaper2/>
             <description>WARP (cloudflared-a) -&gt; escritorios ts1 RDP</description>
           </rule>
-          <rule uuid="6e4cfaac-6050-4acd-aa92-cb74098af273">
+          <rule uuid="420773bf-d598-46d1-81af-2aad0e0c8d39">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -5321,7 +5321,7 @@
             <shaper2/>
             <description>DMZ -&gt; Internet (cloudflared)</description>
           </rule>
-          <rule uuid="f6487243-e916-453e-9f9f-10bc2bfd8f46">
+          <rule uuid="cc9a28d6-80a6-4e38-97a7-527b82ccf3db">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -5377,7 +5377,7 @@
             <shaper2/>
             <description>DMZ: resto bloqueado</description>
           </rule>
-          <rule uuid="017c55d4-18d5-4ed1-a7f1-42e24b5303c5">
+          <rule uuid="732dbf4b-991c-4168-95e3-92f3284ccc95">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -5433,7 +5433,7 @@
             <shaper2/>
             <description>USUARIOS -&gt; AD (puestos unidos al dominio) 10.10.20.10/32</description>
           </rule>
-          <rule uuid="8f64d074-2bd4-4041-9e15-383450422b45">
+          <rule uuid="db1fbc1a-9372-4393-8a4c-2264f68d4984">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -5489,7 +5489,7 @@
             <shaper2/>
             <description>USUARIOS -&gt; AD (puestos unidos al dominio) 10.20.20.10/32</description>
           </rule>
-          <rule uuid="5e283875-7d71-47cf-87ab-ba33a797dee9">
+          <rule uuid="a5df7a7a-228f-4fcf-9c97-0b0db7fce1df">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -5545,7 +5545,7 @@
             <shaper2/>
             <description>USUARIOS -&gt; escritorios (ts1 RDP)</description>
           </rule>
-          <rule uuid="8db81844-af42-4932-9dce-56cbab833746">
+          <rule uuid="ab64965a-65cc-46f7-a137-4a2dce213795">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -5601,7 +5601,7 @@
             <shaper2/>
             <description>USUARIOS -&gt; DNS (la web, por la URL p&#xFA;blica con MFA)</description>
           </rule>
-          <rule uuid="bd5fc0aa-e891-4206-81b5-f8ab6d8c2859">
+          <rule uuid="13e0d168-7a49-430a-9920-278f56a5d28e">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -5657,7 +5657,7 @@
             <shaper2/>
             <description>USUARIOS -&gt; DNS secundario (dc2)</description>
           </rule>
-          <rule uuid="6327759e-80c3-4cde-a854-28e1bae1ac14">
+          <rule uuid="08cab20f-9c64-41fc-8eb3-10d49d578fff">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -5713,7 +5713,7 @@
             <shaper2/>
             <description>USUARIOS -&gt; Internet</description>
           </rule>
-          <rule uuid="54d23d56-d6f6-4bc2-99d4-9a245eaddc2b">
+          <rule uuid="5114ffe4-ee1b-4ad1-82aa-481788929b67">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -5769,7 +5769,7 @@
             <shaper2/>
             <description>USUARIOS: resto bloqueado</description>
           </rule>
-          <rule uuid="4886487c-29e6-4fa7-b0f0-2ea4b859e694">
+          <rule uuid="da7dbca9-1ec0-4eb0-a32c-74e5c9c56e80">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -5825,7 +5825,7 @@
             <shaper2/>
             <description>RESPALDO -&gt; DC local (LDAP/Kerberos/DNS para el NAS)</description>
           </rule>
-          <rule uuid="09bafb79-59c9-4992-9755-1da5c64da6d2">
+          <rule uuid="e57f35d8-67a4-418c-b5ae-ce160a99dece">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -5881,7 +5881,7 @@
             <shaper2/>
             <description>RESPALDO -&gt; Internet/Site B</description>
           </rule>
-          <rule uuid="fc50e027-24d5-4a50-a21c-2c0cf6570634">
+          <rule uuid="b71e3810-6515-4a79-a0fb-2571df59e443">
             <enabled>1</enabled>
             <statetype>keep</statetype>
             <state-policy/>
@@ -5939,7 +5939,7 @@
           </rule>
         </rules>
         <snatrules>
-          <rule uuid="f7b0adea-346a-456e-b234-cea0a997c05b">
+          <rule uuid="3b905c4c-cdff-4e5e-8b52-4c4f906f55b4">
             <enabled>1</enabled>
             <nonat>0</nonat>
             <nosync>0</nosync>
@@ -5962,7 +5962,7 @@
             <tagged/>
             <description>Salida a Internet por VIP 203.0.113.4</description>
           </rule>
-          <rule uuid="2fe1dcb0-90e7-4f6b-aa79-a5dcd4a57100">
+          <rule uuid="938a26ac-ec19-44a9-9746-2d62e5d2ae00">
             <enabled>1</enabled>
             <nonat>0</nonat>
             <nosync>0</nosync>
@@ -5992,12 +5992,12 @@
       <Lvtemplate version="0.0.1" persisted_at="1795285353.26" description="Firewall Live View filter templates">
         <templates/>
       </Lvtemplate>
-      <Alias version="1.0.1" persisted_at="1795442876.39" description="Firewall aliases">
+      <Alias version="1.0.1" persisted_at="1795557930.90" description="Firewall aliases">
         <geoip>
           <url/>
         </geoip>
         <aliases>
-          <alias uuid="c985914a-f579-4c61-ad69-edffded292f8">
+          <alias uuid="47399cc7-713d-4da7-9801-1ac1fd9782fe">
             <enabled>1</enabled>
             <name>PUERTOS_PUBLICADOS</name>
             <type>port</type>
@@ -6019,7 +6019,7 @@
             <categories/>
             <description>ACC Site A</description>
           </alias>
-          <alias uuid="a497561a-9fd2-462b-a8e6-d99ca327c409">
+          <alias uuid="837b33b3-7095-4344-b7d2-b12878034b8d">
             <enabled>1</enabled>
             <name>PUERTOS_WEB_DNS</name>
             <type>port</type>
@@ -6038,7 +6038,7 @@
             <categories/>
             <description>ACC Site A</description>
           </alias>
-          <alias uuid="510a3d2b-fd0b-4d89-a763-0ce15987d01a">
+          <alias uuid="696e551a-6019-439e-a4cb-8f9bcf9a766f">
             <enabled>1</enabled>
             <name>PUERTOS_IKE</name>
             <type>port</type>
@@ -6056,7 +6056,7 @@
             <categories/>
             <description>ACC Site A</description>
           </alias>
-          <alias uuid="79028713-f3e9-457d-a1ec-7e4ecfc50530">
+          <alias uuid="682b8df3-063e-406c-88e0-344acc3dfc3a">
             <enabled>1</enabled>
             <name>PUERTOS_AD</name>
             <type>port</type>
@@ -6076,7 +6076,7 @@
             <categories/>
             <description>ACC Site A</description>
           </alias>
-          <alias uuid="dc925b77-fc7c-46ce-9637-1c3bf2f10a22">
+          <alias uuid="6a0886b1-695f-4f1d-ab09-b860391447bb">
             <enabled>1</enabled>
             <name>PUERTOS_RDP</name>
             <type>port</type>
@@ -6093,7 +6093,7 @@
             <categories/>
             <description>ACC Site A</description>
           </alias>
-          <alias uuid="64c30dc9-7ce9-46d9-befd-f9a05163cf1f">
+          <alias uuid="81318e38-1cda-4c9a-9c35-8e4ac7c88747">
             <enabled>1</enabled>
             <name>PUERTOS_SEDE</name>
             <type>port</type>
@@ -6111,7 +6111,7 @@
             <categories/>
             <description>ACC Site A</description>
           </alias>
-          <alias uuid="e9d09dd7-5eb1-40b0-be43-1b114ac3ba94">
+          <alias uuid="93ee47c1-8dd4-4ede-8a5e-d39a86fd387a">
             <enabled>1</enabled>
             <name>PUERTOS_AD_CLIENTE</name>
             <type>port</type>
@@ -6138,7 +6138,7 @@
             <categories/>
             <description>ACC Site A</description>
           </alias>
-          <alias uuid="0d05fd37-01e1-47ea-931c-6d929028a155">
+          <alias uuid="2fa8384e-e1ef-476b-b11f-db82b10eed9d">
             <enabled>1</enabled>
             <name>ACC_IDS_BLOQUEO</name>
             <type>external</type>
@@ -6165,7 +6165,7 @@
       <zones/>
       <templates/>
     </captiveportal>
-    <cron version="1.0.4" persisted_at="1795442876.83" description="Cron settings">
+    <cron version="1.0.4" persisted_at="1795557931.40" description="Cron settings">
       <jobs>
         <job uuid="c0de148c-4139-4fa4-97fd-6914eacfff25">
           <origin>cron</origin>
@@ -6210,7 +6210,7 @@
         <interface/>
       </general>
     </Hostwatch>
-    <IDS version="1.1.2" persisted_at="1795442876.76" description="Intrusion detection">
+    <IDS version="1.1.2" persisted_at="1795557931.33" description="Intrusion detection">
       <rules/>
       <policies/>
       <userDefinedRules/>
@@ -6269,7 +6269,7 @@
         </eveLog>
       </general>
     </IDS>
-    <IPsec version="1.0.5" persisted_at="1795442876.64" description="IPsec settings">
+    <IPsec version="1.0.5" persisted_at="1795557931.20" description="IPsec settings">
       <general>
         <enabled/>
         <preferred_oldsa>0</preferred_oldsa>
@@ -6344,56 +6344,56 @@
       </charon>
       <keyPairs/>
       <preSharedKeys>
-        <preSharedKey uuid="1cac83a3-c863-40a6-82e9-d1b83dec7b76">
+        <preSharedKey uuid="371b2fe6-2f6e-4356-b74b-c64cd35f123b">
           <ident>203.0.113.4</ident>
           <remote_ident>203.0.113.10</remote_ident>
           <keyType>PSK</keyType>
           <Key>***</Key>
           <description>VTI_ISP1 A&lt;-&gt;B</description>
         </preSharedKey>
-        <preSharedKey uuid="53b3a4c0-82e8-46c5-83b0-01f99b5f5677">
+        <preSharedKey uuid="d0801e6e-621a-496f-9a7c-b1a274f67c1e">
           <ident>198.51.100.4</ident>
           <remote_ident>198.51.100.10</remote_ident>
           <keyType>PSK</keyType>
           <Key>***</Key>
           <description>VTI_ISP2 A&lt;-&gt;B</description>
         </preSharedKey>
-        <preSharedKey uuid="0825e37f-abc9-46af-b282-29ab81ffb268">
+        <preSharedKey uuid="41132642-be57-4acf-9b01-312330c75c1c">
           <ident>203.0.113.4</ident>
           <remote_ident>kit-sede-01.alcaldia.lab</remote_ident>
           <keyType>PSK</keyType>
           <Key>***</Key>
           <description>SEDE01_WAN1</description>
         </preSharedKey>
-        <preSharedKey uuid="52f0223f-5316-46ce-a4e5-4ec3a9aa4664">
+        <preSharedKey uuid="d5a708f3-93aa-4adb-94b2-66543772bb78">
           <ident>198.51.100.4</ident>
           <remote_ident>kit-sede-01.alcaldia.lab</remote_ident>
           <keyType>PSK</keyType>
           <Key>***</Key>
           <description>SEDE01_WAN2</description>
         </preSharedKey>
-        <preSharedKey uuid="7e8f129b-81d3-44d7-8e21-e8a665f542ce">
+        <preSharedKey uuid="f4851b42-d64c-49ca-99b5-89a8dbbab842">
           <ident>203.0.113.4</ident>
           <remote_ident>kit-sede-02.alcaldia.lab</remote_ident>
           <keyType>PSK</keyType>
           <Key>***</Key>
           <description>SEDE02_WAN1</description>
         </preSharedKey>
-        <preSharedKey uuid="0458564b-9a87-4959-8935-395870511963">
+        <preSharedKey uuid="7c484d34-9a2d-4ff1-b23c-3702192e01c7">
           <ident>198.51.100.4</ident>
           <remote_ident>kit-sede-02.alcaldia.lab</remote_ident>
           <keyType>PSK</keyType>
           <Key>***</Key>
           <description>SEDE02_WAN2</description>
         </preSharedKey>
-        <preSharedKey uuid="f9d4103e-d9b0-4a6d-b177-9dc89d329bb6">
+        <preSharedKey uuid="46da88cb-3f42-4cce-9bb4-2479ccf60ef8">
           <ident>203.0.113.4</ident>
           <remote_ident>kit-sede-03.alcaldia.lab</remote_ident>
           <keyType>PSK</keyType>
           <Key>***</Key>
           <description>SEDE03_WAN1</description>
         </preSharedKey>
-        <preSharedKey uuid="50e59b87-c2dd-4dd0-8e6f-5d19def7684f">
+        <preSharedKey uuid="5eb0f22b-b492-48c5-a675-06c13a04e5a7">
           <ident>198.51.100.4</ident>
           <remote_ident>kit-sede-03.alcaldia.lab</remote_ident>
           <keyType>PSK</keyType>
@@ -6402,9 +6402,9 @@
         </preSharedKey>
       </preSharedKeys>
     </IPsec>
-    <Swanctl version="1.0.0" persisted_at="1795442876.69" description="IPsec connections">
+    <Swanctl version="1.0.0" persisted_at="1795557931.25" description="IPsec connections">
       <Connections>
-        <Connection uuid="c4313cb9-7f12-4e16-ad79-b001469ba697">
+        <Connection uuid="301c04a4-34bd-4dea-84ad-c1c159940a5d">
           <enabled>1</enabled>
           <proposals>default</proposals>
           <unique>replace</unique>
@@ -6427,7 +6427,7 @@
           <keyingtries>0</keyingtries>
           <description>VTI_ISP1 A&lt;-&gt;B</description>
         </Connection>
-        <Connection uuid="0b073011-e637-41c4-8312-7ebdcbee6515">
+        <Connection uuid="727c398c-e6e9-422c-b47e-8bf4733c4a64">
           <enabled>1</enabled>
           <proposals>default</proposals>
           <unique>replace</unique>
@@ -6450,7 +6450,7 @@
           <keyingtries>0</keyingtries>
           <description>VTI_ISP2 A&lt;-&gt;B</description>
         </Connection>
-        <Connection uuid="43155017-66d7-40b3-8abd-46e3f39fa37a">
+        <Connection uuid="78471ae6-2810-4eb9-935f-cdc1eed9c22e">
           <enabled>1</enabled>
           <proposals>default</proposals>
           <unique>replace</unique>
@@ -6473,7 +6473,7 @@
           <keyingtries>0</keyingtries>
           <description>SEDE01_WAN1</description>
         </Connection>
-        <Connection uuid="c09d6f98-f65a-4c08-883c-ed844079a40d">
+        <Connection uuid="212f3f00-efec-4ba2-b4b1-ee96444b323f">
           <enabled>1</enabled>
           <proposals>default</proposals>
           <unique>replace</unique>
@@ -6496,7 +6496,7 @@
           <keyingtries>0</keyingtries>
           <description>SEDE01_WAN2</description>
         </Connection>
-        <Connection uuid="6d31ebc5-68f0-4f73-9ff4-293df3e30152">
+        <Connection uuid="a1d2b132-75b7-4259-a26e-3054b7b34b0b">
           <enabled>1</enabled>
           <proposals>default</proposals>
           <unique>replace</unique>
@@ -6519,7 +6519,7 @@
           <keyingtries>0</keyingtries>
           <description>SEDE02_WAN1</description>
         </Connection>
-        <Connection uuid="faa5382d-a153-405b-af02-3a5d55688f30">
+        <Connection uuid="fa3624c0-075b-43af-aeae-733fd0b4d636">
           <enabled>1</enabled>
           <proposals>default</proposals>
           <unique>replace</unique>
@@ -6542,7 +6542,7 @@
           <keyingtries>0</keyingtries>
           <description>SEDE02_WAN2</description>
         </Connection>
-        <Connection uuid="f0d3f050-58a5-4c62-8db8-9643d49b73af">
+        <Connection uuid="7b3b315f-7f31-4c05-9c96-95663f5c0261">
           <enabled>1</enabled>
           <proposals>default</proposals>
           <unique>replace</unique>
@@ -6565,7 +6565,7 @@
           <keyingtries>0</keyingtries>
           <description>SEDE03_WAN1</description>
         </Connection>
-        <Connection uuid="5f9414a2-38d7-4f5e-a0e9-78928043b4d0">
+        <Connection uuid="6ef26004-01c9-41c1-8190-0b47862fe6db">
           <enabled>1</enabled>
           <proposals>default</proposals>
           <unique>replace</unique>
@@ -6590,9 +6590,9 @@
         </Connection>
       </Connections>
       <locals>
-        <local uuid="83037c9d-0642-4713-981e-55eae5e2eb6e">
+        <local uuid="fe7976e7-235b-4914-86d5-c63ff0115e5f">
           <enabled>1</enabled>
-          <connection>c4313cb9-7f12-4e16-ad79-b001469ba697</connection>
+          <connection>301c04a4-34bd-4dea-84ad-c1c159940a5d</connection>
           <round>0</round>
           <auth>psk</auth>
           <id>203.0.113.4</id>
@@ -6601,9 +6601,9 @@
           <pubkeys/>
           <description>VTI_ISP1 local</description>
         </local>
-        <local uuid="d18deb82-8268-488d-8a3d-173867da6026">
+        <local uuid="6626977e-837a-4fdf-a57c-35189c89cd33">
           <enabled>1</enabled>
-          <connection>0b073011-e637-41c4-8312-7ebdcbee6515</connection>
+          <connection>727c398c-e6e9-422c-b47e-8bf4733c4a64</connection>
           <round>0</round>
           <auth>psk</auth>
           <id>198.51.100.4</id>
@@ -6612,9 +6612,9 @@
           <pubkeys/>
           <description>VTI_ISP2 local</description>
         </local>
-        <local uuid="a085de79-954b-4758-be30-98ddf775f557">
+        <local uuid="925624ac-0016-4804-b9c7-69d7fe9026d0">
           <enabled>1</enabled>
-          <connection>43155017-66d7-40b3-8abd-46e3f39fa37a</connection>
+          <connection>78471ae6-2810-4eb9-935f-cdc1eed9c22e</connection>
           <round>0</round>
           <auth>psk</auth>
           <id>203.0.113.4</id>
@@ -6623,9 +6623,9 @@
           <pubkeys/>
           <description>SEDE01_WAN1 local</description>
         </local>
-        <local uuid="464f97e2-c645-4695-ab18-5b9bf1b068b8">
+        <local uuid="f8cd33ae-d920-43e2-ae7f-6b22441ecb8a">
           <enabled>1</enabled>
-          <connection>c09d6f98-f65a-4c08-883c-ed844079a40d</connection>
+          <connection>212f3f00-efec-4ba2-b4b1-ee96444b323f</connection>
           <round>0</round>
           <auth>psk</auth>
           <id>198.51.100.4</id>
@@ -6634,9 +6634,9 @@
           <pubkeys/>
           <description>SEDE01_WAN2 local</description>
         </local>
-        <local uuid="10cf8aea-209a-4efa-8ba4-eca5a12be82d">
+        <local uuid="0b0ce08e-0562-4c4a-a94c-b0eca5312648">
           <enabled>1</enabled>
-          <connection>6d31ebc5-68f0-4f73-9ff4-293df3e30152</connection>
+          <connection>a1d2b132-75b7-4259-a26e-3054b7b34b0b</connection>
           <round>0</round>
           <auth>psk</auth>
           <id>203.0.113.4</id>
@@ -6645,9 +6645,9 @@
           <pubkeys/>
           <description>SEDE02_WAN1 local</description>
         </local>
-        <local uuid="1daecf8c-c953-4930-9bd6-30382adcfc1b">
+        <local uuid="07a3eae2-757c-47df-8e64-8f2f264e2692">
           <enabled>1</enabled>
-          <connection>faa5382d-a153-405b-af02-3a5d55688f30</connection>
+          <connection>fa3624c0-075b-43af-aeae-733fd0b4d636</connection>
           <round>0</round>
           <auth>psk</auth>
           <id>198.51.100.4</id>
@@ -6656,9 +6656,9 @@
           <pubkeys/>
           <description>SEDE02_WAN2 local</description>
         </local>
-        <local uuid="a40a1400-4a02-4aa8-b6c2-4fb804ce0d24">
+        <local uuid="d7dc3f64-0b95-4b40-bfa0-4ebba918b009">
           <enabled>1</enabled>
-          <connection>f0d3f050-58a5-4c62-8db8-9643d49b73af</connection>
+          <connection>7b3b315f-7f31-4c05-9c96-95663f5c0261</connection>
           <round>0</round>
           <auth>psk</auth>
           <id>203.0.113.4</id>
@@ -6667,9 +6667,9 @@
           <pubkeys/>
           <description>SEDE03_WAN1 local</description>
         </local>
-        <local uuid="7065f651-1d2b-4d36-be47-17f7b3153721">
+        <local uuid="d9c304e8-362f-4b83-bdbd-438d787bda4c">
           <enabled>1</enabled>
-          <connection>5f9414a2-38d7-4f5e-a0e9-78928043b4d0</connection>
+          <connection>6ef26004-01c9-41c1-8190-0b47862fe6db</connection>
           <round>0</round>
           <auth>psk</auth>
           <id>198.51.100.4</id>
@@ -6680,9 +6680,9 @@
         </local>
       </locals>
       <remotes>
-        <remote uuid="bb0065e9-b7cf-4694-9ca9-af05fd50fbf2">
+        <remote uuid="69658c6c-aa30-43ec-b0b2-245c485e0818">
           <enabled>1</enabled>
-          <connection>c4313cb9-7f12-4e16-ad79-b001469ba697</connection>
+          <connection>301c04a4-34bd-4dea-84ad-c1c159940a5d</connection>
           <round>0</round>
           <auth>psk</auth>
           <id>203.0.113.10</id>
@@ -6693,9 +6693,9 @@
           <pubkeys/>
           <description>VTI_ISP1 remoto</description>
         </remote>
-        <remote uuid="58881b1f-23cc-42b1-a0d1-f036b60ba9fb">
+        <remote uuid="920bed28-8e68-4008-b957-cda6c60f60c9">
           <enabled>1</enabled>
-          <connection>0b073011-e637-41c4-8312-7ebdcbee6515</connection>
+          <connection>727c398c-e6e9-422c-b47e-8bf4733c4a64</connection>
           <round>0</round>
           <auth>psk</auth>
           <id>198.51.100.10</id>
@@ -6706,9 +6706,9 @@
           <pubkeys/>
           <description>VTI_ISP2 remoto</description>
         </remote>
-        <remote uuid="e83bc006-4450-4f12-a476-64024d65fbbb">
+        <remote uuid="dc3f9a89-7fb3-46d1-a353-3b2ddb9b3b37">
           <enabled>1</enabled>
-          <connection>43155017-66d7-40b3-8abd-46e3f39fa37a</connection>
+          <connection>78471ae6-2810-4eb9-935f-cdc1eed9c22e</connection>
           <round>0</round>
           <auth>psk</auth>
           <id>kit-sede-01.alcaldia.lab</id>
@@ -6719,9 +6719,9 @@
           <pubkeys/>
           <description>SEDE01_WAN1 sede</description>
         </remote>
-        <remote uuid="254d5edb-88bf-41b4-a633-4f591790608f">
+        <remote uuid="11aa55e5-e853-43ed-b6f5-09df311b0c3a">
           <enabled>1</enabled>
-          <connection>c09d6f98-f65a-4c08-883c-ed844079a40d</connection>
+          <connection>212f3f00-efec-4ba2-b4b1-ee96444b323f</connection>
           <round>0</round>
           <auth>psk</auth>
           <id>kit-sede-01.alcaldia.lab</id>
@@ -6732,9 +6732,9 @@
           <pubkeys/>
           <description>SEDE01_WAN2 sede</description>
         </remote>
-        <remote uuid="f0e01264-a692-4d93-ab2d-22893f762f93">
+        <remote uuid="91cb7148-6fe7-44cc-af36-fafdecf4a68b">
           <enabled>1</enabled>
-          <connection>6d31ebc5-68f0-4f73-9ff4-293df3e30152</connection>
+          <connection>a1d2b132-75b7-4259-a26e-3054b7b34b0b</connection>
           <round>0</round>
           <auth>psk</auth>
           <id>kit-sede-02.alcaldia.lab</id>
@@ -6745,9 +6745,9 @@
           <pubkeys/>
           <description>SEDE02_WAN1 sede</description>
         </remote>
-        <remote uuid="98a9ec2a-1671-4d85-be9f-35d0439a42a2">
+        <remote uuid="6d1f5a88-2286-49cf-bb70-ac64e500b441">
           <enabled>1</enabled>
-          <connection>faa5382d-a153-405b-af02-3a5d55688f30</connection>
+          <connection>fa3624c0-075b-43af-aeae-733fd0b4d636</connection>
           <round>0</round>
           <auth>psk</auth>
           <id>kit-sede-02.alcaldia.lab</id>
@@ -6758,9 +6758,9 @@
           <pubkeys/>
           <description>SEDE02_WAN2 sede</description>
         </remote>
-        <remote uuid="fa4f9d95-023e-4a83-8a6e-46d363c55efa">
+        <remote uuid="8828b751-981f-48c5-8a00-2a0897611e43">
           <enabled>1</enabled>
-          <connection>f0d3f050-58a5-4c62-8db8-9643d49b73af</connection>
+          <connection>7b3b315f-7f31-4c05-9c96-95663f5c0261</connection>
           <round>0</round>
           <auth>psk</auth>
           <id>kit-sede-03.alcaldia.lab</id>
@@ -6771,9 +6771,9 @@
           <pubkeys/>
           <description>SEDE03_WAN1 sede</description>
         </remote>
-        <remote uuid="07ce2316-76d3-4998-aa27-af6930f11ffe">
+        <remote uuid="94e21d1b-49cf-40d2-b169-7cd602b62db9">
           <enabled>1</enabled>
-          <connection>5f9414a2-38d7-4f5e-a0e9-78928043b4d0</connection>
+          <connection>6ef26004-01c9-41c1-8190-0b47862fe6db</connection>
           <round>0</round>
           <auth>psk</auth>
           <id>kit-sede-03.alcaldia.lab</id>
@@ -6786,9 +6786,9 @@
         </remote>
       </remotes>
       <children>
-        <child uuid="9bf1b0ee-1b9a-4086-b81b-5094bc0e842d">
+        <child uuid="5d6b2cbb-a130-495c-937a-7f5f0ff64df3">
           <enabled>1</enabled>
-          <connection>c4313cb9-7f12-4e16-ad79-b001469ba697</connection>
+          <connection>301c04a4-34bd-4dea-84ad-c1c159940a5d</connection>
           <reqid>1</reqid>
           <esp_proposals>default</esp_proposals>
           <sha256_96>0</sha256_96>
@@ -6802,9 +6802,9 @@
           <rekey_time>3600</rekey_time>
           <description>VTI_ISP1 child</description>
         </child>
-        <child uuid="8dcdadd1-de97-418d-b32b-479ed72691ea">
+        <child uuid="4ffb24c6-064d-4dbc-8e21-46820d9d23cc">
           <enabled>1</enabled>
-          <connection>0b073011-e637-41c4-8312-7ebdcbee6515</connection>
+          <connection>727c398c-e6e9-422c-b47e-8bf4733c4a64</connection>
           <reqid>2</reqid>
           <esp_proposals>default</esp_proposals>
           <sha256_96>0</sha256_96>
@@ -6818,9 +6818,9 @@
           <rekey_time>3600</rekey_time>
           <description>VTI_ISP2 child</description>
         </child>
-        <child uuid="239a99b3-1216-4ccf-af2a-5aa4e6d35ea5">
+        <child uuid="974fd349-6d53-4090-b80a-682264957d7a">
           <enabled>1</enabled>
-          <connection>43155017-66d7-40b3-8abd-46e3f39fa37a</connection>
+          <connection>78471ae6-2810-4eb9-935f-cdc1eed9c22e</connection>
           <reqid>11</reqid>
           <esp_proposals>default</esp_proposals>
           <sha256_96>0</sha256_96>
@@ -6834,9 +6834,9 @@
           <rekey_time>3600</rekey_time>
           <description>SEDE01_WAN1 child</description>
         </child>
-        <child uuid="52d551e9-ef3b-48d6-a1a0-715d5dc46bde">
+        <child uuid="62fe2da4-cbe2-4551-b28b-07751da1a1ed">
           <enabled>1</enabled>
-          <connection>c09d6f98-f65a-4c08-883c-ed844079a40d</connection>
+          <connection>212f3f00-efec-4ba2-b4b1-ee96444b323f</connection>
           <reqid>21</reqid>
           <esp_proposals>default</esp_proposals>
           <sha256_96>0</sha256_96>
@@ -6850,9 +6850,9 @@
           <rekey_time>3600</rekey_time>
           <description>SEDE01_WAN2 child</description>
         </child>
-        <child uuid="387631a5-4cc3-4247-840d-8611c95eec4a">
+        <child uuid="33be7bf4-5d29-431e-9f97-3a92556bf26a">
           <enabled>1</enabled>
-          <connection>6d31ebc5-68f0-4f73-9ff4-293df3e30152</connection>
+          <connection>a1d2b132-75b7-4259-a26e-3054b7b34b0b</connection>
           <reqid>12</reqid>
           <esp_proposals>default</esp_proposals>
           <sha256_96>0</sha256_96>
@@ -6866,9 +6866,9 @@
           <rekey_time>3600</rekey_time>
           <description>SEDE02_WAN1 child</description>
         </child>
-        <child uuid="072ed231-fe50-4e2c-ad3e-89cd4130a11f">
+        <child uuid="103f9308-d9e7-4126-b81c-68733f441ae4">
           <enabled>1</enabled>
-          <connection>faa5382d-a153-405b-af02-3a5d55688f30</connection>
+          <connection>fa3624c0-075b-43af-aeae-733fd0b4d636</connection>
           <reqid>22</reqid>
           <esp_proposals>default</esp_proposals>
           <sha256_96>0</sha256_96>
@@ -6882,9 +6882,9 @@
           <rekey_time>3600</rekey_time>
           <description>SEDE02_WAN2 child</description>
         </child>
-        <child uuid="8f46e626-843d-4273-b948-5c2ad52832c7">
+        <child uuid="eb4bc13e-f578-474c-ad43-4c786d303ad5">
           <enabled>1</enabled>
-          <connection>f0d3f050-58a5-4c62-8db8-9643d49b73af</connection>
+          <connection>7b3b315f-7f31-4c05-9c96-95663f5c0261</connection>
           <reqid>13</reqid>
           <esp_proposals>default</esp_proposals>
           <sha256_96>0</sha256_96>
@@ -6898,9 +6898,9 @@
           <rekey_time>3600</rekey_time>
           <description>SEDE03_WAN1 child</description>
         </child>
-        <child uuid="d566ed39-5d02-4402-af6b-cbf1e60efeac">
+        <child uuid="05c90a0f-2813-4b2f-bf53-5bf457bca8db">
           <enabled>1</enabled>
-          <connection>5f9414a2-38d7-4f5e-a0e9-78928043b4d0</connection>
+          <connection>6ef26004-01c9-41c1-8190-0b47862fe6db</connection>
           <reqid>23</reqid>
           <esp_proposals>default</esp_proposals>
           <sha256_96>0</sha256_96>
@@ -6917,7 +6917,7 @@
       </children>
       <Pools/>
       <VTIs>
-        <VTI uuid="334bd258-db47-4e77-899f-6ccbacfdf430">
+        <VTI uuid="7882b48e-5287-425a-9cd4-f362bf667c2a">
           <enabled>1</enabled>
           <reqid>1</reqid>
           <local>203.0.113.4</local>
@@ -6929,7 +6929,7 @@
           <skip_fw>0</skip_fw>
           <description>VTI_ISP1</description>
         </VTI>
-        <VTI uuid="35a2d562-1df3-49ff-969e-fd89ffc0984c">
+        <VTI uuid="c6e72af0-2098-43ed-8b67-0127a22b3fc8">
           <enabled>1</enabled>
           <reqid>2</reqid>
           <local>198.51.100.4</local>
@@ -6941,7 +6941,7 @@
           <skip_fw>0</skip_fw>
           <description>VTI_ISP2</description>
         </VTI>
-        <VTI uuid="f606390a-e3dd-4927-9a78-7db6daf496ea">
+        <VTI uuid="ee805400-b7ac-4d79-adbb-4e5569e601f7">
           <enabled>1</enabled>
           <reqid>11</reqid>
           <local>203.0.113.4</local>
@@ -6953,7 +6953,7 @@
           <skip_fw>0</skip_fw>
           <description>SEDE01_WAN1</description>
         </VTI>
-        <VTI uuid="3cd0d0d8-a89b-4315-9e39-039a219cd19d">
+        <VTI uuid="7cf6bfa4-21c5-46b5-a622-8593ccfd0e8e">
           <enabled>1</enabled>
           <reqid>21</reqid>
           <local>198.51.100.4</local>
@@ -6965,7 +6965,7 @@
           <skip_fw>0</skip_fw>
           <description>SEDE01_WAN2</description>
         </VTI>
-        <VTI uuid="74dedd7c-8e4a-47ae-8c26-4adca78fc5c8">
+        <VTI uuid="faf31e6e-8321-4840-af3b-0faa14e784bc">
           <enabled>1</enabled>
           <reqid>12</reqid>
           <local>203.0.113.4</local>
@@ -6977,7 +6977,7 @@
           <skip_fw>0</skip_fw>
           <description>SEDE02_WAN1</description>
         </VTI>
-        <VTI uuid="cab6eaa5-593e-42af-868e-0e9cba419084">
+        <VTI uuid="f21c007f-6b5c-4424-9d8b-151205638b44">
           <enabled>1</enabled>
           <reqid>22</reqid>
           <local>198.51.100.4</local>
@@ -6989,7 +6989,7 @@
           <skip_fw>0</skip_fw>
           <description>SEDE02_WAN2</description>
         </VTI>
-        <VTI uuid="fc51b72b-be42-4a9a-9197-60eae42a6184">
+        <VTI uuid="c8a5ed92-e0e2-480a-ad78-1c88bfa41941">
           <enabled>1</enabled>
           <reqid>13</reqid>
           <local>203.0.113.4</local>
@@ -7001,7 +7001,7 @@
           <skip_fw>0</skip_fw>
           <description>SEDE03_WAN1</description>
         </VTI>
-        <VTI uuid="ae50b82a-405e-49a0-95b6-938b3d4adea5">
+        <VTI uuid="ae2f7a92-b3ce-4fa3-9cf9-1c4eeaa5bf41">
           <enabled>1</enabled>
           <reqid>23</reqid>
           <local>198.51.100.4</local>
@@ -7304,8 +7304,8 @@
       <StaticKeys/>
     </OpenVPN>
     <radvd version="1.0.1" persisted_at="1795285353.79" description="Radvd configuration"/>
-    <Gateways version="1.0.0" persisted_at="1795442876.33" description="Gateways configuration">
-      <gateway_item uuid="0c047b23-7b4a-4134-ba2c-bbf7c3aaa82e">
+    <Gateways version="1.0.0" persisted_at="1795557930.83" description="Gateways configuration">
+      <gateway_item uuid="0f7dc8aa-719f-4128-ac24-de8b3b70098c">
         <disabled>0</disabled>
         <name>WAN1_GW</name>
         <descr>ISP1</descr>
@@ -7332,7 +7332,7 @@
         <loss_interval>2</loss_interval>
         <data_length/>
       </gateway_item>
-      <gateway_item uuid="e736b890-0628-42ce-a2cc-7e9ea8daa5a5">
+      <gateway_item uuid="d5438389-8c88-483c-b5f1-9056332badab">
         <disabled>0</disabled>
         <name>WAN2_GW</name>
         <descr>ISP2</descr>
@@ -7500,7 +7500,7 @@
         <peergroups/>
         <redistributions/>
       </bgp>
-      <general version="1.1.5" persisted_at="1795442876.70" description="Quagga Routing configuration">
+      <general version="1.1.5" persisted_at="1795557931.26" description="Quagga Routing configuration">
         <enabled>1</enabled>
         <manual_config>0</manual_config>
         <profile>traditional</profile>
@@ -7510,7 +7510,7 @@
         <sysloglevel>notifications</sysloglevel>
         <fwrules>1</fwrules>
       </general>
-      <ospf version="1.1.5" persisted_at="1795442876.70" description="OSPF Routing configuration">
+      <ospf version="1.1.5" persisted_at="1795557931.26" description="OSPF Routing configuration">
         <enabled>1</enabled>
         <carp_demote>0</carp_demote>
         <routerid>10.10.99.2</routerid>
@@ -7532,7 +7532,7 @@
         <networks/>
         <neighbors/>
         <interfaces>
-          <interface uuid="a4abc176-a142-40e7-aa4a-92236720744d">
+          <interface uuid="bee08938-bd99-47a7-a268-0128cb2e533b">
             <enabled>1</enabled>
             <interfacename>opt8</interfacename>
             <area>5566014c-bac0-4120-ac3e-9e1005333d2f</area>
@@ -7541,7 +7541,7 @@
             <hellointerval>2</hellointerval>
             <deadinterval>8</deadinterval>
           </interface>
-          <interface uuid="6da46fbd-4f9f-47ce-a2e0-7aa0e44e2ca6">
+          <interface uuid="12cd407c-0afc-464c-af2b-0b6115fb6c2b">
             <enabled>1</enabled>
             <interfacename>opt9</interfacename>
             <area>5566014c-bac0-4120-ac3e-9e1005333d2f</area>
@@ -7550,7 +7550,7 @@
             <hellointerval>2</hellointerval>
             <deadinterval>8</deadinterval>
           </interface>
-          <interface uuid="49760b68-5c46-4d57-acc7-28c76112d84d">
+          <interface uuid="16cb107a-096d-4bdb-a21e-6695d3617433">
             <enabled>1</enabled>
             <interfacename>opt10</interfacename>
             <area>5566014c-bac0-4120-ac3e-9e1005333d2f</area>
@@ -7559,7 +7559,7 @@
             <hellointerval>2</hellointerval>
             <deadinterval>8</deadinterval>
           </interface>
-          <interface uuid="371b28b0-9ed2-47b8-ae53-666e85e9412c">
+          <interface uuid="169313fe-e7e1-4636-aae8-a7f85f1a96cd">
             <enabled>1</enabled>
             <interfacename>opt11</interfacename>
             <area>5566014c-bac0-4120-ac3e-9e1005333d2f</area>
@@ -7568,7 +7568,7 @@
             <hellointerval>2</hellointerval>
             <deadinterval>8</deadinterval>
           </interface>
-          <interface uuid="46f20167-5290-413d-a99d-9b869ec62a32">
+          <interface uuid="37388bd6-6c52-4921-a930-6fcf8a83a6f5">
             <enabled>1</enabled>
             <interfacename>opt12</interfacename>
             <area>5566014c-bac0-4120-ac3e-9e1005333d2f</area>
@@ -7577,7 +7577,7 @@
             <hellointerval>2</hellointerval>
             <deadinterval>8</deadinterval>
           </interface>
-          <interface uuid="630f2d7d-2eec-41a3-abdb-7c684c5786ed">
+          <interface uuid="86d803bc-bea7-49d5-ad0f-66895b14119c">
             <enabled>1</enabled>
             <interfacename>opt13</interfacename>
             <area>5566014c-bac0-4120-ac3e-9e1005333d2f</area>
@@ -7586,7 +7586,7 @@
             <hellointerval>2</hellointerval>
             <deadinterval>8</deadinterval>
           </interface>
-          <interface uuid="b90681f7-cc94-43f9-af9a-33d8e5715abb">
+          <interface uuid="f591d800-41bb-43de-a5dc-859c46f0020e">
             <enabled>1</enabled>
             <interfacename>opt14</interfacename>
             <area>5566014c-bac0-4120-ac3e-9e1005333d2f</area>
@@ -7595,7 +7595,7 @@
             <hellointerval>2</hellointerval>
             <deadinterval>8</deadinterval>
           </interface>
-          <interface uuid="3f7d48b8-0b91-45a2-abb3-23039054451e">
+          <interface uuid="92b4ecd9-39ce-405f-a3d5-ede1a7de618f">
             <enabled>1</enabled>
             <interfacename>opt15</interfacename>
             <area>5566014c-bac0-4120-ac3e-9e1005333d2f</area>
@@ -7604,37 +7604,37 @@
             <hellointerval>2</hellointerval>
             <deadinterval>8</deadinterval>
           </interface>
-          <interface uuid="00445fcb-aad4-4dc9-a3d4-e4e91b5ce2a2">
+          <interface uuid="6ca8a1db-fc62-4d00-aeff-573762e8d93c">
             <enabled>1</enabled>
             <interfacename>lan</interfacename>
             <area>5566014c-bac0-4120-ac3e-9e1005333d2f</area>
             <passive>1</passive>
           </interface>
-          <interface uuid="bd47ad1d-2fac-449d-a179-58dce4626ced">
+          <interface uuid="a401fa61-2feb-4a31-a862-757fc3392ae3">
             <enabled>1</enabled>
             <interfacename>opt2</interfacename>
             <area>5566014c-bac0-4120-ac3e-9e1005333d2f</area>
             <passive>1</passive>
           </interface>
-          <interface uuid="a27593ab-ffeb-46f2-af30-4b3d97c84c33">
+          <interface uuid="2c885acd-d1a3-4553-a5de-b6c37cfeac14">
             <enabled>1</enabled>
             <interfacename>opt3</interfacename>
             <area>5566014c-bac0-4120-ac3e-9e1005333d2f</area>
             <passive>1</passive>
           </interface>
-          <interface uuid="165dc0a3-2a1b-493f-a4fe-3710a1116b6c">
+          <interface uuid="f8a25bb8-10ac-4790-a6c0-45ead795abd0">
             <enabled>1</enabled>
             <interfacename>opt4</interfacename>
             <area>5566014c-bac0-4120-ac3e-9e1005333d2f</area>
             <passive>1</passive>
           </interface>
-          <interface uuid="b93f2aec-e0dc-4b23-ab1a-c73ab2c8dd8c">
+          <interface uuid="759808ab-8292-4b0e-a51a-b73d7f754b68">
             <enabled>1</enabled>
             <interfacename>opt5</interfacename>
             <area>5566014c-bac0-4120-ac3e-9e1005333d2f</area>
             <passive>1</passive>
           </interface>
-          <interface uuid="e5173dcf-68dc-4cf4-a060-257f3f71122d">
+          <interface uuid="3aa677e8-498e-44dd-aa57-9881597b25e5">
             <enabled>1</enabled>
             <interfacename>opt6</interfacename>
             <area>5566014c-bac0-4120-ac3e-9e1005333d2f</area>
@@ -7673,7 +7673,7 @@
     </quagga>
   </OPNsense>
   <revision>(omitida)</revision>
-  <hasync version="1.0.2" persisted_at="1795442877.26" description="HA sync">
+  <hasync version="1.0.2" persisted_at="1795557931.79" description="HA sync">
     <disablepreempt>0</disablepreempt>
     <disconnectppps>0</disconnectppps>
     <pfsyncinterface>opt7</pfsyncinterface>
@@ -7686,7 +7686,7 @@
     <password/>
     <syncitems/>
   </hasync>
-  <sysctl version="1.0.2" persisted_at="1795442876.63" description="System Tunables">
+  <sysctl version="1.0.2" persisted_at="1795557931.19" description="System Tunables">
     <item uuid="0181841c-1bb9-407e-95ea-372dd05fa81e">
       <tunable>net.enc.in.ipsec_filter_mask</tunable>
       <value>0</value>
@@ -7703,8 +7703,8 @@
   <gifs version="1.0.0" persisted_at="1795285353.57" description="GIF devices"/>
   <gres version="1.0.0" persisted_at="1795285353.57" description="GRE devices"/>
   <laggs version="1.0.0" persisted_at="1795285353.60" description="LAGG devices"/>
-  <virtualip version="1.0.1" persisted_at="1795442876.32" description="Virtual IP configuration">
-    <vip uuid="a96dda99-cdbe-4765-949c-123aa7b7e6de">
+  <virtualip version="1.0.1" persisted_at="1795557930.83" description="Virtual IP configuration">
+    <vip uuid="c533aef2-f296-496f-ac13-7637cae81409">
       <interface>wan</interface>
       <mode>carp</mode>
       <subnet>203.0.113.4</subnet>
@@ -7721,7 +7721,7 @@
       <nosync>0</nosync>
       <descr>VIP WAN1</descr>
     </vip>
-    <vip uuid="a1bc8a29-ee42-4073-aac0-badd239f51f0">
+    <vip uuid="f871269d-5025-4de5-87e3-b4ece3de7020">
       <interface>opt1</interface>
       <mode>carp</mode>
       <subnet>198.51.100.4</subnet>
@@ -7738,7 +7738,7 @@
       <nosync>0</nosync>
       <descr>VIP WAN2</descr>
     </vip>
-    <vip uuid="4a56759c-d25a-479e-8ce3-0ba043662f22">
+    <vip uuid="18803851-27bd-435d-88b0-892d9a2dda48">
       <interface>lan</interface>
       <mode>carp</mode>
       <subnet>10.10.10.1</subnet>
@@ -7755,7 +7755,7 @@
       <nosync>0</nosync>
       <descr>VIP GESTION</descr>
     </vip>
-    <vip uuid="dbe27a28-a743-443d-963d-5debaa886ccc">
+    <vip uuid="6b0cd3ac-709c-4680-8444-50dab7c5c781">
       <interface>opt2</interface>
       <mode>carp</mode>
       <subnet>10.10.20.1</subnet>
@@ -7772,7 +7772,7 @@
       <nosync>0</nosync>
       <descr>VIP SERVIDORES</descr>
     </vip>
-    <vip uuid="d98b0544-b175-4686-a93a-420e57258111">
+    <vip uuid="ccb2d165-49f6-4f01-b8c6-ed76a083f37e">
       <interface>opt3</interface>
       <mode>carp</mode>
       <subnet>10.10.30.1</subnet>
@@ -7789,7 +7789,7 @@
       <nosync>0</nosync>
       <descr>VIP DMZ</descr>
     </vip>
-    <vip uuid="c83c1679-62b4-45af-ad88-9f5f4fb1e15a">
+    <vip uuid="5427a065-5af8-4149-92d1-a5f6dc129690">
       <interface>opt4</interface>
       <mode>carp</mode>
       <subnet>10.10.40.1</subnet>
@@ -7806,7 +7806,7 @@
       <nosync>0</nosync>
       <descr>VIP ADMINISTRACION</descr>
     </vip>
-    <vip uuid="c720e3d2-db19-4509-a95b-b3b0e992ef99">
+    <vip uuid="e8810bc2-bac4-418f-98a9-a8e6bd2a2ef0">
       <interface>opt5</interface>
       <mode>carp</mode>
       <subnet>10.10.50.1</subnet>
@@ -7823,7 +7823,7 @@
       <nosync>0</nosync>
       <descr>VIP USUARIOS</descr>
     </vip>
-    <vip uuid="2499e99d-e3fe-433c-a8b5-141545963d45">
+    <vip uuid="d92fd665-521d-4116-b04e-aac93ae4dfd1">
       <interface>opt6</interface>
       <mode>carp</mode>
       <subnet>10.10.60.1</subnet>
@@ -7841,8 +7841,8 @@
       <descr>VIP RESPALDO</descr>
     </vip>
   </virtualip>
-  <vlans version="1.0.0" persisted_at="1795442876.31" description="VLAN configuration">
-    <vlan uuid="aab800dd-5b61-4241-a4bb-9babdad0755e">
+  <vlans version="1.0.0" persisted_at="1795557930.79" description="VLAN configuration">
+    <vlan uuid="af24a78d-1405-448d-a5f7-d3657a311292">
       <if>vtnet2</if>
       <tag>10</tag>
       <pcp>0</pcp>
@@ -7850,7 +7850,7 @@
       <descr>GESTION</descr>
       <vlanif>vlan0.10</vlanif>
     </vlan>
-    <vlan uuid="09cccb87-45cc-4330-ba8e-fecb1fd90d13">
+    <vlan uuid="a97836d4-8446-444a-9b7a-414a30482829">
       <if>vtnet2</if>
       <tag>20</tag>
       <pcp>0</pcp>
@@ -7858,7 +7858,7 @@
       <descr>SERVIDORES</descr>
       <vlanif>vlan0.20</vlanif>
     </vlan>
-    <vlan uuid="7f4ed192-8dc4-447b-95eb-27c5d5057236">
+    <vlan uuid="0281e93e-0f65-4453-aa19-b7266eb2803e">
       <if>vtnet2</if>
       <tag>30</tag>
       <pcp>0</pcp>
@@ -7866,7 +7866,7 @@
       <descr>DMZ</descr>
       <vlanif>vlan0.30</vlanif>
     </vlan>
-    <vlan uuid="8eaf4aca-23d5-4a28-8719-1b62a6fc8412">
+    <vlan uuid="c9f6e4fa-4bf0-4261-9c15-eb2af80f097a">
       <if>vtnet2</if>
       <tag>40</tag>
       <pcp>0</pcp>
@@ -7874,7 +7874,7 @@
       <descr>ADMINISTRACION</descr>
       <vlanif>vlan0.40</vlanif>
     </vlan>
-    <vlan uuid="2633977d-42b6-4728-aa5c-f6a77f198575">
+    <vlan uuid="6f0e7c9a-812c-49dd-9896-eb5fb4dbf52d">
       <if>vtnet2</if>
       <tag>50</tag>
       <pcp>0</pcp>
@@ -7882,7 +7882,7 @@
       <descr>USUARIOS</descr>
       <vlanif>vlan0.50</vlanif>
     </vlan>
-    <vlan uuid="8797e512-63f3-41cb-929e-e3bd7b3736f1">
+    <vlan uuid="25e6c001-3eb7-4192-9eeb-5a48d1a8b976">
       <if>vtnet2</if>
       <tag>60</tag>
       <pcp>0</pcp>
@@ -7902,7 +7902,7 @@
     <prv>***</prv>
   </cert>
   <gateways>
-    <gateway_group uuid="c6a080af-e4ff-40ca-97b9-c58ee507f179">
+    <gateway_group uuid="53381194-09b8-4ae2-a873-bff84ff2a08e">
       <name>WAN_FAILOVER</name>
       <item2>WAN2_GW</item2>
       <item3/>
@@ -7917,6 +7917,14 @@
   <ipsec>
     <enable>1</enable>
   </ipsec>
+  <ca uuid="eebfaffc-59ad-40b1-af1e-bb3b18833f98">
+    <refid/>
+    <descr>ACC CA laboratorio</descr>
+    <crt>LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVKVENDQW8yZ0F3SUJBZ0lVWitzNFhGd3V0Z0VtR3J2NTFUSzVoTy81T2drd0RRWUpLb1pJaHZjTkFRRUwKQlFBd0lqRWdNQjRHQTFVRUF3d1hRV3hqWVd4a2FXRWdSR2xuYVhSaGJDQk1ZV0lnUTBFd0hoY05Nall4TVRJeApNakEwTURVNVdoY05Namt3TWpJek1qQTBNRFU1V2pBaU1TQXdIZ1lEVlFRRERCZEJiR05oYkdScFlTQkVhV2RwCmRHRnNJRXhoWWlCRFFUQ0NBYUl3RFFZSktvWklodmNOQVFFQkJRQURnZ0dQQURDQ0FZb0NnZ0dCQU0rVEJZZFAKNTBDZnByNVJLRkltU2U2NThtOXJGZGpHb0FWYnB0WXN4VHQzTFZSb2NOZVB5WDg5UWlZc2o3aitMSTBsbnlhagovbVZJWW5ZcitUSDZMa0V1cFJQVUowa1pqWFpFN2h0YjZKY0doMURiU2VROXh6T1JFSExyaWhaaE1FVjl0Y0NIClcwVlBQeS9UTks1TTA4VHJMNzVjR2tPZzRnalZJNE4yd1FiUk9vQUdseXQyRU1sdTdLNHIrdmhBeEFLNE9oN0oKb1Q1U2c1elhGbTVRYXdmeHBKRDl1aGg4b3ZhanRodi8rc0dRSWx4Qll3cUJDUzhwUGNDQU1BNVEvWmVWN1VKQgprV0hzdzR3NmN5SVZuemFMR3AvdCtTRUwwclVKVVR1QjBsRm5DMDFEM1RQRVM1cjRFalBmMWhBT2kyd2tMRHFXCjlyWHN6Vkw3aXhlem9VSG9oZDRLcjVCQXdVK1hGcnVTS2F3YlVOSkJ0Q3B6akIwSFBhSmUyVHEwb3pOYVlUSkoKeGhzVzBRbXhkWVA4ZmlSOHRMRTBlZkxuVm5iU21qWk9uS3EwaTJsTkpkWFlqbE1hNzlGTXN5U3ZoMUhYOEZXYwptWnE4d0tCMWJRWWZwSWxUanF3TS9oOUdmbkw1WXBmbTdFY1RTdlhBbjdpMEEvM3FxZ2pRT24yejh3SURBUUFCCm8xTXdVVEFkQmdOVkhRNEVGZ1FVS29wWExQRUhVaEpWdDBxZTkvc0RScnB5OHcwd0h3WURWUjBqQkJnd0ZvQVUKS29wWExQRUhVaEpWdDBxZTkvc0RScnB5OHcwd0R3WURWUjBUQVFIL0JBVXdBd0VCL3pBTkJna3Foa2lHOXcwQgpBUXNGQUFPQ0FZRUFNUXpnNUF6eThnQ0lWc3UrUFZSTzFMSTYzNkk0UGg0VGdtWWJhSU1qZEEweUV1QUZ1Y0ZNCnhoVkJ5REVBYWdaeksxZTJ0QUdybjdnczY1d05WdWxvWjJOcmJ3ZlhDck5qZHJjcTdYbHFqTEVZWnloR2FEMFUKa3RWZHpKODhwd0U5VjYveXkwVEZ1OE14cHVmU0d6bStSTVROR080Mjl6WkRMV01wY01CR3lwdG5MWkVIRStnUwo2NTF4cmJxRGcyRkZubVFuNytyQ2NLOEUydHhzczVaSUd6U09lSExvNGw0eldrcDl0Q2pFU1VmU0h6cENTM0VHCktxUXFSY2k4M0hVaEJ6MmhldFRKU2ZVMHFPYVV2U1BTNGJCczBnbC9tYWxNd2hDU3JhbWN0QTJxWjJXMURaL0UKODZ5WlozekN2VWZjVE14a3VXV3VFS3h1cHdMOW5XSCtBV016Rmg2cGl1RC85a0pFcDByZkFrV28yck9LTlo2KwpNOXpZSy9pM2cxYU1qL2RHSUs0YTZqS3BoL0pxNnBOZnlOTk8zVnNGdVhjV1dnTUo5U0dlTCttZVV1UHlRZHU5CkQyeVVia3ZMZXpNczNTWVJuamdKZHBjR0x1QldHU1BoZUYwMzNDUUYxcWl4UTByMmpETHVmNlZKbmVSMlExS3cKM0Qrc09vMEE2ZUIyCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K</crt>
+    <prv/>
+    <serial/>
+    <caref/>
+  </ca>
   <interfaces>
     <wan>
       <if>vtnet0</if>
@@ -8100,12 +8108,4 @@
       <virtual>1</virtual>
     </lo0>
   </interfaces>
-  <ca uuid="eebfaffc-59ad-40b1-af1e-bb3b18833f98">
-    <refid/>
-    <descr>ACC CA laboratorio</descr>
-    <crt>LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVKVENDQW8yZ0F3SUJBZ0lVWitzNFhGd3V0Z0VtR3J2NTFUSzVoTy81T2drd0RRWUpLb1pJaHZjTkFRRUwKQlFBd0lqRWdNQjRHQTFVRUF3d1hRV3hqWVd4a2FXRWdSR2xuYVhSaGJDQk1ZV0lnUTBFd0hoY05Nall4TVRJeApNakEwTURVNVdoY05Namt3TWpJek1qQTBNRFU1V2pBaU1TQXdIZ1lEVlFRRERCZEJiR05oYkdScFlTQkVhV2RwCmRHRnNJRXhoWWlCRFFUQ0NBYUl3RFFZSktvWklodmNOQVFFQkJRQURnZ0dQQURDQ0FZb0NnZ0dCQU0rVEJZZFAKNTBDZnByNVJLRkltU2U2NThtOXJGZGpHb0FWYnB0WXN4VHQzTFZSb2NOZVB5WDg5UWlZc2o3aitMSTBsbnlhagovbVZJWW5ZcitUSDZMa0V1cFJQVUowa1pqWFpFN2h0YjZKY0doMURiU2VROXh6T1JFSExyaWhaaE1FVjl0Y0NIClcwVlBQeS9UTks1TTA4VHJMNzVjR2tPZzRnalZJNE4yd1FiUk9vQUdseXQyRU1sdTdLNHIrdmhBeEFLNE9oN0oKb1Q1U2c1elhGbTVRYXdmeHBKRDl1aGg4b3ZhanRodi8rc0dRSWx4Qll3cUJDUzhwUGNDQU1BNVEvWmVWN1VKQgprV0hzdzR3NmN5SVZuemFMR3AvdCtTRUwwclVKVVR1QjBsRm5DMDFEM1RQRVM1cjRFalBmMWhBT2kyd2tMRHFXCjlyWHN6Vkw3aXhlem9VSG9oZDRLcjVCQXdVK1hGcnVTS2F3YlVOSkJ0Q3B6akIwSFBhSmUyVHEwb3pOYVlUSkoKeGhzVzBRbXhkWVA4ZmlSOHRMRTBlZkxuVm5iU21qWk9uS3EwaTJsTkpkWFlqbE1hNzlGTXN5U3ZoMUhYOEZXYwptWnE4d0tCMWJRWWZwSWxUanF3TS9oOUdmbkw1WXBmbTdFY1RTdlhBbjdpMEEvM3FxZ2pRT24yejh3SURBUUFCCm8xTXdVVEFkQmdOVkhRNEVGZ1FVS29wWExQRUhVaEpWdDBxZTkvc0RScnB5OHcwd0h3WURWUjBqQkJnd0ZvQVUKS29wWExQRUhVaEpWdDBxZTkvc0RScnB5OHcwd0R3WURWUjBUQVFIL0JBVXdBd0VCL3pBTkJna3Foa2lHOXcwQgpBUXNGQUFPQ0FZRUFNUXpnNUF6eThnQ0lWc3UrUFZSTzFMSTYzNkk0UGg0VGdtWWJhSU1qZEEweUV1QUZ1Y0ZNCnhoVkJ5REVBYWdaeksxZTJ0QUdybjdnczY1d05WdWxvWjJOcmJ3ZlhDck5qZHJjcTdYbHFqTEVZWnloR2FEMFUKa3RWZHpKODhwd0U5VjYveXkwVEZ1OE14cHVmU0d6bStSTVROR080Mjl6WkRMV01wY01CR3lwdG5MWkVIRStnUwo2NTF4cmJxRGcyRkZubVFuNytyQ2NLOEUydHhzczVaSUd6U09lSExvNGw0eldrcDl0Q2pFU1VmU0h6cENTM0VHCktxUXFSY2k4M0hVaEJ6MmhldFRKU2ZVMHFPYVV2U1BTNGJCczBnbC9tYWxNd2hDU3JhbWN0QTJxWjJXMURaL0UKODZ5WlozekN2VWZjVE14a3VXV3VFS3h1cHdMOW5XSCtBV016Rmg2cGl1RC85a0pFcDByZkFrV28yck9LTlo2KwpNOXpZSy9pM2cxYU1qL2RHSUs0YTZqS3BoL0pxNnBOZnlOTk8zVnNGdVhjV1dnTUo5U0dlTCttZVV1UHlRZHU5CkQyeVVia3ZMZXpNczNTWVJuamdKZHBjR0x1QldHU1BoZUYwMzNDUUYxcWl4UTByMmpETHVmNlZKbmVSMlExS3cKM0Qrc09vMEE2ZUIyCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K</crt>
-    <prv/>
-    <serial/>
-    <caref/>
-  </ca>
 </opnsense>

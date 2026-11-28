@@ -11,17 +11,41 @@
                 type: internal
     Bridge br0
         datapath_type: netdev
+        Port eth15
+            Interface eth15
+        Port eth4
+            Interface eth4
+        Port eth9
+            Interface eth9
         Port eth3
             Interface eth3
+        Port eth14
+            Interface eth14
         Port br0
             Interface br0
                 type: internal
+        Port eth13
+            Interface eth13
         Port eth0
             Interface eth0
+        Port eth12
+            Interface eth12
+        Port eth10
+            Interface eth10
         Port eth1
             Interface eth1
+        Port eth11
+            Interface eth11
+        Port eth8
+            Interface eth8
+        Port eth6
+            Interface eth6
         Port eth2
             Interface eth2
+        Port eth5
+            Interface eth5
+        Port eth7
+            Interface eth7
     Bridge br3
         datapath_type: netdev
         Port br3
