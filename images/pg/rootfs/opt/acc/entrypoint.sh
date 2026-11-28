@@ -1,6 +1,6 @@
 #!/bin/bash
 # Espera POSTGRES_* en /etc/acc/pg.env y lanza el entrypoint oficial. Consola: bash.
-# Modo réplica (Site B): si pg.env define REPLICA_DE=<ip>, copia la BD primaria cada REPLICA_CADA s (defecto 3600 = RPO 1 h)
+# Modo réplica (Site B): si pg.env define REPLICA_DE=<ip>, copia la BD primaria cada REPLICA_CADA s (services-setup: 300; RPO de la Fase 2: 1 h)
 # con pg_dump/pg_restore y deja la hora de la última copia correcta en /var/lib/postgresql/data/replica_ok.
 (
   until [ -s /etc/acc/pg.env ]; do sleep 2; done

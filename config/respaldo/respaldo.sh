@@ -6,7 +6,8 @@
 # TIPO=mysqldump -> volcado completo de MariaDB (BD de GLPI), transacción consistente
 # TIPO=samba   -> samba-tool domain backup offline (copia completa del AD, recuperable con 'domain backup restore')
 # TIPO=mantenimiento (nas-a) -> retención (forget --prune) y verificación (check) del repositorio
-# Hora: HORA_UTC (08 = 02:00 en El Salvador), o cada CADA_H horas si se define (RPO de 4 h de archivo y mesa, Fase 2).
+# Hora: HORA_UTC (08 = 02:00 en El Salvador), o cada CADA_H horas / CADA_MIN minutos si se define (RPO de 4 h de archivo y mesa, Fase 2;
+# el archivo va cada 15 min para que el Site B tenga lo reciente sin preparar nada).
 # Retención (Fases 3 y 5): todo lo de las últimas 24 h + 30 diarias + 4 semanales + 12 mensuales.
 D=$(cd "$(dirname "$0")" && pwd); set -a; . "$D/respaldo.env"; set +a
 export RESTIC_CACHE_DIR=/tmp/restic-cache
@@ -41,7 +42,8 @@ case "${1:-ahora}" in
     sleep 300; ejecutar   # al arrancar: el lab suele estar apagado a las 02:00
     while true; do
       now=$(date +%s)
-      if [ -n "${CADA_H:-}" ]; then P=$(( CADA_H * 3600 )); next=$(( now / P * P + P ))   # cada CADA_H horas en punto (UTC)
+      if [ -n "${CADA_MIN:-}" ]; then P=$(( CADA_MIN * 60 )); next=$(( now / P * P + P ))
+      elif [ -n "${CADA_H:-}" ]; then P=$(( CADA_H * 3600 )); next=$(( now / P * P + P ))   # cada CADA_H horas en punto (UTC)
       else next=$(( now / 86400 * 86400 + ${HORA_UTC:-8} * 3600 )); [ $next -le $now ] && next=$(( next + 86400 )); fi
       sleep $(( next - now ))
       ejecutar || { sleep 1800; ejecutar; }   # un reintento a los 30 min

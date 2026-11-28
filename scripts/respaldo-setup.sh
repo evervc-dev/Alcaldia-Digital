@@ -13,7 +13,7 @@ REPO_A="s3:http://10.10.60.10:9000/respaldos/repo"
 # equipo  directorio-persistente  TIPO  RUTAS  HORA_UTC  extra
 EQUIPOS=(
   "ts1|/var/lib/samba/acc|rutas|/home|08|"
-  "archivo|/config/acc|rutas|/srv /database|08|CADA_H=4"
+  "archivo|/config/acc|rutas|/srv /database|08|CADA_MIN=15"
   "portal-db|/etc/acc|pgdump||08|. /etc/acc/pg.env"
   "dc1|/var/lib/samba/acc|samba||08|"
   "zbx-db|/etc/acc|pgdump||08|. /etc/acc/pg.env"
@@ -38,7 +38,8 @@ for e in "${EQUIPOS[@]}"; do
   # (re)arrancar el bucle diario ([r] evita que pkill se encuentre a sí mismo)
   docker exec "$(C $n)" sh -c "pkill -f '[r]espaldo.sh bucle' 2>/dev/null; true"
   docker exec -d "$(C $n)" "$dir/respaldo.sh" bucle
-  case "$extra" in *CADA_H=*) echo "$n: respaldo cada ${extra#*CADA_H=} h instalado ($tipo)" | sed 's/;.* h/ h/' ;;
+  case "$extra" in *CADA_MIN=*) echo "$n: respaldo cada ${extra#*CADA_MIN=} min instalado ($tipo)" ;;
+    *CADA_H=*) echo "$n: respaldo cada ${extra#*CADA_H=} h instalado ($tipo)" | sed 's/;.* h/ h/' ;;
     *) echo "$n: respaldo diario instalado ($tipo, $(printf '%02d' $((10#$hora - 6))):00 hora local)" ;; esac
 done
 

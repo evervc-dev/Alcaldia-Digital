@@ -6,7 +6,7 @@ PID=$(grep -l '"name": "ACC-Lab"' ~/GNS3/projects/*/*.gns3 | head -1 | xargs dir
 put() { docker exec -i "GNS3.$1.$PID" sh -c "mkdir -p \$(dirname '$2') && umask 077 && cat > '$2'"; echo "  $1: $2"; }
 SITE=${SITE:-A}; SFX=$([ "$SITE" = B ] && echo "-b" || echo "")
 DBIP=$([ "$SITE" = B ] && echo 10.20.20.22 || echo 10.10.20.22)
-REPL=$([ "$SITE" = B ] && printf "REPLICA_DE='10.10.20.22'\nREPLICA_CADA='3600'\n" || true)
+REPL=$([ "$SITE" = B ] && printf "REPLICA_DE='10.10.20.22'\nREPLICA_CADA='300'\n" || true)
 if [ "${SOLO_SOPORTE:-0}" = 0 ]; then   # SOLO_SOPORTE=1: solo LAM, Zabbix y GLPI
 { printf "POSTGRES_USER='portal'\nPOSTGRES_PASSWORD='%s'\nPOSTGRES_DB='portal'\nPGDATA='/var/lib/postgresql/data/pgdata'\n" "$PORTAL_DB_PASS"; printf '%s' "$REPL"; } | put portal-db$SFX /etc/acc/pg.env
 CAT=$(echo "select id from glpi_itilcategories where name='Portal ciudadano: reporte de falla'" | docker exec -i -e MYSQL_PWD="$GLPI_DB_ROOT_PASS" "GNS3.glpi-db.$PID" mariadb -uroot -N glpi 2>/dev/null || true)
