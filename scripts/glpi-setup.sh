@@ -1,7 +1,7 @@
 #!/bin/bash
 # GLPI (mesa de servicio, mesa.evervc.dev): configuración completa e idempotente. Nunca imprime secretos.
 #  1) SQL (glpi-db): API solo desde la VLAN SERVIDORES, idioma, URL pública, SSO por cabecera Remote-User
-#     (la fija nginx-dmz tras Authelia + horario), correo a mailpit, contraseña de 'glpi', cuentas de ejemplo desactivadas.
+#     (la fija nginx-dmz tras Authelia + horario), sin envío de correo (mailpit retirado el 29/11), contraseña de 'glpi', cuentas de ejemplo desactivadas.
 #  2) API REST (desde el contenedor portal): directorio AD por LDAPS (dc1 + réplica dc2), reglas de perfil por grupo
 #     del AD (mesa-tecnicos -> Technician, mesa-admins -> Admin; el resto Self-Service), usuario 'zabbix' y categoría.
 #  3) SQL: el directorio AD completa los datos de los usuarios SSO; se limpia la caché.
@@ -23,14 +23,14 @@ cfg() { printf "INSERT INTO glpi_configs (context,name,value) VALUES ('core','%s
   cfg language es_ES; cfg timezone 'America/El_Salvador'   # vista en hora local (la BD guarda UTC)
   cfg ssovariables_id "$(echo "select id from glpi_ssovariables where name='HTTP_REMOTE_USER'" | sql)"
   cfg is_users_auto_add 1; cfg ssologout_url 'https://auth.evervc.dev/logout'
-  cfg use_notifications 1; cfg notifications_mailing 1; cfg smtp_mode 1; cfg smtp_host 10.10.20.32; cfg smtp_port 1025
+  cfg use_notifications 1; cfg notifications_mailing 0   # sin correo: los avisos reales salen de Zabbix (avisos-setup.sh)
   cfg smtp_check_certificate 0; cfg admin_email 'mesa@alcaldia.lab'; cfg admin_email_name 'Mesa de servicio - Alcaldía Digital'
   cfg from_email 'mesa@alcaldia.lab'; cfg from_email_name 'Mesa de servicio - Alcaldía Digital'; cfg noreply_email 'no-reply@alcaldia.lab'
   echo "UPDATE glpi_users SET password='$HASH', password_last_update=NOW() WHERE name='glpi';"
   echo "UPDATE glpi_users SET is_active=0 WHERE name IN ('tech','normal','post-only');"
   echo "GRANT SELECT ON mysql.time_zone_name TO 'glpi'@'%';"   # GLPI necesita leer las zonas horarias para mostrar hora local
 } | sql
-echo "SQL: API (solo 10.10.20.0/24), español, URL pública, SSO Remote-User, correo -> mailpit, 'glpi' con contraseña del .env, cuentas de ejemplo desactivadas"
+echo "SQL: API (solo 10.10.20.0/24), español, URL pública, SSO Remote-User, sin correo, 'glpi' con contraseña del .env, cuentas de ejemplo desactivadas"
 
 # ---------- 2) API ----------
 docker exec -i -e GLPI_ADMIN_PASS -e GLPI_ZABBIX_PASS -e GLPI_PORTAL_PASS -e GLPI_ACCESOS_PASS -e SVC_LDAP_PASS "$(C portal)" python3 - <<'PY'

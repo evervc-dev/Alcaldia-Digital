@@ -50,7 +50,7 @@
 | LAM y escritorios RDP | Solo con **WARP** conectado: https://lam.evervc.dev y RDP a `10.10.20.40` |
 | Puesto unido al dominio | En GNS3, clic derecho en `puesto-01` → Console (VNC) |
 
-> Durante los primeros minutos Zabbix puede enviar a mailpit alertas de «caído» seguidas de «RESUELTO». Es normal mientras todo termina de arrancar.
+> Durante los primeros minutos Zabbix puede registrar alertas de «caído» seguidas de «RESUELTO» (los correos del arranque se omiten). Es normal mientras todo termina de arrancar.
 
 ---
 

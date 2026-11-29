@@ -4,7 +4,7 @@
 físicos (Dell R360) con sus máquinas virtuales; debajo de cada nodo, su IP. Solo mueve nodos y rehace los dibujos:
 no toca enlaces, configuraciones ni el estado de los nodos (funciona con todo encendido).
 BORRA TODOS LOS DIBUJOS del proyecto antes de dibujar (copia del .gns3 recomendada antes).
-Credenciales de GNS3 por entorno (set -a; . ./.env). Uso: gns3-lienzo.py [--seco | --iconos]"""
+Credenciales de GNS3 por entorno (set -a; . ./.env). Uso: gns3-lienzo.py [--seco | --iconos | --rebloquear]"""
 import glob, json, os, sys, urllib.request, urllib.error
 from xml.sax.saxutils import escape
 
@@ -31,7 +31,7 @@ IP = {
  "usr-pc": "VLAN 50 · DHCP", "pc-gui": "VLAN 50 · DHCP",
  "dc1": "10.10.20.10", "authelia": "10.10.20.11", "gate": "10.10.20.13", "lam": "10.10.20.50",
  "portal": "10.10.20.20", "portal-db": "10.10.20.22", "archivo": "10.10.20.21",
- "zbx-server": "10.10.20.30", "zbx-web": "10.10.20.33", "zbx-db": "10.10.20.34", "mailpit": "10.10.20.32",
+ "zbx-server": "10.10.20.30", "zbx-web": "10.10.20.33", "zbx-db": "10.10.20.34",
  "glpi": "10.10.20.31", "glpi-db": "10.10.20.35", "ts1": "10.10.20.40",
  "nginx-dmz": "10.10.30.10", "cloudflared-a": "10.10.30.11", "nas-a": "10.10.60.10",
  "fw-b": ".1 en cada VLAN\nWAN1 203.0.113.10 · WAN2 198.51.100.10", "sw-b1": "gestión 10.20.10.11", "adm-pc-b": "10.20.40.50",
@@ -117,7 +117,7 @@ S = [("A1 · Datos (4×2 TB RAID 10)", "BD del portal (S2) · catálogo de respa
      ("A2 · Datos (4×2 TB RAID 10)", "Archivo digital y su base (S3)", [("VM Archivo", ["archivo"])]),
      ("A3 · Aplicación (2×2 TB RAID 1)", "Identidad 1 (S1) · gestión de usuarios", [("VM Identidad 1", ["dc1", "authelia", "gate"]), ("VM Gestión", ["lam"])]),
      ("A4 · Aplicación (2×2 TB RAID 1)", "Portal 1 (S2) · DMZ propia (solo VLAN 30)", [("VM Portal 1", ["portal"]), ("VM DMZ · VLAN 30", ["nginx-dmz", "cloudflared-a"])]),
-     ("A5 · Aplicación (2×2 TB RAID 1)", "Monitoreo (S4) · escritorios remotos", [("VM Monitoreo", ["zbx-server", "zbx-web", "zbx-db", "mailpit"]), ("VM Escritorios", ["ts1"])]),
+     ("A5 · Aplicación (2×2 TB RAID 1)", "Monitoreo (S4) · escritorios remotos", [("VM Monitoreo", ["zbx-server", "zbx-web", "zbx-db"]), ("VM Escritorios", ["ts1"])]),
      ("A6 · Aplicación (2×2 TB RAID 1)", "Mesa de servicio (S5) · reserva", [("VM Mesa de servicio", ["glpi", "glpi-db"])])]
 fila1 = [S[0], S[1], S[2]]; fila2 = [S[3], S[4], S[5]]
 x = AX + 40
@@ -194,15 +194,22 @@ if "--iconos" in sys.argv:   # solo íconos: cada nodo conserva su centro y los 
         lab = dict(r["label"]); lab.update(x=w // 2 - int(len(nm) * 10 * 0.62 / 2) - 2, y=-20 - max(0, ICONO - h) // 2, rotation=0)
         api("PUT", f"{P}/nodes/{nd['node_id']}", {"x": cx - w // 2, "y": cy - h // 2, "label": lab}); print(f"  {nm}: {simbolo(nm)}")
     sys.exit(print("íconos aplicados"))
-if any(d.get("locked") for d in api("GET", P + "/drawings")): sys.exit("hay dibujos bloqueados: desbloquéalos en GNS3 o usa --iconos")
-for d in api("GET", P + "/drawings"): api("DELETE", f"{P}/drawings/{d['drawing_id']}")
+ANT = api("GET", P + "/drawings")
+BLOQ = any(d.get("locked") for d in ANT) or any(x.get("locked") for x in N.values())
+if BLOQ and "--rebloquear" not in sys.argv: sys.exit("hay elementos bloqueados: usa --rebloquear (desbloquea, redibuja y vuelve a bloquear) o --iconos")
+# Si el lienzo se movió entero en GNS3, se conserva el desplazamiento (se mide con el recuadro de Internet)
+ref = [d for d in ANT if 'width="1700" height="250"' in d["svg"]]
+DX, DY = (ref[0]["x"] + 700, ref[0]["y"] + 1290) if ref else (0, 0)
+for d in ANT:
+    if d.get("locked"): api("PUT", f"{P}/drawings/{d['drawing_id']}", {"locked": False})
+    api("DELETE", f"{P}/drawings/{d['drawing_id']}")
 for n, (cx, y) in POS.items():
     if n not in N: continue
-    nid = N[n]["node_id"]; r = api("PUT", f"{P}/nodes/{nid}", {"symbol": simbolo(n)})
+    nid = N[n]["node_id"]; r = api("PUT", f"{P}/nodes/{nid}", {"symbol": simbolo(n), "locked": False})
     w, h = r.get("width") or ICONO, r.get("height") or ICONO; yi = y + max(0, ICONO - h) // 2
     lab = dict(r["label"]); lab.update(x=w // 2 - int(len(n) * 10 * 0.62 / 2) - 2, y=-20 - (yi - y), rotation=0)
-    api("PUT", f"{P}/nodes/{nid}", {"x": cx - w // 2, "y": yi, "label": lab})
+    api("PUT", f"{P}/nodes/{nid}", {"x": cx - w // 2 + DX, "y": yi + DY, "label": lab, "locked": BLOQ})
     ip = IP.get(n, ""); lin = ip.split("\n")
     if ip: texto(cx - int(max(map(len, lin)) * 9 * 0.62 / 2) - 5, yi + h + 4, ip, size=9, bold=False, color="#333333")
-for d in D: api("POST", P + "/drawings", {**d, "rotation": 0, "locked": False})
-print("lienzo aplicado")
+for d in D: api("POST", P + "/drawings", {**d, "x": d["x"] + DX, "y": d["y"] + DY, "rotation": 0, "locked": BLOQ})
+print(f"lienzo aplicado (desplazamiento {DX}, {DY}{'; vuelto a bloquear' if BLOQ else ''})")

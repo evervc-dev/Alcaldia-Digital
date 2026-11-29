@@ -5,8 +5,7 @@ GET /denegado  página con el motivo.
 /accesos       administración (lam.evervc.dev/accesos, solo WARP). Identidad: gate pregunta a Authelia con la cookie (no se fía de
                cabeceras); rol-admin edita horarios y excepciones de hasta 72 h; rol-ti solo excepciones de hasta 4 h para rol-soporte.
 Falla CERRADO: sin AD usa la última lectura buena (15 min); pasado eso deniega. Rescate local: /etc/acc/rescate.json (scripts/acceso-rescate.sh)."""
-import datetime, html, http.server, json, os, re, smtplib, ssl, sys, threading, time, urllib.error, urllib.parse, urllib.request, uuid, base64
-from email.message import EmailMessage
+import datetime, html, http.server, json, os, re, ssl, sys, threading, time, urllib.error, urllib.parse, urllib.request, uuid, base64
 import ldap3
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from acc_politica import POR_DEFECTO, evaluar, texto
@@ -73,10 +72,7 @@ def permitido(u):
 def log(m): print(datetime.datetime.now(TZ).isoformat(timespec="seconds"), m, flush=True)
 def avisar(titulo, cuerpo, p1=True):
     def f():
-        try:
-            m = EmailMessage(); m["Subject"], m["From"], m["To"] = titulo, "accesos@alcaldia.lab", "ti@alcaldia.lab"; m.set_content(cuerpo)
-            with smtplib.SMTP("10.10.20.32", 1025, timeout=8) as s: s.send_message(m)
-        except Exception as ex: log(f"aviso por correo falló: {ex}")
+        log(f"aviso: {titulo}")   # sin correo desde el 29/11 (mailpit retirado): queda en este registro y, si es P1, en GLPI
         if not (p1 and E("GLPI_PASS")): return
         try:
             U = E("GLPI_URL", "http://10.10.20.31/apirest.php")

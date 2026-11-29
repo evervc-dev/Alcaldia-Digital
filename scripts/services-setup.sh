@@ -21,7 +21,7 @@ put $GATE /etc/acc/horario.conf < config/politicas/horario.conf
 [ "$SITE" = A ] && for n in ts1 puesto-01; do docker inspect "GNS3.$n.$PID" >/dev/null 2>&1 && put $n /var/lib/samba/acc/horario.conf < config/politicas/horario.conf; done
 printf "LDAP_BIND_DN=svc-lectura@ad.alcaldia.lab\nLDAP_BIND_PW=%s\nLDAP_URL=%s\nAUTHELIA_URL=http://%s:9091\nPOLITICA_DN=svc-politica@ad.alcaldia.lab\nPOLITICA_PW=%s\nGLPI_PASS=%s\nGLPI_URL=http://%s/apirest.php\n" "$SVC_LDAP_PASS" "$LDAPS" "$([ "$SITE" = B ] && echo 10.20.20.11 || echo 10.10.20.11)" "$SVC_POLITICA_PASS" "$GLPI_ACCESOS_PASS" "$([ "$SITE" = B ] && echo 10.20.20.31 || echo 10.10.20.31)" | put $GATE /etc/acc/gate.env
 export LDAP_ADDR="ldaps://$([ "$SITE" = B ] && echo 10.20.20.10 || echo 10.10.20.10):636" PG_ADDR=$DBIP
-if [ -n "${SMTP_USER:-}" ] && [ -n "${SMTP_PASS:-}" ]; then   # correo REAL (códigos del MFA); sin estas variables: mailpit
+if [ -n "${SMTP_USER:-}" ] && [ -n "${SMTP_PASS:-}" ]; then   # correo REAL (códigos del MFA); sin estas variables: archivo de notificaciones
   export NOTIFIER="  disable_startup_check: true
   smtp:
     address: 'submission://${SMTP_HOST:-smtp.gmail.com}:${SMTP_PORT:-587}'
@@ -30,13 +30,8 @@ if [ -n "${SMTP_USER:-}" ] && [ -n "${SMTP_PASS:-}" ]; then   # correo REAL (có
     password: '$SMTP_PASS'
     sender: 'Alcaldia Digital <$SMTP_USER>'
     subject: '[Alcaldia Digital] {title}'"
-elif [ "$SITE" = B ]; then export NOTIFIER="  filesystem:
-    filename: '/config/notificaciones.txt'"
-else export NOTIFIER="  smtp:
-    address: 'smtp://10.10.20.32:1025'
-    sender: 'Alcaldia Digital <no-reply@evervc.dev>'
-    disable_require_tls: true
-    disable_starttls: true"; fi
+else export NOTIFIER="  filesystem:
+    filename: '/config/notificaciones.txt'"; fi
 python3 - <<'PY2' | put $AUTH /config/configuration.yml
 import os,re,sys
 t=open("config/authelia/configuration.yml.tpl").read()

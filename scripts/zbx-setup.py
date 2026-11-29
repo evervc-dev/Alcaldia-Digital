@@ -9,7 +9,8 @@ Qué crea:
   - Kits de sede por SNMP ("Linux by SNMP" + estado de los 3 túneles IPsec y vecinos OSPF).
   - Réplica del portal en el Site B: antigüedad por ODBC (RPO 1 h), NAS: % ocupado (métricas MinIO).
   - Escenario web del portal público https://portal.evervc.dev (ruta completa Cloudflare -> túnel -> DMZ).
-  - Alertas por correo a mailpit (ti@alcaldia.lab), tickets en GLPI (webhook) y mapa de red "Alcaldía Digital".
+  - Tickets en GLPI (webhook) y mapa de red "Alcaldía Digital". El correo a responsables lo instala avisos-setup.sh;
+    el medio «Email» queda desactivado (iba a mailpit, retirado el 29/11).
 """
 import json, os, re, sys, urllib.request
 
@@ -141,7 +142,8 @@ servicios("gate", "10.10.20.13", A, [("horario-gate", "http", 9200)], "Política
 servicios("portal", "10.10.20.20", A, [("Portal ciudadano", "http", 8000)], "FastAPI.")
 servicios("archivo", "10.10.20.21", A, [("Archivo (filebrowser)", "http", 80)], "Archivo documental.")
 servicios("portal-db", "10.10.20.22", A, [("PostgreSQL", "tcp", 5432)], "BD del portal (primaria).")
-servicios("mailpit", "10.10.20.32", A, [("SMTP", "smtp", 1025), ("Web", "http", 8025)], "Buzón de pruebas: recibe las alertas.")
+h = api("host.get", {"filter": {"host": "mailpit"}, "output": ["hostid"]})   # retirado el 29/11
+if h: api("host.delete", [h[0]["hostid"]])
 servicios("ts1", "10.10.20.40", A, [("Escritorios RDP", "tcp", 3389)], "Escritorios XFCE por RDP (xrdp + winbind).")
 servicios("lam", "10.10.20.50", A, [("LAM (gestión de identidades)", "http", 80)], "Solo vía WARP.")
 servicios("zbx-db", "10.10.20.34", A, [("PostgreSQL Zabbix", "tcp", 5432)], "BD de Zabbix.")
@@ -360,11 +362,11 @@ for svc, url in (("Portal público", "https://portal.evervc.dev/"),):
     TRIG["publico"] = trigger(hid, f"{svc} inaccesible desde Internet", f"last(/internet-evervc/web.test.fail[{svc}])>0",
                               SEV["high"], "Falla la ruta completa: DNS de Cloudflare, túnel, nginx-dmz o el servicio.")
 
-# ---------- Alertas por correo (mailpit) ----------
+# ---------- Medio «Email» (desactivado: iba a mailpit, retirado el 29/11; el correo real es «Correo a responsables») ----------
 mt = api("mediatype.get", {"filter": {"name": "Email"}, "output": ["mediatypeid"]})[0]["mediatypeid"]
 CUERPO = ("Equipo: {HOST.NAME} ({HOST.IP})\nProblema: {EVENT.NAME}\nSeveridad: {EVENT.SEVERITY}\nInicio: {EVENT.DATE} {EVENT.TIME}\n"
           "Grupo: {TRIGGER.HOSTGROUP.NAME}\n\nDetalle: {TRIGGER.DESCRIPTION}\n\nID de evento: {EVENT.ID}\n-- Monitoreo Alcaldía Digital (Zabbix)")
-api("mediatype.update", {"mediatypeid": mt, "status": 0, "smtp_server": "10.10.20.32", "smtp_port": 1025,
+api("mediatype.update", {"mediatypeid": mt, "status": 1,
                          "smtp_helo": "alcaldia.lab", "smtp_email": "zabbix@alcaldia.lab", "message_templates": [
     {"eventsource": 0, "recovery": 0, "subject": "[{EVENT.SEVERITY}] {HOST.NAME}: {EVENT.NAME}", "message": CUERPO},
     {"eventsource": 0, "recovery": 1, "subject": "[RESUELTO] {HOST.NAME}: {EVENT.NAME} (duró {EVENT.DURATION})",
@@ -460,7 +462,7 @@ POS = {  # nombre: (x, y, icono)
     "nginx-dmz": (60, 280, "srv"), "cloudflared-a": (60, 380, "srv"),
     "dc1": (60, 560, "srv"), "authelia": (150, 560, "srv"), "gate": (240, 560, "srv"), "portal": (330, 560, "srv"),
     "archivo": (420, 560, "srv"), "portal-db": (510, 560, "srv"), "ts1": (600, 560, "srv"), "lam": (690, 560, "srv"),
-    "mailpit": (60, 680, "srv"), "zbx-db": (150, 680, "srv"), "zbx-web": (240, 680, "srv"), "nas-a": (420, 680, "nas"),
+    "zbx-db": (150, 680, "srv"), "zbx-web": (240, 680, "srv"), "nas-a": (420, 680, "nas"),
     "fw-b": (1150, 420, "fw"), "sw-b1": (1150, 520, "sw"),
     "dc2": (1000, 640, "srv"), "portal-db-b": (1090, 640, "srv"), "nginx-dmz-b": (1180, 640, "srv"),
     "cloudflared-b": (1270, 640, "srv"), "nas-b": (1135, 740, "nas"),
@@ -494,7 +496,7 @@ for N in (1, 2, 3):
     k = f"kit-sede-{N:02d}"
     links += [link(k, "fw-a1", [f"{N}-tunel-a-wan1"], "WAN1"), link(k, "fw-a2", [f"{N}-tunel-a-wan2"], "WAN2"),
               link(k, "fw-b", [f"{N}-tunel-b"], "B")]
-for s in ("dc1", "authelia", "gate", "portal", "archivo", "portal-db", "ts1", "lam", "mailpit", "zbx-db", "zbx-web", "nas-a"):
+for s in ("dc1", "authelia", "gate", "portal", "archivo", "portal-db", "ts1", "lam", "zbx-db", "zbx-web", "nas-a"):
     links.append(link(s, "sw-a1" if POS[s][0] < 500 else "sw-a2"))
 for s in ("dc2", "portal-db-b", "nginx-dmz-b", "cloudflared-b", "nas-b"):
     links.append(link(s, "sw-b1"))
@@ -538,7 +540,7 @@ api("authentication.update", {"authentication_type": 1, "ldap_auth_enabled": 1, 
 # 1) Etiqueta servicio=Sx SOLO en los disparadores de disponibilidad (servicio caído / inaccesible); los avisos de capacidad
 #    o de respaldo de otros equipos no descuentan disponibilidad. dc1 y dc2 llevan su propia etiqueta: S1 solo cae si caen ambos.
 SVC_HOST = {"dc1": "S1-dc1", "dc2": "S1-dc2", "authelia": "S1", "gate": "S1", "portal": "S2", "portal-db": "S2", "nginx-dmz": "S2",
-            "internet-evervc": "S2", "archivo": "S3", "zbx-web": "S4", "zbx-db": "S4", "mailpit": "S4", "glpi": "S5", "glpi-db": "S5",
+            "internet-evervc": "S2", "archivo": "S3", "zbx-web": "S4", "zbx-db": "S4", "glpi": "S5", "glpi-db": "S5",
             "nas-a": "S6", "nas-b": "S6", "tareas-programadas": "S6"}
 for t in api("trigger.get", {"hostids": [HOSTS[h] for h in SVC_HOST if h in HOSTS] + [HOSTS[h] for h in ("ts1", "portal-db", "dc1", "archivo", "glpi", "glpi-db", "zbx-db")],
                              "output": ["triggerid", "description", "templateid"], "selectHosts": ["host"], "selectTags": "extend"}):
@@ -582,4 +584,4 @@ for sid, slo, horario in (("S1", "99.2", LV), ("S2", "99.4", []), ("S3", "96.8",
     else: api("sla.create", p)
 
 print(f"Zabbix configurado: {len(HOSTS)} hosts, {len(TRIG)} disparadores clave de enlaces/réplica, mapa 'Alcaldía Digital', "
-      "alertas -> ti@alcaldia.lab (mailpit)")
+      "tickets -> GLPI")

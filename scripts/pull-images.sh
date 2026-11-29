@@ -12,7 +12,6 @@ IMAGES=(
   zabbix/zabbix-server-pgsql:alpine-7.0-latest
   zabbix/zabbix-web-nginx-pgsql:alpine-7.0-latest
   zabbix/zabbix-agent2:alpine-7.0-latest
-  axllent/mailpit:latest
   cgr.dev/chainguard/minio:latest
 )
 for i in "${IMAGES[@]}"; do echo "== $i"; docker pull -q "$i"; done

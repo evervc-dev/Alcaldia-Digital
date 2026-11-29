@@ -21,7 +21,7 @@ if [ "${1:-}" != --sin-restaurar ]; then
   rst dump --host zbx-db latest /tmp/respaldo-acc/zbx-db.sql | sed -n '/^\\connect zabbix/,$p' | sed '1d' | sed '/^\\connect /,$d' | Z >/dev/null 2>&1 || true
   N=$(echo 'select count(*) from hosts' | docker exec -i -e PGPASSWORD="$ZABBIX_DB_PASS" "$(C zbx-db-b)" psql -tA -h 127.0.0.1 -U zabbix -d zabbix 2>/dev/null || echo 0)
   [ "${N:-0}" -gt 40 ] || { echo "! la BD de Zabbix no se restauró (hosts=$N)"; exit 1; }
-  # Site B: tickets a glpi-b, login por dc2, correo a mailpit (Site A) desactivado; equipos del Site A en pausa
+  # Site B: tickets a glpi-b, login por dc2, medio «Email» desactivado; equipos del Site A en pausa
   # (caído entero: se dejan fw-a1 y nas-a como testigos) y se vigilan los nodos que en B solo funcionan en DR
   Z 1 <<'SQL'
 update media_type_param set value='http://10.20.20.31/apirest.php' where name='glpi_url' and value='http://10.10.20.31/apirest.php';

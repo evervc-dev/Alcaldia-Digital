@@ -233,3 +233,9 @@ Pruebas formales T1–T13 con evidencias: failover Tier II (ya medido, re-docume
 - Medido 28/11: Cloudflare marca el túnel A `degraded` a los ~50 s y `down` a los ~60 s del corte; correo a los 4 min 40 s; «RESUELTO» 2 min 15 s después de encender wsw.
 - Modo ensayo: `~/.config/acc/vigia-dr.env` con `SOLO_ADMIN=1` (lo respetan el vigía y `tareas.sh` al repetir `avisos-setup.sh`). Ojo: la BD de Zabbix que restaura B es la del último respaldo, con los destinatarios de ese momento.
 - **Evaluación manual (28/11):** el ingeniero solo deja GNS3, consolas y un comando (la declaración). Por eso B queda al día solo: réplica de `portal-db-b` cada **5 min** (`REPLICA_CADA=300`) y respaldo de `archivo` cada **15 min** (`CADA_MIN=15` en `respaldo.sh`). Comprobado: `dr-activar-b.sh` y `dr-servicios-b.sh` solo tocan nodos de B (funcionan con el Site A apagado entero).
+
+## 29/11: mailpit retirado y lienzo de GNS3
+- **mailpit borrado de GNS3** (66 nodos, 88 enlaces). Antes: Zabbix lo vigilaba (S4) y le enviaban el medio «Email» de Zabbix, las notificaciones de GLPI y los avisos de gate, todos a `ti@alcaldia.lab`, que nadie leía.
+- Ahora: equipo borrado de Zabbix (y del mapa), medio «Email» desactivado (el correo real sigue por «Correo a responsables»), GLPI con `notifications_mailing=0`, gate solo registra el aviso (y el ticket P1 en GLPI). Imagen `acc/gate:1.0` reconstruida; el contenedor en marcha se parcheó con `docker cp` (al reabrir el proyecto ya usa la imagen nueva).
+- `eth17` de sw-a1 y sw-a2 → VLAN 999 (libre). Authelia sin SMTP cae a `/config/notificaciones.txt` (antes, mailpit). `codigo-mfa.sh` eliminado.
+- Lienzo: `scripts/gns3-lienzo.py` agrupa por servidor físico, pone íconos (FortiGate, C9300L, servidor, NAS) y la IP de cada nodo; `--rebloquear` conserva el desplazamiento y el bloqueo hechos en GNS3; `--iconos` solo cambia íconos.

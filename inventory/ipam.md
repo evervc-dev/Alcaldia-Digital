@@ -42,7 +42,7 @@ En las sedes: LAN 10.100.N.0/24, GW .1 (kit), DHCP .100–.199; `pc-0N-a` → .1
 | archivo | 10.10.20.21 | 10.20.20.21 |
 | zbx-server / zbx-web / zbx-db | 10.10.20.30 / .33 / .34 | 10.20.20.30 / .33 / .34 (espera) |
 | glpi / glpi-db (mesa de servicio) | 10.10.20.31 / 10.10.20.35 | 10.20.20.31 / .35 (espera) |
-| mailpit | 10.10.20.32 | — |
+| ~~mailpit~~ (retirado el 29/11; .32 libre) | — | — |
 | nginx-dmz | 10.10.30.10 | 10.20.30.10 |
 | cloudflared | 10.10.30.11 | 10.20.30.11 |
 | syslog | 10.10.10.21 | — |
@@ -94,7 +94,7 @@ Todo bloqueo queda registrado (log en OPNsense → syslog → Zabbix). Suricata 
 | gate (horario-gate) | 10.10.20.13 | 10.20.20.13 (espera) |
 | portal / portal-db | 10.10.20.20 / .22 | 10.20.20.20 (espera) / .22 (réplica) |
 | archivo | 10.10.20.21 | 10.20.20.21 (espera) |
-| mailpit | 10.10.20.32 | — |
+| ~~mailpit~~ (retirado el 29/11; .32 libre) | — | — |
 | ts1 (escritorios) | 10.10.20.40 | — |
 | nginx-dmz / cloudflared | 10.10.30.10 / .11 | 10.20.30.10 / .11 |
 | nas | 10.10.60.10 | 10.20.60.10 |
