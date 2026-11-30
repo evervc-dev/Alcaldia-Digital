@@ -181,7 +181,7 @@ Pruebas formales T1–T13 con evidencias: failover Tier II (ya medido, re-docume
 
 ## Hecho: IDS/IPS Suricata (ver docs/pruebas/F12-ids-ips.md)
 - Suricata (IDS, ET Open) en WAN1/WAN2 de fw-a1, fw-a2 y fw-b + respuesta activa (tabla `ACC_IDS_BLOQUEO`, 1 h) + Zabbix + ticket GLPI. Aplicar: `opn-apply.sh <fw> filter ids` (con el servidor HTTP del host).
-- Gotchas: `template reload OPNsense/IDS` antes de `ids restart`; un único `actions_acc.conf` (el cron cachea las acciones). Tras una prueba de nmap, el atacante queda bloqueado 1 h: `pfctl -t ACC_IDS_BLOQUEO -T flush` en el FW para repetir.
+- Gotchas: `template reload OPNsense/IDS` antes de `ids restart`; un único `actions_acc.conf` (el cron cachea las acciones). Tras una prueba de nmap, el atacante queda bloqueado 1 h: `pfctl -t ACC_IDS_BLOQUEO -T delete <IP>` en el FW para repetir (cierra también el problema de Zabbix).
 
 ## Hecho: coherencia con las Fases (22/11 noche)
 - Horario 07:00–19:00; archivo, glpi y glpi-db cada 4 h (RPO 4 h) y al arrancar; retención 24 h + 30 diarias + 4 semanales + 12 mensuales; zbx-db en el respaldo diario; advertencias también abren ticket.
@@ -245,3 +245,7 @@ Pruebas formales T1–T13 con evidencias: failover Tier II (ya medido, re-docume
 - Cada sede conserva su IP pública (203.0.113.251, 198.51.100.252, 203.0.113.253): `isp-sedes` las anuncia como /32 (más específicas que los /24 de isp1/isp2). **No se tocaron los firewalls ni los kits** (sus IPsec y reglas usan esas IP).
 - DHCP de los kits: 1.1.1.1 como tercer DNS (sin túneles, la sede sigue resolviendo nombres; ~4 s de espera en la primera consulta).
 - Probado: con `isp1` e `isp2` apagados, las 3 sedes hacen ping a 1.1.1.1 y abren https://example.com; al encenderlos, 3/3 túneles y OSPF en 20 s. Tras el corte hubo que forzar la réplica AD (incluidas DomainDnsZones, ForestDnsZones y Configuration).
+
+## 29/11 (madrugada del 30): alerta del IDS y Ctrl+C en las consolas
+- Disparador «IDS detectó un ataque»: antes se cerraba 10 min después de la última alerta, sin relación con el bloqueo. Ahora se abre con la alerta y se cierra (expresión de recuperación `last(ids.bloqueadas)=0`) cuando la tabla `ACC_IDS_BLOQUEO` queda vacía: al liberar la IP con `pfctl -t ACC_IDS_BLOQUEO -T delete <IP>` o al caducar (1 h). Probado: abierto 23:44, liberado 23:45:26, cerrado 23:46.
+- Un Ctrl+C en la consola de `zbx-db` detuvo PostgreSQL (el servicio estaba en el grupo de procesos de la consola). Los entrypoint de acc/pg, glpi-db, zabbix, glpi y authelia lanzan ahora el servicio con `setsid`; imágenes reconstruidas y entrypoint copiado a los 14 contenedores (A y B), con efecto en su próximo arranque. `zbx-db` ya se relanzó así.

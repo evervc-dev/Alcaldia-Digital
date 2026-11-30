@@ -5,7 +5,8 @@
 (
   until [ -s /etc/acc/pg.env ]; do sleep 2; done
   set -a; . /etc/acc/pg.env; set +a
-  exec docker-entrypoint.sh postgres -c listen_addresses='*' -c wal_level=replica -c max_wal_senders=5 > /var/log/postgres.log 2>&1
+  # setsid: sesión propia; un Ctrl+C en la consola del nodo no llega a PostgreSQL (29/11: lo detenía)
+  exec setsid docker-entrypoint.sh postgres -c listen_addresses='*' -c wal_level=replica -c max_wal_senders=5 > /var/log/postgres.log 2>&1
 ) &
 (
   until [ -s /etc/acc/pg.env ]; do sleep 2; done

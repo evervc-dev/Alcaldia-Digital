@@ -10,7 +10,7 @@ Cubre el alcance de la Fase 1 («registro de eventos y prevención de intrusione
 | Reglas | ET Open para Suricata 8: `emerging-scan`, `emerging-dos`, `emerging-exploit`, `emerging-attack_response` |
 | HOME_NET | Redes privadas, CGNAT de las sedes, públicas del laboratorio (203.0.113.0/24, 198.51.100.0/24) y tránsito 192.0.2.0/24 |
 | Prevención | **Respuesta activa**: `acc-ids-vigia.py` (cron de OPNsense cada minuto, acción configd `acc ids-vigia`) añade la IP de origen de cada alerta a la tabla pf `ACC_IDS_BLOQUEO`. Una regla *block* con registro, la primera de cada WAN, la descarta; la entrada caduca a la hora. No bloquea redes de confianza (laboratorio, sedes, el otro sitio, 1.1.1.1/8.8.8.8) |
-| Aviso | Trapper de Zabbix por FW: `ids.alertas`, `ids.ultima`, `ids.bloqueadas`. Disparador alto «IDS detectó un ataque desde Internet» (10 min tras la última alerta) → correo y **ticket en GLPI**. Aviso si el vigía no informa en 10 min |
+| Aviso | Trapper de Zabbix por FW: `ids.alertas`, `ids.ultima`, `ids.bloqueadas`. Disparador «IDS detectó un ataque desde Internet» (abierto mientras haya IP en `ACC_IDS_BLOQUEO`; se cierra al vaciarse la tabla, desde el 29/11) → correo y **ticket en GLPI**. Aviso si el vigía no informa en 10 min |
 | IaC | `config/opnsense/wan-ab.inc.php` (`acc_ids()`, `acc_acciones()`), alias en `site-a.php`/`site-b.php`, `opn-apply.sh <fw> filter ids`, `zbx-setup.py`, `lab-check.sh` |
 
 ## Pruebas

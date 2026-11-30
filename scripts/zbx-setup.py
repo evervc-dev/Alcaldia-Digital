@@ -99,9 +99,9 @@ def item(hid, ifid, name, key, **kw):
     return api("item.create", {"hostid": hid, **p})["itemids"][0]
 
 
-def trigger(hid, desc, expr, prio, comments=""):
+def trigger(hid, desc, expr, prio, comments="", **extra):
     t = api("trigger.get", {"hostids": hid, "filter": {"description": desc}, "output": ["triggerid"]})
-    p = {"description": desc, "expression": expr, "priority": prio, "comments": comments}
+    p = {"description": desc, "expression": expr, "priority": prio, "comments": comments, **extra}
     if t:
         api("trigger.update", {"triggerid": t[0]["triggerid"], **p}); return t[0]["triggerid"]
     return api("trigger.create", p)["triggerids"][0]
@@ -263,9 +263,12 @@ for fw in ("fw-a1", "fw-a2", "fw-b"):
     item(hid, None, "IDS: IP bloqueadas por respuesta activa", "ids.bloqueadas", type=2, delay="0", value_type=3)
     item(hid, None, "IDS: última alerta", "ids.ultima", type=2, delay="0", value_type=4)
     trigger(hid, f"{fw}: IDS detectó un ataque desde Internet (IP bloqueada 1 h)",
-            f"max(/{fw}/ids.alertas,10m)>0 and length(last(/{fw}/ids.ultima))>0", SEV["average"],   # P2: ataque contenido (IP bloqueada)
+            f"last(/{fw}/ids.alertas)>0 and length(last(/{fw}/ids.ultima))>0", SEV["average"],   # P2: ataque contenido (IP bloqueada)
             "Suricata (ET Open) alertó en una WAN; el vigía bloqueó la IP de origen 1 h (tabla ACC_IDS_BLOQUEO). "
-            "Ver la alerta en Servicios > Detección de intrusiones del firewall.")
+            "Ver la alerta en Servicios > Detección de intrusiones del firewall. Se cierra cuando la tabla queda vacía: "
+            "al caducar el bloqueo o al liberarlo con pfctl -t ACC_IDS_BLOQUEO -T delete <IP>.",
+            # Abierto mientras haya IP bloqueadas; se cierra al vaciarse la tabla (el vigía la informa cada minuto)
+            recovery_mode=1, recovery_expression=f"last(/{fw}/ids.bloqueadas)=0")
     t = api("trigger.get", {"hostids": hid, "filter": {"description": f"{fw}: IDS detectó un ataque desde Internet (IP bloqueada 1 h)"}, "output": ["triggerid"]})
     if t: api("trigger.update", {"triggerid": t[0]["triggerid"], "opdata": "{ITEM.LASTVALUE2}"})
     trigger(hid, f"{fw}: el vigía del IDS no informa", f"nodata(/{fw}/ids.alertas,10m)=1", SEV["warning"],
