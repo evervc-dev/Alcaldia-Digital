@@ -2,7 +2,8 @@
 """Ordena el lienzo de GNS3 según la documentación (03-Equipos, 04-Servicios-por-servidor, ipam.md).
 Íconos según el equipo del diseño (FortiGate, C9300L, Dell, Synology). Recuadros: Internet, Site A, Site B y sedes; en cada sitio, borde, firewalls, switches, puestos y los servidores
 físicos (Dell R360) con sus máquinas virtuales; debajo de cada nodo, su IP. Solo mueve nodos y rehace los dibujos:
-no toca enlaces, configuraciones ni el estado de los nodos (funciona con todo encendido).
+no toca enlaces, configuraciones ni el estado de los nodos (funciona con todo encendido). Amplía el tamaño
+de la escena (scene_width/height) si el contenido no cabe, para poder desplazarse con zoom hasta las orillas.
 BORRA TODOS LOS DIBUJOS del proyecto antes de dibujar (copia del .gns3 recomendada antes).
 Credenciales de GNS3 por entorno (set -a; . ./.env). Uso: gns3-lienzo.py [--seco | --iconos | --rebloquear]"""
 import glob, json, os, sys, urllib.request, urllib.error
@@ -212,4 +213,11 @@ for n, (cx, y) in POS.items():
     ip = IP.get(n, ""); lin = ip.split("\n")
     if ip: texto(cx - int(max(map(len, lin)) * 9 * 0.62 / 2) - 5, yi + h + 4, ip, size=9, bold=False, color="#333333")
 for d in D: api("POST", P + "/drawings", {**d, "x": d["x"] + DX, "y": d["y"] + DY, "rotation": 0, "locked": BLOQ})
-print(f"lienzo aplicado (desplazamiento {DX}, {DY}{'; vuelto a bloquear' if BLOQ else ''})")
+# Tamaño del lienzo (scene): GNS3 lo centra en (0, 0) y no deja desplazarse fuera; se amplía para que quepa todo con margen
+import re as _re
+caj = [(d["x"] + DX, d["y"] + DY, *map(int, _re.search(r'width="(\d+)" height="(\d+)"', d["svg"]).groups())) for d in D]
+caj += [(x["x"], x["y"], x.get("width") or ICONO, x.get("height") or ICONO) for x in api("GET", P + "/nodes")]
+ax = max(max(abs(x), abs(x + w)) for x, y, w, h in caj); ay = max(max(abs(y), abs(y + h)) for x, y, w, h in caj)
+pr = api("GET", P); ew, eh = max(pr.get("scene_width") or 0, 2 * ax + 400), max(pr.get("scene_height") or 0, 2 * ay + 400)
+if (ew, eh) != (pr.get("scene_width"), pr.get("scene_height")): api("PUT", P, {"scene_width": ew, "scene_height": eh})
+print(f"lienzo aplicado (desplazamiento {DX}, {DY}{'; vuelto a bloquear' if BLOQ else ''}; escena {ew} x {eh}, contenido hasta ±{ax} x ±{ay})")
