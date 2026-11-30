@@ -19,7 +19,7 @@
             Interface eth15
             Interface eth14
         Port eth17
-            tag: 20
+            tag: 999
             Interface eth17
         Port eth20
             tag: 30
