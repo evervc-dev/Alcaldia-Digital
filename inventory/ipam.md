@@ -58,14 +58,14 @@ DHCP: Kea en OPNsense (VLAN 40/50 en A y en B); en sedes, dnsmasq del kit. DNS: 
 |---|---|---|
 | inet-core ↔ ISP1 | 192.0.2.0/30 | .1 core / .2 ISP1 |
 | inet-core ↔ ISP2 | 192.0.2.4/30 | .5 core / .6 ISP2 |
+| inet-core ↔ isp-sedes (proveedores locales de las sedes, AS65003) | 192.0.2.8/30 | .9 core / .10 isp-sedes |
 | inet-core ↔ NAT GNS3 | DHCP 192.168.122.x | salida real |
 | ISP1 ↔ Site A (WAN1) | 203.0.113.0/29 | .1 ISP1, .2 FW-A1, .3 FW-A2, **.4 VIP CARP** |
 | ISP2 ↔ Site A (WAN2) | 198.51.100.0/29 | .1 ISP2, .2 FW-A1, .3 FW-A2, **.4 VIP CARP** |
 | ISP1 ↔ Site B (WAN1) | 203.0.113.8/30 | .9 ISP1, .10 FW-B |
 | PFSYNC A | 10.10.99.0/29 | .1 fw-a1, .2 fw-a2 (también router-id OSPF) |
 | ISP2 ↔ Site B (WAN2) | 198.51.100.8/30 | .9 ISP2, .10 FW-B |
-| ISP1 ↔ sede 1 / sede 3 | 100.64.1.0/30, 100.64.3.0/30 | .1 ISP, .2 kit (CGNAT) |
-| ISP2 ↔ sede 2 | 100.64.2.0/30 | .1 ISP, .2 kit (CGNAT) |
+| isp-sedes ↔ sede N | 100.64.N.0/30 | .1 isp-sedes, .2 kit (CGNAT; IP pública de la sede anunciada por isp-sedes) |
 | VTI A↔B por ISP1 / ISP2 | 172.16.0.0/30, 172.16.0.4/30 | .1/.5 A (ipsec1/ipsec2 = opt8/opt9), .2/.6 B; IKE entre VIP A (203.0.113.4 / 198.51.100.4) y B (.10) |
 | VTI sede N → A (WAN1) | 172.16.N.0/30 | .1 A, .2 kit |
 | VTI sede N → A (WAN2) | 172.16.N.4/30 | .5 A, .6 kit |
@@ -103,7 +103,7 @@ Todo bloqueo queda registrado (log en OPNsense → syslog → Zabbix). Suricata 
 ### Sedes (F6)
 | Sede | WAN kit | IP pública (pool CGNAT) | LAN / GW | Túneles (A-WAN1 / A-WAN2 / B) |
 |---|---|---|---|---|
-| 1 | 100.64.1.2/30 (isp1 eth3) | 203.0.113.251 | 10.100.1.0/24 · .1 | 172.16.1.0/30 · .4/30 · .8/30 |
-| 2 | 100.64.2.2/30 (isp2 eth3) | 198.51.100.252 | 10.100.2.0/24 · .1 | 172.16.2.0/30 · .4/30 · .8/30 |
-| 3 | 100.64.3.2/30 (isp1 eth4) | 203.0.113.253 | 10.100.3.0/24 · .1 | 172.16.3.0/30 · .4/30 · .8/30 |
+| 1 | 100.64.1.2/30 (isp-sedes eth1) | 203.0.113.251 | 10.100.1.0/24 · .1 | 172.16.1.0/30 · .4/30 · .8/30 |
+| 2 | 100.64.2.2/30 (isp-sedes eth2) | 198.51.100.252 | 10.100.2.0/24 · .1 | 172.16.2.0/30 · .4/30 · .8/30 |
+| 3 | 100.64.3.2/30 (isp-sedes eth3) | 203.0.113.253 | 10.100.3.0/24 · .1 | 172.16.3.0/30 · .4/30 · .8/30 |
 | lam (gestión identidades) | — | — | 10.10.20.50 (VLAN 20); en B 10.20.20.50 (espera) | solo vía WARP |

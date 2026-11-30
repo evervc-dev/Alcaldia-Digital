@@ -6,7 +6,7 @@
 | Última actualización | 2026-11-24 (ver el final) |
 | Plazo | 48 h → 2026-11-23 |
 | Proyectos GNS3 abiertos | `ACC-Lab` (id 88f8f32e-4b4f-4e25-9a8b-ac0c9c71c5f9) |
-| Nodos | 67 (90 enlaces); 10 de B en espera y `tape` apagados (`espera-b.sh`) |
+| Nodos | 67 (89 enlaces); 10 de B en espera y `tape` apagados (`espera-b.sh`) |
 
 ## Fases
 | Fase | Estado |
@@ -101,7 +101,7 @@
 - Para añadir una sede N: `new-sede.sh N`, añadir su IP pública a `SEDES_PUB` (wan-ab.inc.php) y al snat del ISP, `opn-apply.sh` en los 3 FW, `ad-ou-delegacion.sh N`, crear nodos y `sede-setup.sh N`.
 
 ## (anterior) Siguiente paso (F6)
-Kits de 3 sedes: kit-sede-0N (acc/kit-sede) en el CGNAT de su ISP (sede 1 y 3 → isp1 eth3/eth4; sede 2 → isp2 eth3) + switch integrado + 2 PC (una de ellas puede ser un pc-gui). Túneles IPsec salientes: 2 al Site A (VIP WAN1/WAN2) y 1 al Site B, OSPF con costes 10/20/100. Usuarios del AD por sede (`ad-setup.sh usuario …`). Pruebas: portal/archivo/RDP desde la sede, aislamiento sede↔sede, caída de túnel.
+Kits de 3 sedes: kit-sede-0N (acc/kit-sede) en el CGNAT de su proveedor local (`isp-sedes` eth1–eth3, desde el 29/11) + switch integrado + 2 PC (una de ellas puede ser un pc-gui). Túneles IPsec salientes: 2 al Site A (VIP WAN1/WAN2) y 1 al Site B, OSPF con costes 10/20/100. Usuarios del AD por sede (`ad-setup.sh usuario …`). Pruebas: portal/archivo/RDP desde la sede, aislamiento sede↔sede, caída de túnel.
 
 ## Gestión de identidades (hecho)
 - Altas, bajas y resets de funcionarios: **LAM** en `https://lam.evervc.dev` (solo con WARP + MFA + cuenta AD de `gestores-identidad`). Por terminal: `scripts/ad-setup.sh usuario <u> funcionarios "<Nombre>"` (luego moverlo a su OU de sede).
@@ -239,3 +239,9 @@ Pruebas formales T1–T13 con evidencias: failover Tier II (ya medido, re-docume
 - Ahora: equipo borrado de Zabbix (y del mapa), medio «Email» desactivado (el correo real sigue por «Correo a responsables»), GLPI con `notifications_mailing=0`, gate solo registra el aviso (y el ticket P1 en GLPI). Imagen `acc/gate:1.0` reconstruida; el contenedor en marcha se parcheó con `docker cp` (al reabrir el proyecto ya usa la imagen nueva).
 - `eth17` de sw-a1 y sw-a2 → VLAN 999 (libre). Authelia sin SMTP cae a `/config/notificaciones.txt` (antes, mailpit). `codigo-mfa.sh` eliminado.
 - Lienzo: `scripts/gns3-lienzo.py` agrupa por servidor físico, pone íconos (FortiGate, C9300L, servidor, NAS) y la IP de cada nodo; `--rebloquear` conserva el desplazamiento y el bloqueo hechos en GNS3; `--iconos` solo cambia íconos.
+
+## 29/11 (noche): proveedor local de las sedes (`isp-sedes`)
+- Antes las sedes colgaban de `isp1` (1 y 3) e `isp2` (2): al apagar un ISP del centro de datos, esas sedes perdían Internet. Ahora `isp-sedes` (AS65003, acc/router) representa a los proveedores **locales** de las alcaldías: eth0 → `inet-core` eth4 (192.0.2.8/30, BGP), eth1–eth3 → kits (100.64.N.1/30, CGNAT).
+- Cada sede conserva su IP pública (203.0.113.251, 198.51.100.252, 203.0.113.253): `isp-sedes` las anuncia como /32 (más específicas que los /24 de isp1/isp2). **No se tocaron los firewalls ni los kits** (sus IPsec y reglas usan esas IP).
+- DHCP de los kits: 1.1.1.1 como tercer DNS (sin túneles, la sede sigue resolviendo nombres; ~4 s de espera en la primera consulta).
+- Probado: con `isp1` e `isp2` apagados, las 3 sedes hacen ping a 1.1.1.1 y abren https://example.com; al encenderlos, 3/3 túneles y OSPF en 20 s. Tras el corte hubo que forzar la réplica AD (incluidas DomainDnsZones, ForestDnsZones y Configuration).

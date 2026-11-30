@@ -1,8 +1,2 @@
-# isp2: CGNAT de las sedes (pool: una IP pública por sede)
+# isp2: las sedes ya no cuelgan de este proveedor (desde el 29/11 usan isp-sedes)
 flush ruleset
-table ip nat {
-  chain postrouting {
-    type nat hook postrouting priority 100;
-    ip saddr 100.64.2.0/30 oifname != "eth3" snat to 198.51.100.252   # sede 2
-  }
-}

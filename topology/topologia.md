@@ -7,9 +7,10 @@ Camino de energía: **A** = UPS A / circuito A; **B** = UPS B / circuito B; **AB
 | Nodo | Plantilla | Interfaces |
 |---|---|---|
 | NAT | NAT (integrada) | → inet-core eth0 |
-| inet-core | ACC-Router | eth0 NAT, eth1 ISP1, eth2 ISP2, eth3 atacante-ext |
-| isp1 | ACC-Router (6 adaptadores) | eth0 core, eth1 wsw-a1 (WAN1 A), eth2 FW-B WAN1, eth3 sede 1, eth4 sede 3 |
-| isp2 | ACC-Router | eth0 core, eth1 wsw-a2 (WAN2 A), eth2 FW-B WAN2, eth3 sede 2 |
+| inet-core | ACC-Router | eth0 NAT, eth1 ISP1, eth2 ISP2, eth3 atacante-ext, eth4 isp-sedes |
+| isp1 | ACC-Router (6 adaptadores) | eth0 core, eth1 wsw-a1 (WAN1 A), eth2 FW-B WAN1 |
+| isp2 | ACC-Router | eth0 core, eth1 wsw-a2 (WAN2 A), eth2 FW-B WAN2 |
+| isp-sedes | ACC-Router | eth0 core (192.0.2.10/30), eth1 sede 1, eth2 sede 2, eth3 sede 3 (proveedores locales de las alcaldías, CGNAT) |
 | atacante-ext | ACC-PC | eth0 inet-core |
 
 ## Site A (Tier II)

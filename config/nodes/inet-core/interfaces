@@ -17,3 +17,8 @@ auto eth3
 iface eth3 inet static
 	address 198.18.0.1
 	netmask 255.255.255.0
+# eth4 -> isp-sedes (proveedores locales de las alcaldías)
+auto eth4
+iface eth4 inet static
+	address 192.0.2.9
+	netmask 255.255.255.252

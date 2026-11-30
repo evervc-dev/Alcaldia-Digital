@@ -23,7 +23,7 @@ PID = next(f.split("/")[-2] for f in glob.glob(os.path.expanduser("~/GNS3/projec
 # ---------- IP o función bajo cada nodo ----------
 IP = {
  "internet-real": "NAT de GNS3\n192.168.122.0/24", "inet-core": "AS65000\n192.0.2.1 · .5 · 198.18.0.1",
- "isp1": "AS65001 · 203.0.113.1", "isp2": "AS65002 · 198.51.100.1", "atacante-ext": "198.18.0.66 (hostil)",
+ "isp1": "AS65001 · 203.0.113.1", "isp2": "AS65002 · 198.51.100.1", "isp-sedes": "AS65003 · 192.0.2.10\nCGNAT 100.64.N.1 de las 3 sedes", "atacante-ext": "198.18.0.66 (hostil)",
  "wsw-a1": "L2 · fibra ISP1", "wsw-a2": "L2 · fibra ISP2",
  "fw-a1": "MAESTRO · .2 en cada VLAN\nWAN1 203.0.113.2 · WAN2 198.51.100.2\npfsync 10.10.99.1",
  "fw-a2": "RESPALDO · .3 en cada VLAN\nWAN1 203.0.113.3 · WAN2 198.51.100.3\npfsync 10.10.99.2",
@@ -86,10 +86,10 @@ def servidor(x, y, titulo, sub, vms, ancho=None):
     return w, h
 
 # =============== INTERNET ===============
-rect(-700, -1290, 1700, 250, "inet"); texto(-690, -1284, "INTERNET SIMULADO · inet-core AS65000 · ISP1 AS65001 · ISP2 AS65002 · salida real por NAT", size=11)
-nodo("isp1", -480, -1150); nodo("internet-real", 150, -1240); nodo("inet-core", 150, -1150); nodo("atacante-ext", 480, -1150); nodo("isp2", 780, -1150)
-texto(-680, -1100, "ISP1: Site A WAN1 · Site B WAN1\n· sedes 1 y 3", size=9, bold=False)
-texto(830, -1100, "ISP2: Site A WAN2 · Site B WAN2\n· sede 2", size=9, bold=False)
+rect(-700, -1290, 1700, 250, "inet"); texto(-690, -1284, "INTERNET SIMULADO · inet-core AS65000 · ISP1 AS65001 · ISP2 AS65002 · proveedores locales de las sedes AS65003 · salida real por NAT", size=11)
+nodo("isp1", -480, -1150); nodo("isp-sedes", -165, -1240); nodo("internet-real", 150, -1240); nodo("inet-core", 150, -1150); nodo("atacante-ext", 480, -1150); nodo("isp2", 780, -1150)
+texto(-575, -1066, "ISP1: Site A WAN1 · Site B WAN1", size=9, bold=False)
+texto(685, -1066, "ISP2: Site A WAN2 · Site B WAN2", size=9, bold=False)
 texto(-40, -1030, "Túneles IPsec VTI + OSPF: A↔B ×2 (ISP1 coste 10 · ISP2 coste 20) · cada sede ×3 (A-WAN1 10 · A-WAN2 20 · B 100)", size=9, color="#5a3d00")
 
 # =============== SITE A ===============
@@ -174,7 +174,7 @@ def simbolo(n):
     if n.startswith(("fw-", "kit-sede-")): return "fortigate_bybaro.svg"                      # FortiGate 120G / 40F
     if n in ("sw-a1", "sw-a2", "sw-b1"): return ":/symbols/classic/multilayer_switch.svg"      # Cisco C9300L
     if n.startswith(("wsw-", "sw-sede-")): return ":/symbols/classic/ethernet_switch.svg"
-    if n in ("isp1", "isp2", "inet-core"): return ":/symbols/classic/router.svg"
+    if n in ("isp1", "isp2", "isp-sedes", "inet-core"): return ":/symbols/classic/router.svg"
     if n == "internet-real": return ":/symbols/classic/cloud.svg"
     if n == "atacante-ext": return ":/symbols/affinity/square/red/scull.svg"
     if n.startswith("nas-"): return ":/symbols/affinity/square/blue/nas.svg"                   # Synology RS1226RP+

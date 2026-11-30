@@ -2,7 +2,8 @@
 # Kit de sede replicable (equivalente al FortiGate 40F del diseño). Genera config/nodes/kit-sede-NN/ y las PC.
 # Uso: new-sede.sh <N>      (N = número de sede, 1..255)
 # Para una sede nueva además: añadir su IP pública del pool CGNAT a SEDES_PUB (config/opnsense/wan-ab.inc.php)
-# y a la regla snat del ISP (config/nodes/ispX/main.nft); crear su OU (ad-ou-delegacion.sh N) y sus nodos en GNS3.
+# y a isp-sedes: su IP en config/nodes/isp-sedes/{interfaces (100.64.N.1/30 en un puerto libre), main.nft (snat), frr.conf (/32)};
+# crear su OU (ad-ou-delegacion.sh N) y sus nodos en GNS3.
 set -euo pipefail; cd "$(dirname "$0")/.."
 N=$((10#$1)); NN=$(printf %02d $N); K=config/nodes/kit-sede-$NN; mkdir -p $K
 cat > $K/interfaces <<EOI
@@ -121,7 +122,8 @@ bind-interfaces
 port=0
 dhcp-range=10.100.$N.100,10.100.$N.199,255.255.255.0,12h
 dhcp-option=option:router,10.100.$N.1
-dhcp-option=option:dns-server,10.10.20.10,10.20.20.10
+# DNS: dc1 y dc2 por el túnel; 1.1.1.1 solo si no hay túneles
+dhcp-option=option:dns-server,10.10.20.10,10.20.20.10,1.1.1.1
 dhcp-option=option:domain-search,ad.alcaldia.lab
 dhcp-authoritative
 EOF4

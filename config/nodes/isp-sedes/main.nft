@@ -1,0 +1,10 @@
+# isp-sedes: CGNAT de las sedes; cada una conserva su IP pública (los firewalls la usan en IPsec y en sus reglas)
+flush ruleset
+table ip nat {
+  chain postrouting {
+    type nat hook postrouting priority 100;
+    ip saddr 100.64.1.0/30 oifname "eth0" snat to 203.0.113.251   # sede 1
+    ip saddr 100.64.2.0/30 oifname "eth0" snat to 198.51.100.252  # sede 2
+    ip saddr 100.64.3.0/30 oifname "eth0" snat to 203.0.113.253   # sede 3
+  }
+}
