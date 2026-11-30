@@ -52,7 +52,7 @@ fi
 # 4) comprobación de respaldos de Zabbix contra nas-b, y arranque
 printf "RESTIC_REPOSITORY='s3:http://10.20.60.10:9000/respaldos/repo'\nRESTIC_PASSWORD='%s'\nAWS_ACCESS_KEY_ID='restic-lectura'\nAWS_SECRET_ACCESS_KEY='%s'\n" "$RESTIC_PASSWORD" "$RESTIC_RO_KEY" | docker exec -i "$(C zbx-server-b)" sh -c 'umask 077; cat > /etc/acc/restic.env; chown zabbix /etc/acc/restic.env'
 printf '#!/bin/sh\nset -a; . /etc/acc/restic.env; set +a\nexec restic snapshots --no-lock --no-cache --host "$1" --latest 1 --json 2>&1\n' | docker exec -i "$(C zbx-server-b)" sh -c 'cat > /etc/acc/restic-ultimo.sh; chmod 755 /etc/acc/restic-ultimo.sh; mkdir -p /usr/lib/zabbix/externalscripts; ln -sf /etc/acc/restic-ultimo.sh /usr/lib/zabbix/externalscripts/'
-bash scripts/avisos-setup.sh --solo-nodo zbx-server-b || echo "! sin correo a responsables en B"
+SITIO=B bash scripts/avisos-setup.sh || echo "! sin correo a responsables en B"   # programa, SMTP y destinatarios (la BD de B puede venir sin ellos)
 docker exec "$(C zbx-server-b)" mv /etc/acc/zbx.env.espera /etc/acc/zbx.env; docker exec "$(C glpi-b)" mv /etc/acc/glpi.env.espera /etc/acc/glpi.env
 for i in $(seq 90); do
   docker exec "$(C nginx-dmz-b)" sh -c 'wget -qO- -T4 http://10.20.20.31/ 2>/dev/null | grep -qi glpi && wget -qO- -T4 http://10.20.20.33:8080/ 2>/dev/null | grep -qi zabbix && wget -qO- -T4 http://10.20.20.50/lam/ 2>/dev/null | grep -qi ldap' && L=1 && break; sleep 2; done
