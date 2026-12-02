@@ -1,4 +1,4 @@
-# Puesto Windows unido al dominio (plantilla QEMU para la defensa)
+l# Puesto Windows unido al dominio (plantilla QEMU para la defensa)
 
 ## Requisitos de la plantilla
 - **Edición:** Windows 10/11 **Pro, Enterprise o Education** (la Home no se une a dominios). Windows 11 Enterprise de evaluación (90 días) sirve.
